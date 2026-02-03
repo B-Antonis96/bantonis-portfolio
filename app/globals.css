@@ -14,7 +14,6 @@
   --panel-border: rgba(255, 255, 255, 0.12);
   --text: rgba(255, 255, 255, 0.92);
   --muted: rgba(255, 255, 255, 0.65);
-
   --grad1: rgba(71, 134, 255, 0.18);
   --grad2: rgba(255, 92, 145, 0.14);
 }
@@ -113,4 +112,8 @@ a {
 /* Fix placeholder contrast */
 ::placeholder {
   color: var(--muted) !important;
+}
+
+.nav-link:hover {
+  opacity: 0.75;
 }
