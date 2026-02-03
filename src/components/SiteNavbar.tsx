@@ -1,0 +1,25 @@
+'use client';
+
+import Container from 'react-bootstrap/Container';
+import Nav from 'react-bootstrap/Nav';
+import Navbar from 'react-bootstrap/Navbar';
+
+export default function SiteNavbar() {
+  return (
+    <Navbar expand="lg" className="py-3" data-bs-theme="dark">
+      <Container>
+        <Navbar.Brand href="/" className="fw-semibold">
+          {'<'}Portfolio{'/>'}
+        </Navbar.Brand>
+        <Navbar.Toggle aria-controls="nav" />
+        <Navbar.Collapse id="nav">
+          <Nav className="ms-auto gap-2">
+            <Nav.Link href="#projects">Projects</Nav.Link>
+            <Nav.Link href="#about">About</Nav.Link>
+            <Nav.Link href="#contact">Contact</Nav.Link>
+          </Nav>
+        </Navbar.Collapse>
+      </Container>
+    </Navbar>
+  );
+}
