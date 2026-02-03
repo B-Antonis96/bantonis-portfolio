@@ -12,7 +12,9 @@ export default function Hero() {
         <div className="glass p-4 p-md-5">
           <Row className="align-items-center g-4">
             <Col lg={8}>
-              <Badge className="badge-soft mb-3">{profile.role}</Badge>
+              <Badge className="badge-soft fw-semibold">
+                {profile.role}
+              </Badge>
               <h1 className="display-5 fw-bold mb-3">{profile.name}</h1>
               <p className="fs-5 text-muted-custom mb-4" style={{ maxWidth: 820 }}>
                 {profile.tagline}

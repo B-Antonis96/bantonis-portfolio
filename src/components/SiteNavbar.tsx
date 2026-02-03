@@ -3,6 +3,7 @@
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
+import ThemeToggle from '@/components/ThemeToggle';
 
 export default function SiteNavbar() {
   return (
@@ -13,11 +14,12 @@ export default function SiteNavbar() {
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="nav" />
         <Navbar.Collapse id="nav">
-          <Nav className="ms-auto gap-2">
-            <Nav.Link href="#projects">Projects</Nav.Link>
-            <Nav.Link href="#about">About</Nav.Link>
-            <Nav.Link href="#contact">Contact</Nav.Link>
-          </Nav>
+        <Nav className="ms-auto gap-2 align-items-center">
+          <Nav.Link href="#projects">Projects</Nav.Link>
+          <Nav.Link href="#about">About</Nav.Link>
+          <Nav.Link href="#contact">Contact</Nav.Link>
+          <ThemeToggle />
+        </Nav>
         </Navbar.Collapse>
       </Container>
     </Navbar>
