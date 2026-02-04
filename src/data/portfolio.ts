@@ -24,6 +24,7 @@ export const skills = [
   'IaC (Ansible, Terraform)',
   'Observability (Prometheus, Grafana)',
   'Java / Spring',
+  'Python'
 ];
 
 export const projects: Project[] = [
