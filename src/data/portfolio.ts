@@ -12,7 +12,7 @@ export const profile = {
   role: 'DevOps Engineer',
   location: 'Belgium',
   email: 'you@example.com',
-  github: 'https://github.com/youruser',
+  github: 'https://github.com/B-Antonis96',
   linkedin: 'https://www.linkedin.com/in/youruser',
   tagline: 'I build reliable platforms, automate everything, and ship clean systems.',
 };
