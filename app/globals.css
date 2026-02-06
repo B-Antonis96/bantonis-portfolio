@@ -117,3 +117,7 @@ a {
 .nav-link:hover {
   opacity: 0.75;
 }
+
+.avatar-ring {
+  border: 2px solid color-mix(in srgb, var(--text) 18%, transparent);
+}
