@@ -11,7 +11,7 @@ export const profile = {
   name: 'Bryan Antonis',
   role: 'DevOps Engineer',
   location: 'Belgium',
-  email: 'you@example.com',
+  email: 'bryan.antonis96@gmail.com',
   github: 'https://github.com/B-Antonis96',
   linkedin: 'https://www.linkedin.com/in/youruser',
   tagline: 'I build reliable platforms, automate everything, and ship clean systems.',
