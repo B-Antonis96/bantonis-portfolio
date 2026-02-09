@@ -34,27 +34,38 @@ export default function Contact() {
 
           <Form onSubmit={onSubmit}>
             <div className="d-grid gap-3" style={{ maxWidth: 720 }}>
-              <Form.Control
-                required
-                name="name"
-                placeholder="Your name"
-                className="bg-transparent text-white border-secondary"
-              />
-              <Form.Control
-                required
-                name="email"
-                type="email"
-                placeholder="Your email"
-                className="bg-transparent text-white border-secondary"
-              />
-              <Form.Control
-                required
-                name="message"
-                as="textarea"
-                rows={5}
-                placeholder="Your message"
-                className="bg-transparent text-white border-secondary"
-              />
+              <Form.Group controlId="contactName">
+                <Form.Label className="visually-hidden">Name</Form.Label>
+                <Form.Control
+                  required
+                  name="name"
+                  placeholder="Your name"
+                  autoComplete="name"
+                  className="bg-transparent text-white border-secondary"
+                />
+              </Form.Group>
+              <Form.Group controlId="contactEmail">
+                <Form.Label className="visually-hidden">Email</Form.Label>
+                <Form.Control
+                  required
+                  name="email"
+                  type="email"
+                  placeholder="Your email"
+                  autoComplete="email"
+                  className="bg-transparent text-white border-secondary"
+                />
+              </Form.Group>
+              <Form.Group controlId="contactMessage">
+                <Form.Label className="visually-hidden">Message</Form.Label>
+                <Form.Control
+                  required
+                  name="message"
+                  as="textarea"
+                  rows={5}
+                  placeholder="Your message"
+                  className="bg-transparent text-white border-secondary"
+                />
+              </Form.Group>
               <div className="d-flex gap-2">
                 <Button type="submit" variant="primary">Send</Button>
                 <Button

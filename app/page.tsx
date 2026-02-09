@@ -4,14 +4,24 @@ import Projects from '@/components/Projects';
 import About from '@/components/About';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import Metrics from '@/components/Metrics';
+import Experience from '@/components/Experience';
 
 export default function HomePage() {
   return (
     <>
       <SiteNavbar />
-      <main>
+      <main id="main">
         <Hero />
-        <Projects />
+        <Metrics />
+        <Projects
+          featuredOnly
+          limit={3}
+          hideFilters
+          heading="Featured Projects"
+          subheading="Highlights with media case studies."
+        />
+        <Experience />
         <About />
         <Contact />
       </main>

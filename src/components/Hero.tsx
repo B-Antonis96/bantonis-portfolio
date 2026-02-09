@@ -66,6 +66,7 @@ export default function Hero() {
                     <Button
                       href={profile.linkedin}
                       target="_blank"
+                      rel="noopener noreferrer"
                       variant="outline-light"
                     >
                       LinkedIn
@@ -73,6 +74,7 @@ export default function Hero() {
                     <Button
                       href={profile.github}
                       target="_blank"
+                      rel="noopener noreferrer"
                       variant="outline-light"
                     >
                       GitHub

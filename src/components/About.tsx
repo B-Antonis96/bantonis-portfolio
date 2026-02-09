@@ -13,8 +13,9 @@ export default function About() {
             <Col lg={6}>
               <h2 className="fw-bold mb-2">About</h2>
               <p className="text-muted-custom mb-0">
-                Write a short story here: what you build, what you value (reliability, automation, clarity),
-                and what kind of role you’re aiming for.
+                I focus on reliability, automation, and clarity. I enjoy building platforms that are
+                observable by default, safe to change, and easy to operate. I’m aiming for a DevOps / Platform
+                role where I can improve delivery speed and system resilience.
               </p>
             </Col>
             <Col lg={6}>
