@@ -377,3 +377,35 @@ a {
   height: 100%;
   border: 0;
 }
+
+.cookie-banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  z-index: 1100;
+}
+
+.cookie-text {
+  font-size: 0.95rem;
+}
+
+.cookie-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .cookie-banner {
+    left: auto;
+    right: 24px;
+    bottom: 24px;
+    max-width: 520px;
+  }
+}

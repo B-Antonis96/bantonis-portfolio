@@ -10,7 +10,7 @@ import { notFound } from 'next/navigation';
 import { projects } from '@/data/portfolio';
 
 type PageProps = {
-  params: Promise<{ slug: string }>;
+  params: Promise<{ project: string }>;
 };
 
 function getProject(slug: string) {
@@ -18,13 +18,13 @@ function getProject(slug: string) {
 }
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.slug }));
+  return projects.map((p) => ({ project: p.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps) {
-  const { slug } = await params;
-  if (!slug) return {};
-  const project = getProject(slug);
+  const { project: projectSlug } = await params;
+  if (!projectSlug) return {};
+  const project = getProject(projectSlug);
   if (!project) return {};
   return {
     title: `${project.title} — Bryan Antonis`,
@@ -40,8 +40,8 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default async function ProjectDetailPage({ params }: PageProps) {
-  const { slug } = await params;
-  const project = getProject(slug);
+  const { project: projectSlug } = await params;
+  const project = getProject(projectSlug);
 
   if (!project) {
     notFound();
