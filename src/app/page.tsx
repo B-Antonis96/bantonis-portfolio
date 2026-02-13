@@ -6,6 +6,7 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import Metrics from '@/components/Metrics';
 import Experience from '@/components/Experience';
+import Link from 'next/link';
 
 export default function HomePage() {
   return (
@@ -20,6 +21,11 @@ export default function HomePage() {
           hideFilters
           heading="Featured Projects"
           subheading="Highlights with media case studies."
+          headerBelow={(
+            <Link href="/projects" className="btn btn-outline-light btn-sm">
+              Bekijk alle projecten
+            </Link>
+          )}
         />
         <Experience />
         <About />
