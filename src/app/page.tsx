@@ -22,8 +22,8 @@ export default function HomePage() {
           heading="Featured Projects"
           subheading="Highlights with media case studies."
           headerBelow={(
-            <Link href="/projects" className="btn btn-outline-light btn-sm">
-              Bekijk alle projecten
+            <Link href="/projects" className="btn btn-amber btn-sm">
+              All projects
             </Link>
           )}
         />
