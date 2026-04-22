@@ -1,3 +1,4 @@
+import Link from 'next/link';
 import Container from 'react-bootstrap/Container';
 import { experience } from '@/data/portfolio';
 
@@ -26,6 +27,13 @@ export default function Experience() {
                   <li key={h}>{h}</li>
                 ))}
               </ul>
+              {item.caseStudyHref ? (
+                <div className="mt-3">
+                  <Link href={item.caseStudyHref} className="btn btn-outline-light btn-sm">
+                    {item.caseStudyLabel ?? 'Read case study'}
+                  </Link>
+                </div>
+              ) : null}
             </div>
           ))}
         </div>

@@ -34,6 +34,16 @@ export type Profile = {
   tagline: string;
 };
 
+export type ExperienceItem = {
+  company: string;
+  title: string;
+  period: string;
+  summary: string;
+  highlights: string[];
+  caseStudyHref?: string;
+  caseStudyLabel?: string;
+};
+
 export const profile: Profile = {
   name: 'Bryan Antonis',
   role: 'DevOps Engineer',
@@ -61,7 +71,7 @@ export const metrics = [
   { label: 'Environments Managed', value: '5' },
 ];
 
-export const experience = [
+export const experience: ExperienceItem[] = [
   {
     company: 'School Project / Lab',
     title: 'DevOps Engineer (Portfolio)',
@@ -80,6 +90,8 @@ export const experience = [
     period: '2023 — 2024',
     summary:
       'Supported platform reliability and automation for internal teams.',
+    caseStudyHref: '/internship',
+    caseStudyLabel: 'Read internship case study',
     highlights: [
       'Improved deployment safety with health checks',
       'Documented runbooks and incident response steps',
