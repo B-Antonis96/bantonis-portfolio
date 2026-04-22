@@ -22,6 +22,7 @@ export type InternshipCaseStudy = {
   sections: InternshipSection[];
 };
 
+// Kept separate from the normal project data so the internship page can evolve or disappear cleanly later.
 export const internshipCaseStudy: InternshipCaseStudy = {
   slug: 'internship',
   title: 'Internship Case Study',

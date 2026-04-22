@@ -5,6 +5,7 @@ import "./globals.css";
 import CookieNotice from "@/components/CookieNotice";
 
 function getMetadataBase() {
+  // Next metadata expects absolute URLs for social images when available.
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
   if (!siteUrl) {
     return undefined;
@@ -65,6 +66,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // Apply the saved theme before React hydrates to avoid a light/dark flash on first paint.
   const themeInit = `
     (function() {
       try {
@@ -85,6 +87,7 @@ export default function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInit}
         </Script>
+        {/* Skip link keeps keyboard navigation usable even with a sticky navbar. */}
         <a className="skip-link" href="#main">
           Skip to content
         </a>

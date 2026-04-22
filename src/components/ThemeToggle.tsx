@@ -19,6 +19,7 @@ function subscribe(onStoreChange: () => void) {
     return () => {};
   }
 
+  // Keep the toggle in sync across tabs, manual theme changes, and OS theme updates.
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   const handleChange = () => onStoreChange();
 
@@ -34,6 +35,7 @@ function subscribe(onStoreChange: () => void) {
 }
 
 export default function ThemeToggle() {
+  // useSyncExternalStore avoids hydration drift for values that live outside React state.
   const theme = useSyncExternalStore(subscribe, readTheme, () => 'light');
 
   useEffect(() => {
@@ -44,6 +46,7 @@ export default function ThemeToggle() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     window.localStorage.setItem('theme', next);
     document.documentElement.setAttribute('data-theme', next);
+    // Notify any mounted listeners immediately without waiting for a reload.
     window.dispatchEvent(new Event(THEME_EVENT));
   }
 

@@ -18,6 +18,7 @@ function getProject(slug: string) {
 }
 
 function getMetadataBase() {
+  // Social previews need absolute image URLs once deployed.
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
   if (!siteUrl) {
     return undefined;
@@ -35,6 +36,7 @@ function getMetadataBase() {
 }
 
 export function generateStaticParams() {
+  // Prebuild the known project routes so detail pages stay static and fast.
   return projects.map((p) => ({ project: p.slug }));
 }
 
@@ -66,6 +68,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const project = getProject(projectSlug);
 
   if (!project) {
+    // Guard against stale links or unknown slugs.
     notFound();
   }
 
@@ -145,6 +148,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <h2 className="h5 fw-semibold mb-3 panel-title">Media</h2>
               <div className="media-grid">
                 {project.media.map((m) => {
+                  // Media is data-driven so the page can mix images, videos, and embeds per project.
                   if (m.type === 'image') {
                     return (
                       <figure key={m.src} className="media-card glass">

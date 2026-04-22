@@ -202,17 +202,31 @@ h1, h2, h3, h4, h5, h6 {
 .section-head h2,
 .section-head h3,
 .section-head-wrap h2,
-.section-head-wrap h3 {
+.section-head-wrap h3,
+.terminal-title,
+.panel-title {
   font-family: var(--font-mono);
   font-weight: 600;
+  position: relative;
+  display: inline-block;
+  padding-left: 1.6rem;
 }
 
 .section-head h2::before,
 .section-head h3::before,
 .section-head-wrap h2::before,
-.section-head-wrap h3::before {
-  content: "> ";
+.section-head-wrap h3::before,
+.terminal-title::before,
+.panel-title::before {
+  content: ">";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
   color: var(--accent);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  line-height: 1;
 }
 
 .badge-soft,
@@ -354,17 +368,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .panel-title {
-  font-family: var(--font-mono);
   color: var(--heading);
-  position: relative;
-  padding-left: 18px;
-}
-
-.panel-title::before {
-  content: ">";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
 }
 
 .project-detail-title {
@@ -763,17 +767,7 @@ body,
 }
 
 .terminal-title {
-  font-family: var(--font-mono);
   color: var(--heading);
-  position: relative;
-  padding-left: 18px;
-}
-
-.terminal-title::before {
-  content: ">";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
 }
 
 .repo-card-title,

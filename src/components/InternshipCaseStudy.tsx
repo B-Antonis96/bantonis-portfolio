@@ -7,6 +7,7 @@ import Badge from 'react-bootstrap/Badge';
 import { internshipCaseStudy } from '@/data/internship';
 
 export default function InternshipCaseStudy() {
+  // Keep the page component thin by pulling the whole case-study structure from data.
   const internship = internshipCaseStudy;
 
   return (
@@ -52,6 +53,7 @@ export default function InternshipCaseStudy() {
                 <h2 className="h5 fw-semibold mb-3 panel-title">{section.title}</h2>
                 {section.body ? <p className="section-copy mb-0">{section.body}</p> : null}
                 {section.items ? (
+                  // Some sections read better as supporting bullet points than as long paragraphs.
                   <ul className={`code-list mb-0${section.body ? ' mt-3' : ''}`}>
                     {section.items.map((item) => (
                       <li key={item}>{item}</li>

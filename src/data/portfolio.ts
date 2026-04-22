@@ -40,6 +40,7 @@ export type ExperienceItem = {
   period: string;
   summary: string;
   highlights: string[];
+  // Optional case-study links let timeline entries grow into standalone pages when needed.
   caseStudyHref?: string;
   caseStudyLabel?: string;
 };
@@ -65,6 +66,7 @@ export const skills = [
 ];
 
 export const metrics = [
+  // These are broad portfolio signals rather than hard SLA-style guarantees.
   { label: 'Automation Coverage', value: '70%+' },
   { label: 'Uptime Target', value: '99.9%' },
   { label: 'Deploy Lead Time', value: '< 1 day' },

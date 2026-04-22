@@ -27,6 +27,7 @@ export default function Experience() {
                   <li key={h}>{h}</li>
                 ))}
               </ul>
+              {/* Only show the extra CTA for timeline items that have a longer write-up. */}
               {item.caseStudyHref ? (
                 <div className="mt-3">
                   <Link href={item.caseStudyHref} className="btn btn-outline-light btn-sm">

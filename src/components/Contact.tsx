@@ -8,6 +8,7 @@ import Alert from 'react-bootstrap/Alert';
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sent' | 'error'>('idle');
+  // Keep a ref so both submit and reset can clear the uncontrolled form fields.
   const formRef = useRef<HTMLFormElement>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {

@@ -33,6 +33,7 @@ export default function Projects({
   const [tag, setTag] = useState<string>('all');
 
   const allTags = useMemo(() => {
+    // Derive filter options directly from project data so the dropdown stays in sync.
     const s = new Set<string>();
     projects.forEach(p => p.tags.forEach(t => s.add(t)));
     return ['all', ...Array.from(s).sort((a, b) => a.localeCompare(b))];
@@ -41,6 +42,8 @@ export default function Projects({
   const filtered = useMemo(() => {
     const base = featuredOnly ? projects.filter((p) => p.featured) : projects;
     const q = query.trim().toLowerCase();
+
+    // Search checks title, summary, and tags to keep the filter simple but useful.
     return base.filter(p => {
       const matchesQuery =
         !q ||
@@ -54,6 +57,7 @@ export default function Projects({
   }, [featuredOnly, query, tag]);
 
   const visible = useMemo(() => {
+    // Reuse the same component on the homepage and the full projects page.
     if (!limit) return filtered;
     return filtered.slice(0, limit);
   }, [filtered, limit]);

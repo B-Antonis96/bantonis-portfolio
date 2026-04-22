@@ -25,6 +25,7 @@ function getSnapshot() {
   }
 
   try {
+    // The banner only needs to stay dismissed for the current browser session.
     return !window.sessionStorage.getItem(STORAGE_KEY);
   } catch {
     return true;
@@ -38,7 +39,7 @@ export default function CookieNotice() {
     try {
       window.sessionStorage.setItem(STORAGE_KEY, '1');
     } catch {
-      // ignore
+      // Ignore storage failures and fall back to showing the notice again next render.
     }
     window.dispatchEvent(new Event(NOTICE_EVENT));
   }
