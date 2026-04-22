@@ -7,7 +7,7 @@ import ThemeToggle from '@/components/ThemeToggle';
 
 export default function SiteNavbar() {
   return (
-    <Navbar expand="lg" className="py-3" data-bs-theme="dark">
+    <Navbar expand="lg" className="py-3">
       <Container>
         <Navbar.Brand href="/" className="fw-semibold">
           {'<'}Portfolio{'/>'}

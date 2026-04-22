@@ -65,7 +65,7 @@ export default function Projects({
           <Row className="align-items-end g-3 mb-3">
             <Col md={6}>
               <h2 className="fw-bold mb-1">{heading}</h2>
-              <div className="text-muted-custom">{subheading}</div>
+              <div className="section-copy section-copy-compact">{subheading}</div>
               {headerBelow ? <div className="mt-3">{headerBelow}</div> : null}
             </Col>
             <Col md={6} className={hideFilters ? 'd-none' : undefined}>
@@ -75,14 +75,12 @@ export default function Projects({
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
                     placeholder="Search projects..."
-                    className="bg-transparent text-white border-secondary"
                   />
                 </Col>
                 <Col xs={5}>
                   <Form.Select
                     value={tag}
                     onChange={(e) => setTag(e.target.value)}
-                    className="bg-transparent text-white border-secondary"
                   >
                     {allTags.map(t => (
                       <option key={t} value={t}>
@@ -99,33 +97,39 @@ export default function Projects({
         <Row className="g-3">
           {visible.map((p) => (
             <Col key={p.slug} md={6} lg={4}>
-              <Card className="glass h-100 text-white">
-                <Card.Body className="p-4">
-                  <Card.Title className="fw-semibold">{p.title}</Card.Title>
-                  <Card.Text className="text-muted-custom">{p.summary}</Card.Text>
-                  <div className="text-muted-custom small mb-2">
-                    {p.role} • {p.timeline}
+              <Card className="glass project-card h-100">
+                <Card.Body className="project-card-body p-4 d-flex flex-column">
+                  <Card.Title className="project-title fw-semibold">{p.title}</Card.Title>
+                  <Card.Text className="project-summary">
+                    {p.summary}
+                  </Card.Text>
+                  <div className="project-meta">
+                    <span>{p.role}</span>
+                    <span className="project-meta-separator" aria-hidden="true">
+                      •
+                    </span>
+                    <span>{p.timeline}</span>
                   </div>
 
-                  <div className="d-flex flex-wrap gap-2 mb-3">
+                  <div className="project-tags">
                     {p.tags.map(t => (
-                      <Badge key={t} className="badge-soft">{t}</Badge>
+                      <Badge key={t} className="badge-soft project-tag">
+                        {t}
+                      </Badge>
                     ))}
                   </div>
 
-                  <ul className="text-muted-custom mb-3">
+                  <ul className="project-highlights">
                     {p.highlights.slice(0, 2).map(h => <li key={h}>{h}</li>)}
                   </ul>
 
-                  <div className="d-flex flex-wrap gap-2">
-                    <Button
-                      as={Link}
+                  <div className="d-flex flex-wrap gap-2 mt-auto">
+                    <Link
                       href={`/projects/${p.slug}`}
-                      size="sm"
-                      variant="primary"
+                      className="btn btn-primary btn-sm"
                     >
                       View details
-                    </Button>
+                    </Link>
                     {p.links.map(l => (
                       <Button
                         key={l.href}

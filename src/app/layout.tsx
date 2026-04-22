@@ -1,37 +1,46 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import { Geist, Geist_Mono } from "next/font/google";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import CookieNotice from "@/components/CookieNotice";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
+function getMetadataBase() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
+  if (!siteUrl) {
+    return undefined;
+  }
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+  const normalizedSiteUrl = siteUrl.startsWith("http")
+    ? siteUrl
+    : `https://${siteUrl}`;
+
+  try {
+    return new URL(normalizedSiteUrl);
+  } catch {
+    return undefined;
+  }
+}
+
+const metadataBase = getMetadataBase();
+const socialImage = metadataBase
+  ? new URL("/avatar.png", metadataBase).toString()
+  : undefined;
 
 export const metadata: Metadata = {
   title: "Bryan Antonis — Portfolio",
   description: "DevOps Engineer Portfolio",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"
-  ),
+  ...(metadataBase ? { metadataBase } : {}),
   openGraph: {
     title: "Bryan Antonis — Portfolio",
     description: "DevOps Engineer Portfolio",
     type: "website",
-    images: ["/avatar.png"],
+    ...(socialImage ? { images: [socialImage] } : {}),
   },
   twitter: {
     card: "summary_large_image",
     title: "Bryan Antonis — Portfolio",
     description: "DevOps Engineer Portfolio",
-    images: ["/avatar.png"],
+    ...(socialImage ? { images: [socialImage] } : {}),
   },
   icons: {
     icon: [
@@ -72,9 +81,7 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
-      >
+      <body className="antialiased">
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInit}
         </Script>

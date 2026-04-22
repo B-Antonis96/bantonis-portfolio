@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import Container from 'react-bootstrap/Container';
 import SiteNavbar from '@/components/SiteNavbar';
 import Projects from '@/components/Projects';
 import Footer from '@/components/Footer';

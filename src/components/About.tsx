@@ -11,15 +11,24 @@ export default function About() {
         <div className="glass p-4 p-md-5">
           <Row className="g-4">
             <Col lg={6}>
-              <h2 className="fw-bold mb-2">About</h2>
-              <p className="text-muted-custom mb-0">
+              <h2 className="fw-bold mb-2 terminal-title">About</h2>
+              <p className="section-copy mb-0">
                 I focus on reliability, automation, and clarity. I enjoy building platforms that are
                 observable by default, safe to change, and easy to operate. I’m aiming for a DevOps / Platform
                 role where I can improve delivery speed and system resilience.
               </p>
+              <div className="mt-4">
+                <a
+                  href="/Bryan-Antonis-CV.md"
+                  download="Bryan-Antonis-CV.md"
+                  className="btn btn-amber btn-sm"
+                >
+                  Download CV
+                </a>
+              </div>
             </Col>
             <Col lg={6}>
-              <h3 className="h5 fw-semibold mb-3">Skills</h3>
+              <h3 className="h5 fw-semibold mb-3 panel-title">Skills</h3>
               <div className="d-flex flex-wrap gap-2">
                 {skills.map(s => (
                   <Badge key={s} className="badge-soft">{s}</Badge>

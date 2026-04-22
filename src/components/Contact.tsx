@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
@@ -8,6 +8,7 @@ import Alert from 'react-bootstrap/Alert';
 
 export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sent' | 'error'>('idle');
+  const formRef = useRef<HTMLFormElement>(null);
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -17,22 +18,27 @@ export default function Contact() {
     try {
       await new Promise((r) => setTimeout(r, 400));
       setStatus('sent');
-      (e.currentTarget as HTMLFormElement).reset();
+      formRef.current?.reset();
     } catch {
       setStatus('error');
     }
+  }
+
+  function resetForm() {
+    formRef.current?.reset();
+    setStatus('idle');
   }
 
   return (
     <section id="contact" className="section">
       <Container>
         <div className="glass p-4 p-md-5">
-          <h2 className="fw-bold mb-2">Contact</h2>
-          <p className="text-muted-custom mb-4">
+          <h2 className="fw-bold mb-2 terminal-title">Contact</h2>
+          <p className="section-copy mb-4">
             Drop a message. (Later you can wire this to a Spring Boot API, email, or database.)
           </p>
 
-          <Form onSubmit={onSubmit}>
+          <Form ref={formRef} onSubmit={onSubmit}>
             <div className="d-grid gap-3" style={{ maxWidth: 720 }}>
               <Form.Group controlId="contactName">
                 <Form.Label className="visually-hidden">Name</Form.Label>
@@ -41,7 +47,6 @@ export default function Contact() {
                   name="name"
                   placeholder="Your name"
                   autoComplete="name"
-                  className="bg-transparent text-white border-secondary"
                 />
               </Form.Group>
               <Form.Group controlId="contactEmail">
@@ -52,7 +57,6 @@ export default function Contact() {
                   type="email"
                   placeholder="Your email"
                   autoComplete="email"
-                  className="bg-transparent text-white border-secondary"
                 />
               </Form.Group>
               <Form.Group controlId="contactMessage">
@@ -63,7 +67,6 @@ export default function Contact() {
                   as="textarea"
                   rows={5}
                   placeholder="Your message"
-                  className="bg-transparent text-white border-secondary"
                 />
               </Form.Group>
               <div className="d-flex gap-2">
@@ -71,7 +74,7 @@ export default function Contact() {
                 <Button
                   type="button"
                   variant="outline-light"
-                  onClick={() => setStatus('idle')}
+                  onClick={resetForm}
                 >
                   Reset
                 </Button>

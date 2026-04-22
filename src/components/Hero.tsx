@@ -53,7 +53,7 @@ export default function Hero() {
                   </h1>
 
                   <p
-                    className="fs-5 text-muted-custom mb-4"
+                    className="hero-summary mb-4"
                     style={{ maxWidth: 760 }}
                   >
                     {profile.tagline}
@@ -64,24 +64,26 @@ export default function Hero() {
                       View projects
                     </Button>
                     <Button
-                      href={profile.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={profile.linkedin || undefined}
+                      target={profile.linkedin ? '_blank' : undefined}
+                      rel={profile.linkedin ? 'noopener noreferrer' : undefined}
                       variant="outline-light"
                     >
                       LinkedIn
                     </Button>
-                    <Button
-                      href={profile.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      variant="outline-light"
-                    >
-                      GitHub
-                    </Button>
+                    {profile.github ? (
+                      <Button
+                        href={profile.github}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="outline-light"
+                      >
+                        GitHub
+                      </Button>
+                    ) : null}
                   </div>
 
-                  <div className="mt-4 text-muted-custom">
+                  <div className="hero-meta mt-4">
                     <small>
                       {profile.location} • {profile.email}
                     </small>

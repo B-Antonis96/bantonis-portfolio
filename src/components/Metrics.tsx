@@ -10,8 +10,8 @@ export default function Metrics() {
         <div className="glass p-4 p-md-5">
           <Row className="g-3">
             <Col md={4}>
-              <h2 className="fw-bold mb-2">Impact Snapshot</h2>
-              <p className="text-muted-custom mb-0">
+              <h2 className="fw-bold mb-2 terminal-title">Impact Snapshot</h2>
+              <p className="section-copy mb-0">
                 Operational focus, measured by reliability and delivery outcomes.
               </p>
             </Col>

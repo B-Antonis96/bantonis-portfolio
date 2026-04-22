@@ -17,6 +17,23 @@ function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
+function getMetadataBase() {
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
+  if (!siteUrl) {
+    return undefined;
+  }
+
+  const normalizedSiteUrl = siteUrl.startsWith('http')
+    ? siteUrl
+    : `https://${siteUrl}`;
+
+  try {
+    return new URL(normalizedSiteUrl);
+  } catch {
+    return undefined;
+  }
+}
+
 export function generateStaticParams() {
   return projects.map((p) => ({ project: p.slug }));
 }
@@ -26,15 +43,20 @@ export async function generateMetadata({ params }: PageProps) {
   if (!projectSlug) return {};
   const project = getProject(projectSlug);
   if (!project) return {};
+  const metadataBase = getMetadataBase();
+  const imageUrls = metadataBase
+    ? project.media
+        .filter((m) => m.type === 'image')
+        .map((m) => new URL(m.src, metadataBase).toString())
+    : undefined;
+
   return {
     title: `${project.title} — Bryan Antonis`,
     description: project.summary,
     openGraph: {
       title: project.title,
       description: project.summary,
-      images: project.media
-        .filter((m) => m.type === 'image')
-        .map((m) => m.src),
+      ...(imageUrls && imageUrls.length > 0 ? { images: imageUrls } : {}),
     },
   };
 }
@@ -52,8 +74,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <Container>
         <div className="mb-4">
           <div>
-            <h1 className="fw-bold mb-2">{project.title}</h1>
-            <p className="text-muted-custom mb-0" style={{ maxWidth: 760 }}>
+            <h1 className="fw-bold mb-2 project-detail-title">{project.title}</h1>
+            <p className="project-detail-summary mb-0" style={{ maxWidth: 760 }}>
               {project.summary}
             </p>
             <div className="d-flex flex-wrap gap-2 mt-3">
@@ -79,13 +101,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <Row className="g-4">
           <Col lg={7}>
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">Context</h2>
-              <p className="text-muted-custom mb-0">{project.context}</p>
+              <h2 className="h5 fw-semibold mb-3 panel-title">Context</h2>
+              <p className="section-copy mb-0">{project.context}</p>
             </div>
 
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">Goals</h2>
-              <ul className="text-muted-custom mb-0">
+              <h2 className="h5 fw-semibold mb-3 panel-title">Goals</h2>
+              <ul className="code-list mb-0">
                 {project.goals.map((g) => (
                   <li key={g}>{g}</li>
                 ))}
@@ -93,8 +115,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">Approach</h2>
-              <ul className="text-muted-custom mb-0">
+              <h2 className="h5 fw-semibold mb-3 panel-title">Approach</h2>
+              <ul className="code-list mb-0">
                 {project.approach.map((a) => (
                   <li key={a}>{a}</li>
                 ))}
@@ -102,8 +124,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">Results</h2>
-              <ul className="text-muted-custom mb-0">
+              <h2 className="h5 fw-semibold mb-3 panel-title">Results</h2>
+              <ul className="code-list mb-0">
                 {project.results.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
@@ -111,8 +133,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">Risks & Mitigations</h2>
-              <ul className="text-muted-custom mb-0">
+              <h2 className="h5 fw-semibold mb-3 panel-title">Risks & Mitigations</h2>
+              <ul className="code-list mb-0">
                 {project.risks.map((r) => (
                   <li key={r}>{r}</li>
                 ))}
@@ -120,7 +142,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <div className="mt-4">
-              <h2 className="h5 fw-semibold mb-3">Media</h2>
+              <h2 className="h5 fw-semibold mb-3 panel-title">Media</h2>
               <div className="media-grid">
                 {project.media.map((m) => {
                   if (m.type === 'image') {
@@ -134,7 +156,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                           className="media-img"
                         />
                         {m.caption && (
-                          <figcaption className="text-muted-custom small p-3">
+                          <figcaption className="media-caption p-3">
                             {m.caption}
                           </figcaption>
                         )}
@@ -149,7 +171,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                           <source src={m.src} />
                         </video>
                         {m.caption && (
-                          <figcaption className="text-muted-custom small p-3">
+                          <figcaption className="media-caption p-3">
                             {m.caption}
                           </figcaption>
                         )}
@@ -168,7 +190,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                         />
                       </div>
                       {m.caption && (
-                        <figcaption className="text-muted-custom small p-3">
+                        <figcaption className="media-caption p-3">
                           {m.caption}
                         </figcaption>
                       )}
@@ -181,8 +203,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
           <Col lg={5}>
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">System Overview</h2>
-              <ul className="text-muted-custom mb-0">
+              <h2 className="h5 fw-semibold mb-3 panel-title">System Overview</h2>
+              <ul className="code-list mb-0">
                 {project.systemOverview.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -190,7 +212,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">Tech Stack</h2>
+              <h2 className="h5 fw-semibold mb-3 panel-title">Tech Stack</h2>
               <div className="d-flex flex-wrap gap-2">
                 {project.stack.map((s) => (
                   <span key={s} className="stack-chip">
@@ -201,8 +223,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3">Key Highlights</h2>
-              <ul className="text-muted-custom mb-0">
+              <h2 className="h5 fw-semibold mb-3 panel-title">Key Highlights</h2>
+              <ul className="code-list mb-0">
                 {project.highlights.map((h) => (
                   <li key={h}>{h}</li>
                 ))}
@@ -210,21 +232,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
 
             <div className="glass p-4">
-              <h2 className="h5 fw-semibold mb-3">Links</h2>
-              <div className="d-flex flex-wrap gap-2">
-                {project.links.map((l) => (
-                  <Button
-                    key={l.href}
-                    href={l.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    size="sm"
-                    variant="outline-light"
-                  >
-                    {l.label}
-                  </Button>
-                ))}
-              </div>
+              <h2 className="h5 fw-semibold mb-3 panel-title">Links</h2>
+              {project.links.length > 0 ? (
+                <div className="d-flex flex-wrap gap-2">
+                  {project.links.map((l) => (
+                    <Button
+                      key={l.href}
+                      href={l.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      size="sm"
+                      variant="outline-light"
+                    >
+                      {l.label}
+                    </Button>
+                  ))}
+                </div>
+              ) : (
+                <p className="section-copy section-copy-compact mb-0">
+                  External links are not published for this project yet.
+                </p>
+              )}
             </div>
           </Col>
         </Row>

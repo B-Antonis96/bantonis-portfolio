@@ -24,14 +24,23 @@ export type Project = {
   }[];
 };
 
-export const profile = {
+export type Profile = {
+  name: string;
+  role: string;
+  location: string;
+  email: string;
+  github?: string;
+  linkedin?: string;
+  tagline: string;
+};
+
+export const profile: Profile = {
   name: 'Bryan Antonis',
   role: 'DevOps Engineer',
   location: 'Belgium',
   email: 'bryan.antonis96@gmail.com',
   github: 'https://github.com/B-Antonis96',
-  // TODO: replace with your real LinkedIn URL.
-  linkedin: 'https://www.linkedin.com/in/youruser',
+  linkedin: 'https://linkedin.com/in/bryan-antonis',
   tagline: 'I build reliable platforms, automate everything, and ship clean systems.',
 };
 
@@ -121,11 +130,7 @@ export const projects: Project[] = [
     timeline: 'Q1 2024 — ongoing',
     featured: true,
     tags: ['Kubernetes', 'GitOps', 'Monitoring'],
-    links: [
-      // TODO: replace placeholder URLs with real links.
-      { label: 'GitHub', href: 'https://github.com/youruser/project' },
-      { label: 'Live Demo', href: 'https://example.com' },
-    ],
+    links: [],
     highlights: [
       'GitOps deployment pipeline and environment promotion',
       'Cluster monitoring with alerting and dashboards',
@@ -177,10 +182,7 @@ export const projects: Project[] = [
     timeline: 'Q3 2023',
     featured: true,
     tags: ['Ceph', 'Ansible', 'Storage'],
-    links: [
-      // TODO: replace placeholder URL with a real case study link.
-      { label: 'Case study', href: 'https://example.com' },
-    ],
+    links: [],
     highlights: [
       'Pre-flight validation + health gates',
       'Parallelized migration workflow',
