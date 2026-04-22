@@ -3,10 +3,10 @@ import Link from 'next/link';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import { notFound } from 'next/navigation';
 
+import TagChip from '@/components/TagChip';
 import { projects } from '@/data/portfolio';
 
 type PageProps = {
@@ -82,8 +82,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.summary}
             </p>
             <div className="d-flex flex-wrap gap-2 mt-3">
-              <span className="meta-chip">{project.role}</span>
-              <span className="meta-chip">{project.timeline}</span>
+              <TagChip variant="meta">{project.role}</TagChip>
+              <TagChip variant="meta">{project.timeline}</TagChip>
             </div>
             <div className="mt-3">
               <Link href="/projects" className="btn btn-amber">
@@ -95,9 +95,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         <div className="d-flex flex-wrap gap-2 mb-4">
           {project.tags.map((t) => (
-            <Badge key={t} className="badge-soft">
-              {t}
-            </Badge>
+            <TagChip key={t}>{t}</TagChip>
           ))}
         </div>
 
@@ -219,9 +217,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <h2 className="h5 fw-semibold mb-3 panel-title">Tech Stack</h2>
               <div className="d-flex flex-wrap gap-2">
                 {project.stack.map((s) => (
-                  <span key={s} className="stack-chip">
+                  <TagChip key={s} variant="stack">
                     {s}
-                  </span>
+                  </TagChip>
                 ))}
               </div>
             </div>

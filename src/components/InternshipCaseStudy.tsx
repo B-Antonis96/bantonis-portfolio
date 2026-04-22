@@ -2,8 +2,8 @@ import Link from 'next/link';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Badge from 'react-bootstrap/Badge';
 
+import TagChip from '@/components/TagChip';
 import { internshipCaseStudy } from '@/data/internship';
 
 export default function InternshipCaseStudy() {
@@ -19,9 +19,9 @@ export default function InternshipCaseStudy() {
             {internship.summary}
           </p>
           <div className="d-flex flex-wrap gap-2 mt-3">
-            <span className="meta-chip">{internship.role}</span>
-            <span className="meta-chip">{internship.period}</span>
-            <span className="meta-chip">{internship.company}</span>
+            <TagChip variant="meta">{internship.role}</TagChip>
+            <TagChip variant="meta">{internship.period}</TagChip>
+            <TagChip variant="meta">{internship.company}</TagChip>
           </div>
           <div className="mt-3 d-flex flex-wrap gap-2">
             <Link href="/" className="btn btn-amber btn-sm">
@@ -35,9 +35,7 @@ export default function InternshipCaseStudy() {
 
         <div className="d-flex flex-wrap gap-2 mb-4">
           {internship.focus.map((item) => (
-            <Badge key={item} className="badge-soft">
-              {item}
-            </Badge>
+            <TagChip key={item}>{item}</TagChip>
           ))}
         </div>
 
@@ -105,9 +103,9 @@ export default function InternshipCaseStudy() {
               <h2 className="h5 fw-semibold mb-3 panel-title">Tech Stack</h2>
               <div className="d-flex flex-wrap gap-2">
                 {internship.stack.map((item) => (
-                  <span key={item} className="stack-chip">
+                  <TagChip key={item} variant="stack">
                     {item}
-                  </span>
+                  </TagChip>
                 ))}
               </div>
             </div>

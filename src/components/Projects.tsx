@@ -5,11 +5,11 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Card from 'react-bootstrap/Card';
-import Badge from 'react-bootstrap/Badge';
 import Button from 'react-bootstrap/Button';
 import Form from 'react-bootstrap/Form';
 import Link from 'next/link';
 
+import TagChip from '@/components/TagChip';
 import { projects } from '@/data/portfolio';
 
 type ProjectsProps = {
@@ -117,9 +117,9 @@ export default function Projects({
 
                   <div className="project-tags">
                     {p.tags.map(t => (
-                      <Badge key={t} className="badge-soft project-tag">
+                      <TagChip key={t} variant="project">
                         {t}
-                      </Badge>
+                      </TagChip>
                     ))}
                   </div>
 

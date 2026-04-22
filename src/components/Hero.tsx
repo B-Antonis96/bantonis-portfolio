@@ -3,7 +3,7 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
-import Badge from 'react-bootstrap/Badge';
+import TagChip from '@/components/TagChip';
 import { profile } from '@/data/portfolio';
 
 export default function Hero() {
@@ -40,9 +40,7 @@ export default function Hero() {
                   </div>
 
                   <div className="mt-3">
-                    <Badge className="badge-soft fw-semibold">
-                      {profile.role}
-                    </Badge>
+                    <TagChip className="fw-semibold">{profile.role}</TagChip>
                   </div>
                 </Col>
 
