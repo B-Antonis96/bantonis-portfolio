@@ -82,8 +82,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.summary}
             </p>
             <div className="d-flex flex-wrap gap-2 mt-3">
-              <TagChip variant="meta">{project.role}</TagChip>
-              <TagChip variant="meta">{project.timeline}</TagChip>
+              <TagChip>{project.role}</TagChip>
+              <TagChip>{project.timeline}</TagChip>
             </div>
             <div className="mt-3">
               <Link href="/projects" className="btn btn-amber">
@@ -217,9 +217,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <h2 className="h5 fw-semibold mb-3 panel-title">Tech Stack</h2>
               <div className="d-flex flex-wrap gap-2">
                 {project.stack.map((s) => (
-                  <TagChip key={s} variant="stack">
-                    {s}
-                  </TagChip>
+                  <TagChip key={s}>{s}</TagChip>
                 ))}
               </div>
             </div>

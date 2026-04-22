@@ -117,9 +117,7 @@ export default function Projects({
 
                   <div className="project-tags">
                     {p.tags.map(t => (
-                      <TagChip key={t} variant="project">
-                        {t}
-                      </TagChip>
+                      <TagChip key={t}>{t}</TagChip>
                     ))}
                   </div>
 

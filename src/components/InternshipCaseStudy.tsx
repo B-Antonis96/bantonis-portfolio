@@ -19,9 +19,9 @@ export default function InternshipCaseStudy() {
             {internship.summary}
           </p>
           <div className="d-flex flex-wrap gap-2 mt-3">
-            <TagChip variant="meta">{internship.role}</TagChip>
-            <TagChip variant="meta">{internship.period}</TagChip>
-            <TagChip variant="meta">{internship.company}</TagChip>
+            <TagChip>{internship.role}</TagChip>
+            <TagChip>{internship.period}</TagChip>
+            <TagChip>{internship.company}</TagChip>
           </div>
           <div className="mt-3 d-flex flex-wrap gap-2">
             <Link href="/" className="btn btn-amber btn-sm">
@@ -103,9 +103,7 @@ export default function InternshipCaseStudy() {
               <h2 className="h5 fw-semibold mb-3 panel-title">Tech Stack</h2>
               <div className="d-flex flex-wrap gap-2">
                 {internship.stack.map((item) => (
-                  <TagChip key={item} variant="stack">
-                    {item}
-                  </TagChip>
+                  <TagChip key={item}>{item}</TagChip>
                 ))}
               </div>
             </div>
