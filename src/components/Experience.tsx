@@ -1,15 +1,17 @@
 import Link from 'next/link';
 import Container from 'react-bootstrap/Container';
-import { experience } from '@/data/portfolio';
+import { experience, homeContent } from '@/data/portfolio';
 
 export default function Experience() {
+  const { experience: experienceContent } = homeContent;
+
   return (
     <section id="experience" className="section">
       <Container>
         <div className="section-head">
-          <h2 className="fw-bold mb-1">Experience</h2>
+          <h2 className="fw-bold mb-1">{experienceContent.heading}</h2>
           <p className="section-copy section-copy-compact mb-0">
-            Focused on reliability, automation, and clear operational outcomes.
+            {experienceContent.description}
           </p>
         </div>
 
@@ -31,7 +33,7 @@ export default function Experience() {
               {item.caseStudyHref ? (
                 <div className="mt-3">
                   <Link href={item.caseStudyHref} className="btn btn-outline-light btn-sm">
-                    {item.caseStudyLabel ?? 'Read case study'}
+                    {item.caseStudyLabel ?? experienceContent.fallbackCaseStudyLabel}
                   </Link>
                 </div>
               ) : null}

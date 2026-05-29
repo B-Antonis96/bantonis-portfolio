@@ -7,6 +7,8 @@ import Footer from '@/components/Footer';
 import Metrics from '@/components/Metrics';
 import Experience from '@/components/Experience';
 import Link from 'next/link';
+import { homeContent } from '@/data/portfolio';
+import { pageContent } from '@/data/site';
 
 export default function HomePage() {
   return (
@@ -19,11 +21,11 @@ export default function HomePage() {
           featuredOnly
           limit={3}
           hideFilters
-          heading="Featured Projects"
-          subheading="Highlights with media case studies."
+          heading={homeContent.featuredProjects.heading}
+          subheading={homeContent.featuredProjects.subheading}
           headerBelow={(
             <Link href="/projects" className="btn btn-amber btn-sm">
-              All projects
+              {pageContent.home.featuredProjects.allProjectsLabel}
             </Link>
           )}
         />

@@ -4,9 +4,11 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import TagChip from '@/components/TagChip';
-import { profile } from '@/data/portfolio';
+import { homeContent, profile } from '@/data/portfolio';
 
 export default function Hero() {
+  const { hero } = homeContent;
+
   return (
     <section className="section">
       <Container>
@@ -31,7 +33,7 @@ export default function Hero() {
                   >
                     <Image
                       src="/avatar.png"
-                      alt={`${profile.name} avatar`}
+                      alt={`${profile.name} ${hero.avatarAltSuffix}`}
                       width={220}
                       height={220}
                       priority
@@ -59,7 +61,7 @@ export default function Hero() {
 
                   <div className="d-flex flex-wrap gap-2">
                     <Button href="#projects" variant="primary">
-                      View projects
+                      {hero.primaryCtaLabel}
                     </Button>
                     <Button
                       href={profile.linkedin || undefined}
@@ -67,7 +69,7 @@ export default function Hero() {
                       rel={profile.linkedin ? 'noopener noreferrer' : undefined}
                       variant="outline-light"
                     >
-                      LinkedIn
+                      {hero.linkedinLabel}
                     </Button>
                     {profile.github ? (
                       <Button
@@ -76,7 +78,7 @@ export default function Hero() {
                         rel="noopener noreferrer"
                         variant="outline-light"
                       >
-                        GitHub
+                        {hero.githubLabel}
                       </Button>
                     ) : null}
                   </div>

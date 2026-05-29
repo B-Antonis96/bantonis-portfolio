@@ -2,10 +2,11 @@ import Link from 'next/link';
 import SiteNavbar from '@/components/SiteNavbar';
 import Projects from '@/components/Projects';
 import Footer from '@/components/Footer';
+import { pageContent } from '@/data/site';
 
 export const metadata = {
-  title: 'Projects — Bryan Antonis',
-  description: 'Project case studies, media, and outcomes.',
+  title: pageContent.projects.metadataTitle,
+  description: pageContent.projects.metadataDescription,
 };
 
 export default function ProjectsPage() {
@@ -14,11 +15,11 @@ export default function ProjectsPage() {
       <SiteNavbar />
       <main id="main">
         <Projects
-          heading="All Projects"
-          subheading="Browse every case study and experiment."
+          heading={pageContent.projects.heading}
+          subheading={pageContent.projects.subheading}
           headerBelow={
             <Link href="/" className="btn btn-amber btn-sm">
-              Back to home
+              {pageContent.projects.backHomeLabel}
             </Link>
           }
         />

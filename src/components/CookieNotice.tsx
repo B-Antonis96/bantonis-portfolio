@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import Button from 'react-bootstrap/Button';
+import { cookieNoticeContent } from '@/data/site';
 
 const STORAGE_KEY = 'cookie-notice-dismissed';
 const NOTICE_EVENT = 'portfolio-cookie-notice-change';
@@ -49,11 +50,11 @@ export default function CookieNotice() {
   return (
     <div className="cookie-banner glass">
       <div className="cookie-text">
-        <strong>Quick note:</strong> No tracking cookies are used on this site. This banner is just here to satisfy legal requirements and to let you know that I care about your privacy.
+        <strong>{cookieNoticeContent.title}</strong> {cookieNoticeContent.body}
       </div>
       <div className="cookie-actions">
         <Button size="sm" className="btn-amber" onClick={dismiss}>
-          Dismiss
+          {cookieNoticeContent.dismissLabel}
         </Button>
       </div>
     </div>

@@ -10,6 +10,7 @@ import Form from 'react-bootstrap/Form';
 import Link from 'next/link';
 
 import TagChip from '@/components/TagChip';
+import { projectsBrowserContent } from '@/data/site';
 import { projects } from '@/data/portfolio';
 
 type ProjectsProps = {
@@ -25,8 +26,8 @@ export default function Projects({
   featuredOnly = false,
   limit,
   hideFilters = false,
-  heading = 'Projects',
-  subheading = 'A selection of work and experiments.',
+  heading = projectsBrowserContent.defaultHeading,
+  subheading = projectsBrowserContent.defaultSubheading,
   headerBelow,
 }: ProjectsProps) {
   const [query, setQuery] = useState('');
@@ -78,7 +79,7 @@ export default function Projects({
                   <Form.Control
                     value={query}
                     onChange={(e) => setQuery(e.target.value)}
-                    placeholder="Search projects..."
+                    placeholder={projectsBrowserContent.searchPlaceholder}
                   />
                 </Col>
                 <Col xs={5}>
@@ -88,7 +89,7 @@ export default function Projects({
                   >
                     {allTags.map(t => (
                       <option key={t} value={t}>
-                        {t === 'all' ? 'All tags' : t}
+                        {t === 'all' ? projectsBrowserContent.allTagsLabel : t}
                       </option>
                     ))}
                   </Form.Select>
@@ -130,7 +131,7 @@ export default function Projects({
                       href={`/projects/${p.slug}`}
                       className="btn btn-primary btn-sm"
                     >
-                      View details
+                      {projectsBrowserContent.viewDetailsLabel}
                     </Link>
                     {p.links.map(l => (
                       <Button

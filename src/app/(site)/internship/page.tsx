@@ -1,10 +1,11 @@
 import SiteNavbar from '@/components/SiteNavbar';
 import Footer from '@/components/Footer';
 import InternshipCaseStudy from '@/components/InternshipCaseStudy';
+import { internshipCaseStudy } from '@/data/internship';
 
 export const metadata = {
-  title: 'Internship — Bryan Antonis',
-  description: 'A case study page about my internship work in platform reliability, automation, and operations.',
+  title: internshipCaseStudy.metadataTitle,
+  description: internshipCaseStudy.metadataDescription,
 };
 
 export default function InternshipPage() {

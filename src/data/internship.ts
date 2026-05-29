@@ -8,6 +8,8 @@ export type InternshipCaseStudy = {
   slug: string;
   title: string;
   summary: string;
+  metadataTitle: string;
+  metadataDescription: string;
   company: string;
   role: string;
   period: string;
@@ -20,6 +22,19 @@ export type InternshipCaseStudy = {
   stack: string[];
   highlights: string[];
   sections: InternshipSection[];
+  navigation: {
+    backHomeLabel: string;
+    backExperienceLabel: string;
+  };
+  sectionLabels: {
+    overview: string;
+    scope: string;
+    contributions: string;
+    challenges: string;
+    learning: string;
+    stack: string;
+    highlights: string;
+  };
 };
 
 // Kept separate from the normal project data so the internship page can evolve or disappear cleanly later.
@@ -28,6 +43,9 @@ export const internshipCaseStudy: InternshipCaseStudy = {
   title: 'Internship Case Study',
   summary:
     'A long-form look at my internship work around platform reliability, automation, delivery safety, and internal operational support.',
+  metadataTitle: 'Internship — Bryan Antonis',
+  metadataDescription:
+    'A case study page about my internship work in platform reliability, automation, and operations.',
   company: 'Stage / Internship',
   role: 'DevOps / Platform Engineer Intern',
   period: '2023 — 2024',
@@ -61,6 +79,19 @@ export const internshipCaseStudy: InternshipCaseStudy = {
     'Better operational clarity through runbooks and internal documentation',
     'Hands-on exposure to platform engineering concerns in a real team setting',
   ],
+  navigation: {
+    backHomeLabel: 'Back to home',
+    backExperienceLabel: 'Back to experience',
+  },
+  sectionLabels: {
+    overview: 'Overview',
+    scope: 'Scope',
+    contributions: 'Contributions',
+    challenges: 'Challenges',
+    learning: 'Learning',
+    stack: 'Tech Stack',
+    highlights: 'Key Highlights',
+  },
   sections: [
     {
       title: 'Context',

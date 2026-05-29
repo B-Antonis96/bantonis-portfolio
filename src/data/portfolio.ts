@@ -45,6 +45,61 @@ export type ExperienceItem = {
   caseStudyLabel?: string;
 };
 
+export const homeContent = {
+  hero: {
+    avatarAltSuffix: 'avatar',
+    primaryCtaLabel: 'View projects',
+    linkedinLabel: 'LinkedIn',
+    githubLabel: 'GitHub',
+  },
+  metrics: {
+    heading: 'Impact Snapshot',
+    description: 'Operational focus, measured by reliability and delivery outcomes.',
+  },
+  featuredProjects: {
+    heading: 'Featured Projects',
+    subheading: 'Highlights with media case studies.',
+  },
+  experience: {
+    heading: 'Experience',
+    description: 'Focused on reliability, automation, and clear operational outcomes.',
+    fallbackCaseStudyLabel: 'Read case study',
+  },
+  about: {
+    heading: 'About',
+    paragraphs: [
+      'I’m a DevOps-oriented student and builder who enjoys turning infrastructure and delivery work into clear, repeatable systems. I focus on reliability, automation, and clarity, with a strong interest in platform engineering, observability, and operational safety.',
+      'Most of my work revolves around Linux, CI/CD, Kubernetes, scripting, and documentation that helps teams move faster with less friction. I prefer practical solutions, clean structure, and systems that are easy to understand and maintain.',
+    ],
+    downloadCvLabel: 'Download CV',
+    cvHref: '/Bryan-Antonis-CV.md',
+    cvDownloadName: 'Bryan-Antonis-CV.md',
+    skillsHeading: 'Skills',
+  },
+  contact: {
+    heading: 'Contact',
+    description: 'Drop a message. (Later you can wire this to a Spring Boot API, email, or database.)',
+    fields: {
+      name: {
+        label: 'Name',
+        placeholder: 'Your name',
+      },
+      email: {
+        label: 'Email',
+        placeholder: 'Your email',
+      },
+      message: {
+        label: 'Message',
+        placeholder: 'Your message',
+      },
+    },
+    sendLabel: 'Send',
+    resetLabel: 'Reset',
+    successMessage: 'Message sent!',
+    errorMessage: 'Something went wrong.',
+  },
+};
+
 export const profile: Profile = {
   name: 'Bryan Antonis',
   role: 'DevOps Engineer',

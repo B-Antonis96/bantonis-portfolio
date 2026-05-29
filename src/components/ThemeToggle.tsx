@@ -2,6 +2,7 @@
 
 import { useEffect, useSyncExternalStore } from 'react';
 import Button from 'react-bootstrap/Button';
+import { themeToggleContent } from '@/data/site';
 
 type Theme = 'light' | 'dark';
 const THEME_EVENT = 'portfolio-theme-change';
@@ -55,9 +56,9 @@ export default function ThemeToggle() {
       onClick={toggle}
       size="sm"
       variant={theme === 'dark' ? 'outline-light' : 'outline-dark'}
-      aria-label="Toggle theme"
+      aria-label={themeToggleContent.ariaLabel}
     >
-      {theme === 'dark' ? '🌙 Dark' : '☀️ Light'}
+      {theme === 'dark' ? themeToggleContent.darkLabel : themeToggleContent.lightLabel}
     </Button>
   );
 }

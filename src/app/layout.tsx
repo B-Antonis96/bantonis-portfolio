@@ -3,6 +3,7 @@ import Script from "next/script";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import CookieNotice from "@/components/CookieNotice";
+import { layoutContent, siteMetadata } from "@/data/site";
 
 function getMetadataBase() {
   // Next metadata expects absolute URLs for social images when available.
@@ -24,23 +25,23 @@ function getMetadataBase() {
 
 const metadataBase = getMetadataBase();
 const socialImage = metadataBase
-  ? new URL("/avatar.png", metadataBase).toString()
+  ? new URL(siteMetadata.socialImagePath, metadataBase).toString()
   : undefined;
 
 export const metadata: Metadata = {
-  title: "Bryan Antonis — Portfolio",
-  description: "DevOps Engineer Portfolio",
+  title: siteMetadata.title,
+  description: siteMetadata.description,
   ...(metadataBase ? { metadataBase } : {}),
   openGraph: {
-    title: "Bryan Antonis — Portfolio",
-    description: "DevOps Engineer Portfolio",
+    title: siteMetadata.title,
+    description: siteMetadata.description,
     type: "website",
     ...(socialImage ? { images: [socialImage] } : {}),
   },
   twitter: {
     card: "summary_large_image",
-    title: "Bryan Antonis — Portfolio",
-    description: "DevOps Engineer Portfolio",
+    title: siteMetadata.title,
+    description: siteMetadata.description,
     ...(socialImage ? { images: [socialImage] } : {}),
   },
   icons: {
@@ -89,7 +90,7 @@ export default function RootLayout({
         </Script>
         {/* Skip link keeps keyboard navigation usable even with a sticky navbar. */}
         <a className="skip-link" href="#main">
-          Skip to content
+          {layoutContent.skipToContentLabel}
         </a>
         {children}
         <CookieNotice />

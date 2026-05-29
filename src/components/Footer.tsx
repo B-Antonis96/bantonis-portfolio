@@ -1,12 +1,13 @@
 import Container from 'react-bootstrap/Container';
 import { profile } from '@/data/portfolio';
+import { footerContent } from '@/data/site';
 
 export default function Footer() {
   return (
     <footer className="pb-5">
       <Container className="text-center footer-meta">
         <small>
-          © {new Date().getFullYear()} {profile.name} — Built with Next.js + React-Bootstrap
+          © {new Date().getFullYear()} {profile.name} — {footerContent.builtWithLabel}
         </small>
       </Container>
     </footer>
