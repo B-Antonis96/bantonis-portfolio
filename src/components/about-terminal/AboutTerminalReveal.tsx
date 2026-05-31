@@ -2,6 +2,7 @@
 
 import { ReactNode, useEffect, useRef } from 'react';
 
+import { aboutTerminalContent } from '@/data/aboutTerminal';
 import styles from './AboutTerminalReveal.module.css';
 
 type AboutTerminalRevealProps = {
@@ -15,6 +16,7 @@ export default function AboutTerminalReveal({ children }: AboutTerminalRevealPro
   const outputRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<(shouldScroll?: boolean) => void>(() => {});
   const hasAlreadyRevealed = hasRevealedAboutTerminal;
+  const sectionHash = `#${aboutTerminalContent.sectionId}`;
 
   useEffect(() => {
     const root = rootRef.current;
@@ -56,13 +58,13 @@ export default function AboutTerminalReveal({ children }: AboutTerminalRevealPro
       return undefined;
     }
 
-    if (reduceMotion || window.location.hash === '#about') {
+    if (reduceMotion || window.location.hash === sectionHash) {
       reveal(false);
       return undefined;
     }
 
     const handleHashChange = () => {
-      if (window.location.hash === '#about') {
+      if (window.location.hash === sectionHash) {
         reveal();
       }
     };
@@ -73,7 +75,7 @@ export default function AboutTerminalReveal({ children }: AboutTerminalRevealPro
       window.removeEventListener('hashchange', handleHashChange);
       document.documentElement.removeAttribute('data-about-terminal');
     };
-  }, []);
+  }, [sectionHash]);
 
   const className = [
     'section',
@@ -91,21 +93,28 @@ export default function AboutTerminalReveal({ children }: AboutTerminalRevealPro
   };
 
   return (
-    <section id="about" ref={rootRef} className={className}>
-      <div className={styles.commandLine}>
-        <span className={styles.commandText} aria-hidden="true">
-          <span className={styles.prompt}>bryan@portfolio:~$</span>
-          <span className={styles.command}>cat about.md</span>
-          <span className={styles.cursor} />
-        </span>
-        <button
-          type="button"
-          className={styles.enterButton}
-          onClick={handleEnterClick}
-          aria-label="Run cat about.md and open the about section"
-        >
-          Enter
-        </button>
+    <section id={aboutTerminalContent.sectionId} ref={rootRef} className={className}>
+      <div className={styles.terminalRail}>
+        <div className={styles.terminalWindow}>
+          <div className={styles.windowBar} aria-hidden="true">
+            <span className={styles.windowTitle}>{aboutTerminalContent.title}</span>
+          </div>
+          <div className={styles.commandLine}>
+            <span className={styles.commandText} aria-hidden="true">
+              <span className={styles.prompt}>{aboutTerminalContent.prompt}</span>
+              <span className={styles.command}>{aboutTerminalContent.command}</span>
+              <span className={styles.cursor} />
+            </span>
+            <button
+              type="button"
+              className={styles.enterButton}
+              onClick={handleEnterClick}
+              aria-label={aboutTerminalContent.enterAriaLabel}
+            >
+              {aboutTerminalContent.enterLabel}
+            </button>
+          </div>
+        </div>
       </div>
       <div ref={outputRef} className={styles.output}>
         {children}

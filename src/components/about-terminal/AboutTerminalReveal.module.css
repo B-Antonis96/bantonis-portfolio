@@ -7,52 +7,88 @@
   scroll-margin-top: 88px;
 }
 
-.commandLine {
+.terminalRail {
   position: relative;
   z-index: 1;
   width: 100%;
   margin: -24px auto 0;
   padding: 0 calc(var(--bs-gutter-x, 1.5rem) * 0.5);
   box-sizing: border-box;
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 10px;
+}
+
+.terminalWindow {
+  width: fit-content;
+  max-width: 100%;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--panel-border));
+  border-radius: var(--radius);
+  background:
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--panel-strong) 94%, transparent),
+      color-mix(in srgb, var(--panel) 96%, transparent)
+    );
+  box-shadow: var(--shadow);
   color: var(--mono-muted);
   font-family: var(--font-mono);
-  font-size: 0.86rem;
-  line-height: 1.6;
   transition: opacity 0.2s ease;
 }
 
 @media (min-width: 576px) {
-  .commandLine {
+  .terminalRail {
     max-width: 540px;
   }
 }
 
 @media (min-width: 768px) {
-  .commandLine {
+  .terminalRail {
     max-width: 720px;
   }
 }
 
 @media (min-width: 992px) {
-  .commandLine {
+  .terminalRail {
     max-width: 960px;
   }
 }
 
 @media (min-width: 1200px) {
-  .commandLine {
+  .terminalRail {
     max-width: 1140px;
   }
 }
 
 @media (min-width: 1400px) {
-  .commandLine {
+  .terminalRail {
     max-width: 1320px;
   }
+}
+
+.windowBar {
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 14%, var(--panel-border));
+  background: color-mix(in srgb, var(--panel-strong) 84%, transparent);
+}
+
+.windowTitle {
+  color: var(--mono-muted);
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+.commandLine {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 10px 12px 12px;
+  box-sizing: border-box;
+  color: var(--mono-muted);
+  font-size: 0.86rem;
+  line-height: 1.6;
 }
 
 .commandText {
@@ -153,7 +189,7 @@
   pointer-events: none;
 }
 
-.isEnhanced .commandLine {
+.isEnhanced .terminalRail {
   opacity: 0.74;
 }
 
@@ -164,8 +200,7 @@
   transform-origin: top center;
 }
 
-.isVisible .commandLine {
-  width: min(100% - 24px, 1140px);
+.isVisible .terminalRail {
   margin: 0 auto 14px;
   opacity: 1;
   transition: opacity 0.22s ease;
@@ -175,7 +210,7 @@
   padding: 28px 0 56px;
 }
 
-.isDismissed .commandLine {
+.isDismissed .terminalRail {
   display: none;
 }
 
@@ -248,22 +283,21 @@
     min-height: auto;
   }
 
-  .commandLine {
+  .terminalRail {
     position: static;
-    width: min(100% - 24px, 1140px);
     margin: 0 auto 14px;
     transform: none;
   }
 
   .output {
-    padding-top: 0;
+    max-height: none;
   }
 
   .cursor {
     animation: none;
   }
 
-  .isEnhanced .commandLine,
+  .isEnhanced .terminalRail,
   .isEnhanced .output {
     opacity: 1;
     clip-path: none;
