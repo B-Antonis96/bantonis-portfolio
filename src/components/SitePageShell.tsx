@@ -7,10 +7,10 @@ type SitePageShellProps = {
 
 export default function SitePageShell({ children }: SitePageShellProps) {
   return (
-    <>
+    <div className="site-page-shell">
       <SiteNavbar />
-      <main id="main">{children}</main>
+      <main id="main" className="site-page-main">{children}</main>
       <Footer />
-    </>
+    </div>
   );
 }

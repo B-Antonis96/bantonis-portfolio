@@ -4,7 +4,7 @@ import { footerContent } from '@/data/site';
 
 export default function Footer() {
   return (
-    <footer className="pb-5">
+    <footer className="site-footer pb-5">
       <Container className="text-center footer-meta">
         <small>
           © {new Date().getFullYear()} {profile.name} — {footerContent.builtWithLabel}

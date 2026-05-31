@@ -133,6 +133,23 @@ body::before {
   mix-blend-mode: soft-light;
 }
 
+.site-page-shell {
+  --navbar-offset: 73px;
+
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  padding-top: var(--navbar-offset);
+}
+
+.site-page-main {
+  flex: 1 0 auto;
+}
+
+.site-footer {
+  margin-top: 36px;
+}
+
 a {
   color: var(--accent);
   text-decoration: none;
@@ -511,8 +528,12 @@ select option {
 }
 
 .navbar {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 1100;
+  background: color-mix(in srgb, var(--bg) 82%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 10%, var(--panel-border));
   backdrop-filter: blur(10px);
 }
