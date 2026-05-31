@@ -1,3 +1,5 @@
+import type { DocumentLink } from '@/data/portfolio';
+
 export type InternshipSection = {
   title: string;
   body?: string;
@@ -15,109 +17,108 @@ export type InternshipCaseStudy = {
   period: string;
   focus: string[];
   overview: string;
-  scope: string[];
-  contributions: string[];
-  challenges: string[];
+  context: string[];
+  contribution: string[];
+  approach: string[];
   learning: string[];
-  stack: string[];
-  highlights: string[];
+  documents: DocumentLink[];
   sections: InternshipSection[];
   navigation: {
     backHomeLabel: string;
-    backExperienceLabel: string;
   };
   sectionLabels: {
     overview: string;
-    scope: string;
-    contributions: string;
-    challenges: string;
+    context: string;
+    contribution: string;
+    approach: string;
     learning: string;
-    stack: string;
-    highlights: string;
+    documents: string;
   };
 };
 
-// Kept separate from the normal project data so the internship page can evolve or disappear cleanly later.
 export const internshipCaseStudy: InternshipCaseStudy = {
   slug: 'internship',
-  title: 'Internship Case Study',
+  title: 'Internship',
   summary:
-    'A long-form look at my internship work around platform reliability, automation, delivery safety, and internal operational support.',
+    'A structured overview of my internship assignment, my contribution, and the mandatory supporting documents.',
   metadataTitle: 'Internship — Bryan Antonis',
   metadataDescription:
-    'A case study page about my internship work in platform reliability, automation, and operations.',
+    'Internship overview with summary, contribution, approach, reflection, and supporting documents.',
   company: 'Stage / Internship',
   role: 'DevOps / Platform Engineer Intern',
   period: '2023 — 2024',
-  focus: ['Automation', 'Platform Reliability', 'Documentation', 'Operations'],
+  focus: ['Assignment', 'Contribution', 'Approach', 'Documents'],
   overview:
-    'This page documents the internship as one connected case study rather than a collection of smaller projects. The work centered on improving operational consistency, reducing manual tasks, and making platform changes safer for internal teams.',
-  scope: [
-    'Supported daily platform and automation work for internal users and delivery teams',
-    'Worked on scripts, runbooks, validation steps, and operational improvements',
-    'Focused on practical changes that improved clarity, repeatability, and safety',
+    'This section is meant as a concise case study of the internship assignment. The emphasis is on what the assignment was, how I approached it, and what I delivered, without turning the page into a week-by-week logbook.',
+  context: [
+    'Operational support in an existing technical environment',
+    'Automation and platform-related tasks with practical business impact',
+    'Documentation and validation work to make recurring tasks safer and clearer',
   ],
-  contributions: [
-    'Improved deployment confidence with validation checks and safer workflows',
-    'Reduced repetitive manual work through scripting and infrastructure-oriented automation',
-    'Documented procedures and runbooks to make recurring operational tasks easier to follow',
-    'Helped turn implicit team knowledge into clearer, reusable technical steps',
+  contribution: [
+    'Supported platform and automation work for internal users and delivery teams',
+    'Improved clarity around recurring operational procedures',
+    'Contributed to safer workflows by introducing checks and structure',
   ],
-  challenges: [
-    'Working in an existing environment with established constraints and team practices',
-    'Balancing speed of delivery with caution around operational risk',
-    'Understanding systems deeply enough to automate them without hiding important details',
+  approach: [
+    'Understood the current process before proposing automation',
+    'Documented recurring tasks so they could be reviewed and reused',
+    'Focused on practical improvements that reduced avoidable risk',
   ],
   learning: [
-    'How platform work depends as much on communication and documentation as on scripting',
-    'Why safe automation matters more than automation for its own sake',
-    'How to approach unfamiliar infrastructure by observing, documenting, and iterating carefully',
+    'How infrastructure work depends on both technical execution and communication',
+    'Why safe automation and clear documentation matter in real environments',
+    'How to contribute in an existing platform context without exposing sensitive details',
   ],
-  stack: ['Linux', 'GitLab', 'CI/CD', 'Ansible', 'Python', 'Shell', 'Documentation'],
-  highlights: [
-    'Deployment safety improvements through checks and process refinement',
-    'Better operational clarity through runbooks and internal documentation',
-    'Hands-on exposure to platform engineering concerns in a real team setting',
+  documents: [
+    {
+      title: 'Project Plan',
+      description: 'Mandatory internship planning document.',
+      format: 'PDF',
+      required: true,
+      available: false,
+      openInNewTab: true,
+    },
+    {
+      title: 'Realization / Thesis',
+      description: 'Mandatory realization document using the full 5W1H approach.',
+      format: 'PDF',
+      required: true,
+      available: false,
+      openInNewTab: true,
+    },
+    {
+      title: 'Reflection',
+      description: 'Mandatory reflection document.',
+      format: 'PDF',
+      required: true,
+      available: false,
+      openInNewTab: true,
+    },
   ],
   navigation: {
     backHomeLabel: 'Back to home',
-    backExperienceLabel: 'Back to experience',
   },
   sectionLabels: {
     overview: 'Overview',
-    scope: 'Scope',
-    contributions: 'Contributions',
-    challenges: 'Challenges',
-    learning: 'Learning',
-    stack: 'Tech Stack',
-    highlights: 'Key Highlights',
+    context: 'Context',
+    contribution: 'My Contribution',
+    approach: 'Approach',
+    learning: 'Reflection & Learning',
+    documents: 'Documents',
   },
   sections: [
     {
-      title: 'Context',
+      title: 'Assignment Summary',
       body:
-        'The internship was less about building a single isolated application and more about contributing to reliability and maintainability across an existing technical environment. That made the work broader, more operational, and closer to real platform engineering than a typical portfolio project.',
+        'Use this block for the abstract or synopsis of the internship assignment. This is the place to explain the assignment clearly in past tense and in a concise professional style.',
     },
     {
-      title: 'Assignment',
-      body:
-        'My role focused on supporting automation and platform-related work where repeatability, visibility, and safe execution mattered. The main value came from improving workflows and reducing uncertainty around technical changes.',
-    },
-    {
-      title: 'Approach',
+      title: 'Supporting Notes',
       items: [
-        'Start by understanding the current process before proposing automation',
-        'Document recurring work so the team can review and reuse it',
-        'Add validation and structure where manual work created avoidable risk',
-        'Prefer small, practical improvements over broad rewrites',
-      ],
-    },
-    {
-      title: 'Outcome',
-      items: [
-        'More consistent operational workflows',
-        'Clearer documentation for recurring tasks and troubleshooting',
-        'A better understanding of how delivery safety and reliability are handled in practice',
+        'Keep the focus on what the internship assignment was and how it was handled',
+        'Avoid a chronological week-by-week report structure',
+        'Keep confidential details abstract where necessary',
       ],
     },
   ],

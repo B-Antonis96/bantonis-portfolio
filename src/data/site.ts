@@ -12,9 +12,8 @@ export const navigationContent = {
   brandLabel: '<Portfolio/>',
   links: [
     { href: '/', label: 'Home' },
-    { href: '/#experience', label: 'Experience' },
     { href: '/#about', label: 'About' },
-    { href: '/#contact', label: 'Contact' },
+    { href: '/experience', label: 'Experience' },
     { href: '/projects', label: 'Projects' },
     { href: '/internship', label: 'Internship' },
   ],
@@ -38,10 +37,8 @@ export const footerContent = {
 };
 
 export const projectsBrowserContent = {
-  defaultHeading: 'Projects',
-  defaultSubheading: 'A selection of work and experiments.',
-  searchPlaceholder: 'Search projects...',
-  allTagsLabel: 'All tags',
+  defaultHeading: 'Achievements & Projects',
+  defaultSubheading: 'A selection of work, achievements, and technical case studies.',
   viewDetailsLabel: 'View details',
 };
 
@@ -50,27 +47,39 @@ export const pageContent = {
     featuredProjects: {
       allProjectsLabel: 'All projects',
     },
+    experience: {
+      allExperienceLabel: 'All experience',
+    },
+  },
+  experience: {
+    metadataTitle: 'Experience — Bryan Antonis',
+    metadataDescription: 'A concise overview of work experience, roles, and deliveries.',
+    heading: 'Experience',
+    subheading: 'Roles, responsibilities, and work deliveries presented in a concise format.',
+    backHomeLabel: 'Back to home',
   },
   projects: {
     metadataTitle: 'Projects — Bryan Antonis',
     metadataDescription: 'Project case studies, media, and outcomes.',
-    heading: 'All Projects',
-    subheading: 'Browse every case study and experiment.',
+    heading: 'Achievements & Projects',
+    subheading: 'Browse project case studies and selected technical work.',
     backHomeLabel: 'Back to home',
   },
   projectDetail: {
     backToProjectsLabel: 'Back to projects',
     linksEmptyState: 'External links are not published for this project yet.',
+    documentsEmptyState: 'No supporting documents are published for this project yet.',
     sectionLabels: {
       context: 'Context',
-      goals: 'Goals',
+      contribution: 'My Contribution',
+      teamContext: 'Team Context',
       approach: 'Approach',
       results: 'Results',
-      risks: 'Risks & Mitigations',
+      evidence: 'Evidence',
       media: 'Media',
       systemOverview: 'System Overview',
       stack: 'Tech Stack',
-      highlights: 'Key Highlights',
+      documents: 'Documents',
       links: 'Links',
     },
   },

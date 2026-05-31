@@ -1,8 +1,16 @@
+import Image from 'next/image';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
+
 import TagChip from '@/components/TagChip';
-import { homeContent, skills } from '@/data/portfolio';
+import {
+  aboutContacts,
+  aboutSocials,
+  homeContent,
+  profile,
+  skills,
+} from '@/data/portfolio';
 
 export default function About() {
   const { about } = homeContent;
@@ -12,30 +20,87 @@ export default function About() {
       <Container>
         <div className="glass p-4 p-md-5">
           <Row className="g-4">
-            <Col lg={6}>
-              <h2 className="fw-bold mb-2 terminal-title">{about.heading}</h2>
-              <p className="section-copy mb-3">
-                {about.paragraphs[0]}
-              </p>
-              <p className="section-copy section-copy-compact mb-0">
-                {about.paragraphs[1]}
-              </p>
-              <div className="mt-4">
-                <a
-                  href={about.cvHref}
-                  download={about.cvDownloadName}
-                  className="btn btn-amber btn-sm"
-                >
-                  {about.downloadCvLabel}
-                </a>
+            <Col lg={4}>
+              <div
+                className="glass d-inline-flex align-items-center justify-content-center"
+                style={{
+                  width: 220,
+                  height: 220,
+                  borderRadius: '50%',
+                  overflow: 'hidden',
+                }}
+              >
+                <Image
+                  src="/avatar.png"
+                  alt={`${profile.name} ${about.photoAltSuffix}`}
+                  width={220}
+                  height={220}
+                  style={{ objectFit: 'cover' }}
+                />
               </div>
             </Col>
-            <Col lg={6}>
-              <h3 className="h5 fw-semibold mb-3 panel-title">{about.skillsHeading}</h3>
-              <div className="d-flex flex-wrap gap-2">
-                {skills.map(s => (
-                  <TagChip key={s}>{s}</TagChip>
-                ))}
+
+            <Col lg={8}>
+              <h2 className="fw-bold mb-2 terminal-title">{about.heading}</h2>
+              <p className="section-copy mb-3">{about.intro}</p>
+              {about.paragraphs.map((paragraph) => (
+                <p key={paragraph} className="section-copy section-copy-compact mb-3">
+                  {paragraph}
+                </p>
+              ))}
+
+              <div className="d-flex flex-wrap gap-2 mb-4">
+                <a
+                  href={about.cv.href}
+                  download={about.cv.downloadName}
+                  className="btn btn-amber btn-sm"
+                >
+                  {about.cv.label}
+                </a>
+              </div>
+
+              <Row className="g-4">
+                <Col md={6}>
+                  <h3 className="h5 fw-semibold mb-3 panel-title">{about.contactHeading}</h3>
+                  <div className="d-grid gap-2">
+                    {aboutContacts.map((item) => (
+                      <div key={item.label}>
+                        <div className="fw-semibold">{item.label}</div>
+                        {item.href ? (
+                          <a href={item.href}>{item.value}</a>
+                        ) : (
+                          <div>{item.value}</div>
+                        )}
+                      </div>
+                    ))}
+                  </div>
+                </Col>
+
+                <Col md={6}>
+                  <h3 className="h5 fw-semibold mb-3 panel-title">{about.socialsHeading}</h3>
+                  <div className="d-flex flex-wrap gap-2">
+                    {aboutSocials.map((item) => (
+                      <a
+                        key={item.label}
+                        href={item.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="btn btn-outline-light btn-sm"
+                      >
+                        {item.label}
+                      </a>
+                    ))}
+                  </div>
+                </Col>
+              </Row>
+
+              <div className="mt-4">
+                <h3 className="h5 fw-semibold mb-3 panel-title">{about.skillsHeading}</h3>
+                <div className="d-flex flex-wrap gap-2">
+                  {skills.map((skill) => (
+                    <TagChip key={skill}>{skill}</TagChip>
+                  ))}
+                </div>
               </div>
             </Col>
           </Row>

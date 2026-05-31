@@ -1,6 +1,5 @@
-import SiteNavbar from '@/components/SiteNavbar';
-import Footer from '@/components/Footer';
-import InternshipCaseStudy from '@/components/InternshipCaseStudy';
+import Internship from '@/components/Internship';
+import SitePageShell from '@/components/SitePageShell';
 import { internshipCaseStudy } from '@/data/internship';
 
 export const metadata = {
@@ -10,12 +9,8 @@ export const metadata = {
 
 export default function InternshipPage() {
   return (
-    <>
-      <SiteNavbar />
-      <main id="main">
-        <InternshipCaseStudy />
-      </main>
-      <Footer />
-    </>
+    <SitePageShell>
+      <Internship />
+    </SitePageShell>
   );
 }

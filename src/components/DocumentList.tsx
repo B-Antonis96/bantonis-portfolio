@@ -1,0 +1,49 @@
+import type { DocumentLink } from '@/data/portfolio';
+
+type DocumentListProps = {
+  documents: DocumentLink[];
+  emptyState?: string;
+};
+
+export default function DocumentList({
+  documents,
+  emptyState = 'No documents available.',
+}: DocumentListProps) {
+  if (documents.length === 0) {
+    return <p className="section-copy section-copy-compact mb-0">{emptyState}</p>;
+  }
+
+  return (
+    <div className="d-grid gap-3">
+      {documents.map((document) => {
+        const suffix = [
+          document.required ? 'Required' : undefined,
+          document.format,
+          document.available === false ? 'To be added' : undefined,
+        ]
+          .filter(Boolean)
+          .join(' • ');
+
+        return (
+          <div key={document.title} className="glass p-3">
+            <div className="fw-semibold">{document.title}</div>
+            {document.description ? (
+              <p className="section-copy section-copy-compact mb-2">{document.description}</p>
+            ) : null}
+            {suffix ? <small className="footer-meta d-block mb-2">{suffix}</small> : null}
+            {document.href && document.available !== false ? (
+              <a
+                href={document.href}
+                target={document.openInNewTab ? '_blank' : undefined}
+                rel={document.openInNewTab ? 'noopener noreferrer' : undefined}
+                className="btn btn-outline-light btn-sm"
+              >
+                Open document
+              </a>
+            ) : null}
+          </div>
+        );
+      })}
+    </div>
+  );
+}

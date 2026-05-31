@@ -1,7 +1,6 @@
 import Link from 'next/link';
-import SiteNavbar from '@/components/SiteNavbar';
 import Projects from '@/components/Projects';
-import Footer from '@/components/Footer';
+import SitePageShell from '@/components/SitePageShell';
 import { pageContent } from '@/data/site';
 
 export const metadata = {
@@ -11,10 +10,10 @@ export const metadata = {
 
 export default function ProjectsPage() {
   return (
-    <>
-      <SiteNavbar />
-      <main id="main">
+    <SitePageShell>
+      <>
         <Projects
+          pageIntro
           heading={pageContent.projects.heading}
           subheading={pageContent.projects.subheading}
           headerBelow={
@@ -23,8 +22,7 @@ export default function ProjectsPage() {
             </Link>
           }
         />
-      </main>
-      <Footer />
-    </>
+      </>
+    </SitePageShell>
   );
 }

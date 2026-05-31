@@ -1,27 +1,55 @@
+export type ExternalLink = {
+  label: string;
+  href: string;
+};
+
+export type DocumentLink = {
+  title: string;
+  description?: string;
+  href?: string;
+  format?: string;
+  required?: boolean;
+  available?: boolean;
+  openInNewTab?: boolean;
+};
+
+export type MediaItem = {
+  type: 'image' | 'video' | 'embed';
+  src: string;
+  alt?: string;
+  caption?: string;
+};
+
+export type ContactItem = {
+  label: string;
+  value: string;
+  href?: string;
+};
+
+export type SocialItem = {
+  label: string;
+  href: string;
+};
+
 export type Project = {
   slug: string;
   title: string;
   summary: string;
-  details: string[];
   role: string;
-  context: string;
-  goals: string[];
-  approach: string[];
-  results: string[];
-  risks: string[];
-  systemOverview: string[];
-  stack: string[];
   timeline: string;
   tags: string[];
-  links: { label: string; href: string }[];
-  highlights: string[];
+  context: string;
+  contribution: string[];
+  teamContext?: string;
+  approach: string[];
+  results: string[];
+  evidence: string[];
+  systemOverview: string[];
+  stack: string[];
+  links: ExternalLink[];
+  documents?: DocumentLink[];
+  media: MediaItem[];
   featured?: boolean;
-  media: {
-    type: 'image' | 'video' | 'embed';
-    src: string;
-    alt?: string;
-    caption?: string;
-  }[];
 };
 
 export type Profile = {
@@ -35,68 +63,55 @@ export type Profile = {
 };
 
 export type ExperienceItem = {
+  slug: string;
   company: string;
   title: string;
   period: string;
+  location?: string;
+  employmentType?: string;
   summary: string;
-  highlights: string[];
-  // Optional case-study links let timeline entries grow into standalone pages when needed.
-  caseStudyHref?: string;
-  caseStudyLabel?: string;
+  achievements: string[];
+  deliveries: string[];
+  technologies?: string[];
 };
 
 export const homeContent = {
   hero: {
-    avatarAltSuffix: 'avatar',
+    eyebrow: 'Bachelor Portfolio',
+    title: 'Graduation portfolio for a DevOps-oriented IT profile.',
+    purpose:
+      'This site bundles my profile, work experience, internship case study, and selected projects in one structured portfolio for external reviewers.',
     primaryCtaLabel: 'View projects',
-    linkedinLabel: 'LinkedIn',
-    githubLabel: 'GitHub',
-  },
-  metrics: {
-    heading: 'Impact Snapshot',
-    description: 'Operational focus, measured by reliability and delivery outcomes.',
+    secondaryCtaLabel: 'View internship',
+    aboutCtaLabel: 'About me',
   },
   featuredProjects: {
-    heading: 'Featured Projects',
-    subheading: 'Highlights with media case studies.',
+    heading: 'Achievements & Projects',
+    subheading: 'A compact selection of work, school projects, and technical case studies.',
   },
   experience: {
     heading: 'Experience',
-    description: 'Focused on reliability, automation, and clear operational outcomes.',
-    fallbackCaseStudyLabel: 'Read case study',
+    description:
+      'A concise overview of roles, responsibilities, and work deliveries without disclosing confidential details.',
+    allExperienceLabel: 'All experience',
   },
   about: {
-    heading: 'About',
+    heading: 'About Me',
+    intro:
+      'I am a DevOps-oriented student with a strong interest in automation, infrastructure, and operational reliability.',
     paragraphs: [
-      'I’m a DevOps-oriented student and builder who enjoys turning infrastructure and delivery work into clear, repeatable systems. I focus on reliability, automation, and clarity, with a strong interest in platform engineering, observability, and operational safety.',
-      'Most of my work revolves around Linux, CI/CD, Kubernetes, scripting, and documentation that helps teams move faster with less friction. I prefer practical solutions, clean structure, and systems that are easy to understand and maintain.',
+      'I prefer practical systems that are easy to understand, maintain, and hand over. My work usually combines Linux, scripting, CI/CD, infrastructure tooling, and documentation.',
+      'This portfolio is structured as a graduation portfolio: a short introduction to who I am, a concise overview of my work experience, a dedicated internship section, and a selection of achievements and projects.',
     ],
-    downloadCvLabel: 'Download CV',
-    cvHref: '/Bryan-Antonis-CV.md',
-    cvDownloadName: 'Bryan-Antonis-CV.md',
-    skillsHeading: 'Skills',
-  },
-  contact: {
-    heading: 'Contact',
-    description: 'Drop a message. (Later you can wire this to a Spring Boot API, email, or database.)',
-    fields: {
-      name: {
-        label: 'Name',
-        placeholder: 'Your name',
-      },
-      email: {
-        label: 'Email',
-        placeholder: 'Your email',
-      },
-      message: {
-        label: 'Message',
-        placeholder: 'Your message',
-      },
+    photoAltSuffix: 'profile photo',
+    cv: {
+      label: 'Download CV',
+      href: '/Bryan-Antonis-CV.md',
+      downloadName: 'Bryan-Antonis-CV.md',
     },
-    sendLabel: 'Send',
-    resetLabel: 'Reset',
-    successMessage: 'Message sent!',
-    errorMessage: 'Something went wrong.',
+    contactHeading: 'Contact Details',
+    socialsHeading: 'Socials',
+    skillsHeading: 'Skills',
   },
 };
 
@@ -107,8 +122,31 @@ export const profile: Profile = {
   email: 'bryan.antonis96@gmail.com',
   github: 'https://github.com/B-Antonis96',
   linkedin: 'https://linkedin.com/in/bryan-antonis',
-  tagline: 'I build reliable platforms, automate everything, and ship clean systems.',
+  tagline: 'Focused on automation, platform reliability, and clear technical delivery.',
 };
+
+export const aboutContacts: ContactItem[] = [
+  {
+    label: 'Location',
+    value: profile.location,
+  },
+  {
+    label: 'Email',
+    value: profile.email,
+    href: `mailto:${profile.email}`,
+  },
+];
+
+export const aboutSocials: SocialItem[] = [
+  {
+    label: 'LinkedIn',
+    href: profile.linkedin ?? '',
+  },
+  {
+    label: 'GitHub',
+    href: profile.github ?? '',
+  },
+].filter((item) => item.href);
 
 export const skills = [
   'Kubernetes / OpenShift',
@@ -117,43 +155,29 @@ export const skills = [
   'IaC (Ansible, Terraform)',
   'Observability (Prometheus, Grafana)',
   'Java / Spring',
-  'Python'
-];
-
-export const metrics = [
-  // These are broad portfolio signals rather than hard SLA-style guarantees.
-  { label: 'Automation Coverage', value: '70%+' },
-  { label: 'Uptime Target', value: '99.9%' },
-  { label: 'Deploy Lead Time', value: '< 1 day' },
-  { label: 'Environments Managed', value: '5' },
+  'Python',
 ];
 
 export const experience: ExperienceItem[] = [
   {
+    slug: 'school-lab',
     company: 'School Project / Lab',
-    title: 'DevOps Engineer (Portfolio)',
+    title: 'DevOps Engineer',
     period: '2024 — Present',
+    employmentType: 'Student project work',
     summary:
-      'Built GitOps workflows, observability stacks, and safe migration tooling in a homelab + lab setting.',
-    highlights: [
-      'Standardized CI/CD pipelines with reusable templates',
-      'Designed monitoring dashboards aligned to SLOs',
-      'Automated backup validation with scheduled restore tests',
+      'Built and documented technical environments that focus on repeatability, reliability, and safe change management.',
+    achievements: [
+      'Set up GitOps-oriented workflows for infrastructure and service changes',
+      'Standardized monitoring and dashboard structure for technical environments',
+      'Automated recurring operational checks and validation steps',
     ],
-  },
-  {
-    company: 'Stage / Internship',
-    title: 'DevOps / Platform Engineer',
-    period: '2023 — 2024',
-    summary:
-      'Supported platform reliability and automation for internal teams.',
-    caseStudyHref: '/internship',
-    caseStudyLabel: 'Read internship case study',
-    highlights: [
-      'Improved deployment safety with health checks',
-      'Documented runbooks and incident response steps',
-      'Reduced manual ops through scripting and IaC',
+    deliveries: [
+      'Reusable CI/CD and automation workflows',
+      'Monitoring dashboards and alerting baselines',
+      'Technical documentation and validation procedures',
     ],
+    technologies: ['Kubernetes', 'GitOps', 'Prometheus', 'Grafana', 'Ansible'],
   },
 ];
 
@@ -161,109 +185,105 @@ export const projects: Project[] = [
   {
     slug: 'homelab-platform',
     title: 'Homelab Platform',
-    summary: 'A modular Kubernetes homelab with GitOps, monitoring and automated backups.',
-    details: [
-      'Built a GitOps flow for cluster changes using pull requests, promotion gates, and automated drift detection.',
-      'Standardized observability with Prometheus and Grafana dashboards focused on SLOs.',
-      'Implemented automated backup workflows with scheduled validation restores.',
-    ],
+    summary:
+      'A modular Kubernetes homelab used to practice GitOps, monitoring, and operational consistency.',
     role: 'Platform / DevOps Engineer',
-    context:
-      'Needed a reliable, reproducible platform for experiments and learning while keeping operational risk low.',
-    goals: [
-      'Codify cluster changes to reduce manual drift',
-      'Create a repeatable observability baseline',
-      'Validate backups with automated restore tests',
-    ],
-    approach: [
-      'GitOps workflow for infrastructure and app deployments',
-      'SLO-driven dashboards and alert thresholds',
-      'Backup jobs with scheduled restore verification',
-    ],
-    results: [
-      'Faster, auditable deployments with rollback paths',
-      'Consistent monitoring views across services',
-      'Validated recovery workflows with periodic tests',
-    ],
-    risks: [
-      'Config drift from manual changes',
-      'Alert fatigue from noisy metrics',
-      'Backup corruption without verification',
-    ],
-    systemOverview: [
-      'K3s cluster with GitOps controller',
-      'Prometheus + Grafana for metrics and dashboards',
-      'Backup operator with scheduled restore checks',
-    ],
-    stack: ['Kubernetes', 'Argo CD', 'Prometheus', 'Grafana', 'Ansible'],
     timeline: 'Q1 2024 — ongoing',
     featured: true,
     tags: ['Kubernetes', 'GitOps', 'Monitoring'],
-    links: [],
-    highlights: [
-      'GitOps deployment pipeline and environment promotion',
-      'Cluster monitoring with alerting and dashboards',
-      'Automated backups and restore testing',
+    context:
+      'This project serves as a controlled environment for testing infrastructure changes, deployment workflows, and observability patterns.',
+    contribution: [
+      'Designed and maintained the GitOps workflow for infrastructure and application changes',
+      'Set up the monitoring baseline with dashboards and alerting structure',
+      'Added backup and restore validation flows to improve operational confidence',
     ],
+    approach: [
+      'Codified infrastructure and deployment changes through version-controlled workflows',
+      'Used dashboards and alerting to make service health visible',
+      'Focused on repeatable operational procedures instead of one-off manual actions',
+    ],
+    results: [
+      'A more structured and reproducible environment for technical experimentation',
+      'Better visibility into service health and deployment impact',
+      'Clearer recovery procedures through backup validation',
+    ],
+    evidence: [
+      'GitOps deployment flow',
+      'Observability dashboard screenshots',
+      'Backup and restore validation setup',
+    ],
+    systemOverview: [
+      'K3s cluster with GitOps controller',
+      'Prometheus and Grafana for monitoring',
+      'Automated backup validation workflows',
+    ],
+    stack: ['Kubernetes', 'Argo CD', 'Prometheus', 'Grafana', 'Ansible'],
+    links: [],
     media: [
-      { type: 'image', src: '/globe.svg', alt: 'Cluster topology diagram' },
-      { type: 'image', src: '/window.svg', alt: 'Observability dashboard' },
+      {
+        type: 'image',
+        src: '/globe.svg',
+        alt: 'Cluster topology diagram',
+      },
+      {
+        type: 'image',
+        src: '/window.svg',
+        alt: 'Observability dashboard',
+      },
     ],
   },
   {
     slug: 'ceph-migration',
     title: 'Ceph Migration Toolkit',
-    summary: 'Scripts and playbooks to migrate storage workloads safely with checks and reporting.',
-    details: [
-      'Created pre-flight health checks to reduce risky migrations.',
-      'Parallelized data movement to shorten cutover windows.',
-      'Added audit logs and rollback playbooks for safer recovery.',
-    ],
+    summary:
+      'Automation support for storage migrations with pre-checks, reporting, and rollback-oriented preparation.',
     role: 'DevOps Engineer (Automation & Storage)',
-    context:
-      'Legacy storage migrations had high risk and long maintenance windows.',
-    goals: [
-      'Reduce migration risk with health gates',
-      'Shorten cutover windows with parallel copy',
-      'Keep an audit trail and rollback plan',
-    ],
-    approach: [
-      'Pre-flight validation scripts with hard failure gates',
-      'Parallelized data copy with progress reporting',
-      'Rollback playbooks and structured audit logs',
-    ],
-    results: [
-      'Lower risk migrations through automated checks',
-      'Faster cutovers with parallel workflows',
-      'Clear audit trail for compliance and post-mortems',
-    ],
-    risks: [
-      'Data inconsistency across nodes',
-      'Unexpected performance impact during migration',
-      'Lack of rollback documentation',
-    ],
-    systemOverview: [
-      'Ceph cluster health checks',
-      'Ansible orchestration for migration runs',
-      'Structured logging + reporting output',
-    ],
-    stack: ['Ceph', 'Ansible', 'Python', 'Linux'],
     timeline: 'Q3 2023',
     featured: true,
     tags: ['Ceph', 'Ansible', 'Storage'],
-    links: [],
-    highlights: [
-      'Pre-flight validation + health gates',
-      'Parallelized migration workflow',
-      'Rollback strategy and audit logs',
+    context:
+      'The goal was to make storage migration work more structured and less risky by adding repeatable checks and operational guidance.',
+    contribution: [
+      'Prepared validation logic before migration activities started',
+      'Structured the migration workflow so progress and results were easier to follow',
+      'Added rollback-oriented thinking and reporting to support safer execution',
     ],
+    teamContext:
+      'This was handled in a broader operational context, so the emphasis is on my contribution to the workflow and safeguards rather than on disclosing environment-specific details.',
+    approach: [
+      'Started from pre-flight validation and clear stop conditions',
+      'Focused on reducing avoidable manual risk during migration work',
+      'Kept the process observable with logs and reporting outputs',
+    ],
+    results: [
+      'More consistent preparation for migration work',
+      'Better visibility into execution and follow-up',
+      'A safer structure for teams working with storage changes',
+    ],
+    evidence: [
+      'Validation checks and health gates',
+      'Migration workflow structure',
+      'Reporting and rollback preparation',
+    ],
+    systemOverview: [
+      'Ceph cluster checks',
+      'Ansible orchestration for migration runs',
+      'Structured logs and reporting output',
+    ],
+    stack: ['Ceph', 'Ansible', 'Python', 'Linux'],
+    links: [],
     media: [
       {
         type: 'image',
         src: '/projects/ceph-migration.svg',
         alt: 'Ceph migration toolkit preview',
       },
-      { type: 'image', src: '/window.svg', alt: 'Playbook run summary' },
+      {
+        type: 'image',
+        src: '/window.svg',
+        alt: 'Playbook run summary',
+      },
     ],
   },
 ];

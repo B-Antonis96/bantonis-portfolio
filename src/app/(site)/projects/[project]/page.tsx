@@ -6,6 +6,9 @@ import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 import { notFound } from 'next/navigation';
 
+import DetailPanel from '@/components/DetailPanel';
+import DocumentList from '@/components/DocumentList';
+import SitePageShell from '@/components/SitePageShell';
 import TagChip from '@/components/TagChip';
 import { profile, projects } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
@@ -75,190 +78,143 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   }
 
   return (
-    <main id="main" className="section">
-      <Container>
-        <div className="mb-4">
-          <div>
+    <SitePageShell>
+      <section className="section">
+        <Container>
+          <div className="mb-4">
             <h1 className="fw-bold mb-2 project-detail-title">{project.title}</h1>
-            <p className="project-detail-summary mb-0" style={{ maxWidth: 760 }}>
+            <p className="project-detail-summary mb-0" style={{ maxWidth: 840 }}>
               {project.summary}
             </p>
             <div className="d-flex flex-wrap gap-2 mt-3">
               <TagChip>{project.role}</TagChip>
               <TagChip>{project.timeline}</TagChip>
+              {project.tags.map((tag) => (
+                <TagChip key={tag}>{tag}</TagChip>
+              ))}
             </div>
-            <div className="mt-3">
-              <Link href="/projects" className="btn btn-amber">
+            <div className="mt-3 d-flex flex-wrap gap-2">
+              <Link href="/projects" className="btn btn-amber btn-sm">
                 {projectDetail.backToProjectsLabel}
               </Link>
             </div>
           </div>
-        </div>
 
-        <div className="d-flex flex-wrap gap-2 mb-4">
-          {project.tags.map((t) => (
-            <TagChip key={t}>{t}</TagChip>
-          ))}
-        </div>
+          <Row className="g-4">
+            <Col lg={7}>
+              <DetailPanel title={projectDetail.sectionLabels.context} body={project.context} />
+              <DetailPanel title={projectDetail.sectionLabels.contribution} items={project.contribution} />
+              {project.teamContext ? (
+                <DetailPanel title={projectDetail.sectionLabels.teamContext} body={project.teamContext} />
+              ) : null}
+              <DetailPanel title={projectDetail.sectionLabels.approach} items={project.approach} />
+              <DetailPanel title={projectDetail.sectionLabels.results} items={project.results} />
+              <DetailPanel title={projectDetail.sectionLabels.evidence} items={project.evidence} />
 
-        <Row className="g-4">
-          <Col lg={7}>
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.context}</h2>
-              <p className="section-copy mb-0">{project.context}</p>
-            </div>
+              <div className="mt-4">
+                <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.media}</h2>
+                <div className="media-grid">
+                  {project.media.map((mediaItem) => {
+                    if (mediaItem.type === 'image') {
+                      return (
+                        <figure key={mediaItem.src} className="media-card glass">
+                          <Image
+                            src={mediaItem.src}
+                            alt={mediaItem.alt ?? project.title}
+                            width={640}
+                            height={420}
+                            className="media-img"
+                          />
+                          {mediaItem.caption ? (
+                            <figcaption className="media-caption p-3">
+                              {mediaItem.caption}
+                            </figcaption>
+                          ) : null}
+                        </figure>
+                      );
+                    }
 
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.goals}</h2>
-              <ul className="code-list mb-0">
-                {project.goals.map((g) => (
-                  <li key={g}>{g}</li>
-                ))}
-              </ul>
-            </div>
+                    if (mediaItem.type === 'video') {
+                      return (
+                        <figure key={mediaItem.src} className="media-card glass">
+                          <video className="media-video" controls>
+                            <source src={mediaItem.src} />
+                          </video>
+                          {mediaItem.caption ? (
+                            <figcaption className="media-caption p-3">
+                              {mediaItem.caption}
+                            </figcaption>
+                          ) : null}
+                        </figure>
+                      );
+                    }
 
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.approach}</h2>
-              <ul className="code-list mb-0">
-                {project.approach.map((a) => (
-                  <li key={a}>{a}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.results}</h2>
-              <ul className="code-list mb-0">
-                {project.results.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.risks}</h2>
-              <ul className="code-list mb-0">
-                {project.risks.map((r) => (
-                  <li key={r}>{r}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="mt-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.media}</h2>
-              <div className="media-grid">
-                {project.media.map((m) => {
-                  // Media is data-driven so the page can mix images, videos, and embeds per project.
-                  if (m.type === 'image') {
                     return (
-                      <figure key={m.src} className="media-card glass">
-                        <Image
-                          src={m.src}
-                          alt={m.alt ?? project.title}
-                          width={640}
-                          height={420}
-                          className="media-img"
-                        />
-                        {m.caption && (
+                      <figure key={mediaItem.src} className="media-card glass">
+                        <div className="media-embed">
+                          <iframe
+                            src={mediaItem.src}
+                            title={mediaItem.caption ?? project.title}
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                            allowFullScreen
+                          />
+                        </div>
+                        {mediaItem.caption ? (
                           <figcaption className="media-caption p-3">
-                            {m.caption}
+                            {mediaItem.caption}
                           </figcaption>
-                        )}
+                        ) : null}
                       </figure>
                     );
-                  }
-
-                  if (m.type === 'video') {
-                    return (
-                      <figure key={m.src} className="media-card glass">
-                        <video className="media-video" controls>
-                          <source src={m.src} />
-                        </video>
-                        {m.caption && (
-                          <figcaption className="media-caption p-3">
-                            {m.caption}
-                          </figcaption>
-                        )}
-                      </figure>
-                    );
-                  }
-
-                  return (
-                    <figure key={m.src} className="media-card glass">
-                      <div className="media-embed">
-                        <iframe
-                          src={m.src}
-                          title={m.caption ?? project.title}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                        />
-                      </div>
-                      {m.caption && (
-                        <figcaption className="media-caption p-3">
-                          {m.caption}
-                        </figcaption>
-                      )}
-                    </figure>
-                  );
-                })}
+                  })}
+                </div>
               </div>
-            </div>
-          </Col>
+            </Col>
 
-          <Col lg={5}>
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.systemOverview}</h2>
-              <ul className="code-list mb-0">
-                {project.systemOverview.map((s) => (
-                  <li key={s}>{s}</li>
-                ))}
-              </ul>
-            </div>
+            <Col lg={5}>
+              <DetailPanel title={projectDetail.sectionLabels.systemOverview} items={project.systemOverview} />
 
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.stack}</h2>
-              <div className="d-flex flex-wrap gap-2">
-                {project.stack.map((s) => (
-                  <TagChip key={s}>{s}</TagChip>
-                ))}
-              </div>
-            </div>
-
-            <div className="glass p-4 mb-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.highlights}</h2>
-              <ul className="code-list mb-0">
-                {project.highlights.map((h) => (
-                  <li key={h}>{h}</li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="glass p-4">
-              <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.links}</h2>
-              {project.links.length > 0 ? (
+              <DetailPanel title={projectDetail.sectionLabels.stack}>
                 <div className="d-flex flex-wrap gap-2">
-                  {project.links.map((l) => (
-                    <Button
-                      key={l.href}
-                      href={l.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="sm"
-                      variant="outline-light"
-                    >
-                      {l.label}
-                    </Button>
+                  {project.stack.map((stackItem) => (
+                    <TagChip key={stackItem}>{stackItem}</TagChip>
                   ))}
                 </div>
-              ) : (
-                <p className="section-copy section-copy-compact mb-0">
-                  {projectDetail.linksEmptyState}
-                </p>
-              )}
-            </div>
-          </Col>
-        </Row>
-      </Container>
-    </main>
+              </DetailPanel>
+
+              <DetailPanel title={projectDetail.sectionLabels.documents}>
+                <DocumentList
+                  documents={project.documents ?? []}
+                  emptyState={projectDetail.documentsEmptyState}
+                />
+              </DetailPanel>
+
+              <DetailPanel title={projectDetail.sectionLabels.links}>
+                {project.links.length > 0 ? (
+                  <div className="d-flex flex-wrap gap-2">
+                    {project.links.map((link) => (
+                      <Button
+                        key={link.href}
+                        href={link.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        size="sm"
+                        variant="outline-light"
+                      >
+                        {link.label}
+                      </Button>
+                    ))}
+                  </div>
+                ) : (
+                  <p className="section-copy section-copy-compact mb-0">
+                    {projectDetail.linksEmptyState}
+                  </p>
+                )}
+              </DetailPanel>
+            </Col>
+          </Row>
+        </Container>
+      </section>
+    </SitePageShell>
   );
 }
