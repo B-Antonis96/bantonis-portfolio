@@ -9,8 +9,6 @@ import { projectsBrowserContent } from '@/data/site';
 import { projects } from '@/data/portfolio';
 
 type ProjectsProps = {
-  featuredOnly?: boolean;
-  limit?: number;
   heading?: string;
   subheading?: string;
   headerBelow?: React.ReactNode;
@@ -18,16 +16,11 @@ type ProjectsProps = {
 };
 
 export default function Projects({
-  featuredOnly = false,
-  limit,
   heading = projectsBrowserContent.defaultHeading,
   subheading = projectsBrowserContent.defaultSubheading,
   headerBelow,
   pageIntro = false,
 }: ProjectsProps) {
-  const baseProjects = featuredOnly ? projects.filter((project) => project.featured) : projects;
-  const visibleProjects = limit ? baseProjects.slice(0, limit) : baseProjects;
-
   return (
     <section id="projects" className="section">
       <Container>
@@ -38,8 +31,9 @@ export default function Projects({
                 {heading}
               </h2>
               <p
-                className={pageIntro ? 'project-detail-summary mb-0' : 'section-copy section-copy-compact mb-0'}
-                style={pageIntro ? { maxWidth: 840 } : undefined}
+                className={pageIntro
+                  ? 'project-detail-summary detail-summary-max mb-0'
+                  : 'section-copy section-copy-compact mb-0'}
               >
                 {subheading}
               </p>
@@ -49,7 +43,7 @@ export default function Projects({
         </div>
 
         <Row className="g-3">
-          {visibleProjects.map((project) => (
+          {projects.map((project) => (
             <Col key={project.slug} md={6}>
               <div className="glass project-card h-100 p-4 d-flex flex-column">
                 <h3 className="project-title fw-semibold">{project.title}</h3>

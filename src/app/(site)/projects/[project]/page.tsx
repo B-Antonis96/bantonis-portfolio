@@ -83,7 +83,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <Container>
           <div className="mb-4">
             <h1 className="fw-bold mb-2 project-detail-title">{project.title}</h1>
-            <p className="project-detail-summary mb-0" style={{ maxWidth: 840 }}>
+            <p className="project-detail-summary detail-summary-max mb-0">
               {project.summary}
             </p>
             <div className="d-flex flex-wrap gap-2 mt-3">

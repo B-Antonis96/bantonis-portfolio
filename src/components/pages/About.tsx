@@ -3,6 +3,7 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
+import AboutTerminalReveal from '@/components/about-terminal/AboutTerminalReveal';
 import TagChip from '@/components/TagChip';
 import {
   aboutContacts,
@@ -16,26 +17,20 @@ export default function About() {
   const { about } = homeContent;
 
   return (
-    <section id="about" className="section">
+    <AboutTerminalReveal>
       <Container>
         <div className="glass p-4 p-md-5">
           <Row className="g-4">
             <Col lg={4}>
               <div
-                className="glass d-inline-flex align-items-center justify-content-center"
-                style={{
-                  width: 220,
-                  height: 220,
-                  borderRadius: '50%',
-                  overflow: 'hidden',
-                }}
+                className="glass about-avatar-frame d-inline-flex align-items-center justify-content-center"
               >
                 <Image
                   src="/avatar.png"
                   alt={`${profile.name} ${about.photoAltSuffix}`}
                   width={220}
                   height={220}
-                  style={{ objectFit: 'cover' }}
+                  className="about-avatar-image"
                 />
               </div>
             </Col>
@@ -106,6 +101,6 @@ export default function About() {
           </Row>
         </div>
       </Container>
-    </section>
+    </AboutTerminalReveal>
   );
 }

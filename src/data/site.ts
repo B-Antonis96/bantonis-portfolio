@@ -1,5 +1,5 @@
 export const siteMetadata = {
-  title: 'Bryan Antonis — Portfolio',
+  title: 'Bryan Antonis',
   description: 'DevOps Engineer Portfolio',
   socialImagePath: '/avatar.png',
 };
@@ -9,7 +9,7 @@ export const layoutContent = {
 };
 
 export const navigationContent = {
-  brandLabel: '<Portfolio/>',
+  brandLabel: 'Portfolio: <Bantonis/>',
   links: [
     { href: '/', label: 'Home' },
     { href: '/#about', label: 'About' },
@@ -43,14 +43,6 @@ export const projectsBrowserContent = {
 };
 
 export const pageContent = {
-  home: {
-    featuredProjects: {
-      allProjectsLabel: 'All projects',
-    },
-    experience: {
-      allExperienceLabel: 'All experience',
-    },
-  },
   experience: {
     metadataTitle: 'Experience — Bryan Antonis',
     metadataDescription: 'A concise overview of work experience, roles, and deliveries.',

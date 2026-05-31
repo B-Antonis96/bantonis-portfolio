@@ -32,8 +32,9 @@ export default function Experience({
                 {heading}
               </h2>
               <p
-                className={pageIntro ? 'project-detail-summary mb-0' : 'section-copy section-copy-compact mb-0'}
-                style={pageIntro ? { maxWidth: 840 } : undefined}
+                className={pageIntro
+                  ? 'project-detail-summary detail-summary-max mb-0'
+                  : 'section-copy section-copy-compact mb-0'}
               >
                 {subheading}
               </p>

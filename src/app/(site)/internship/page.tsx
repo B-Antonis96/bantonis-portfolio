@@ -1,4 +1,4 @@
-import Internship from '@/components/Internship';
+import Internship from '@/components/pages/Internship';
 import SitePageShell from '@/components/SitePageShell';
 import { internshipCaseStudy } from '@/data/internship';
 

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import Projects from '@/components/Projects';
+import Projects from '@/components/pages/Projects';
 import SitePageShell from '@/components/SitePageShell';
 import { pageContent } from '@/data/site';
 

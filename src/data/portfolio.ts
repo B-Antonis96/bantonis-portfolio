@@ -49,7 +49,6 @@ export type Project = {
   links: ExternalLink[];
   documents?: DocumentLink[];
   media: MediaItem[];
-  featured?: boolean;
 };
 
 export type Profile = {
@@ -83,11 +82,7 @@ export const homeContent = {
       'This site bundles my profile, work experience, internship case study, and selected projects in one structured portfolio for external reviewers.',
     primaryCtaLabel: 'View projects',
     secondaryCtaLabel: 'View internship',
-    aboutCtaLabel: 'About me',
-  },
-  featuredProjects: {
-    heading: 'Achievements & Projects',
-    subheading: 'A compact selection of work, school projects, and technical case studies.',
+    aboutCtaLabel: 'cat about.md',
   },
   experience: {
     heading: 'Experience',
@@ -189,7 +184,6 @@ export const projects: Project[] = [
       'A modular Kubernetes homelab used to practice GitOps, monitoring, and operational consistency.',
     role: 'Platform / DevOps Engineer',
     timeline: 'Q1 2024 — ongoing',
-    featured: true,
     tags: ['Kubernetes', 'GitOps', 'Monitoring'],
     context:
       'This project serves as a controlled environment for testing infrastructure changes, deployment workflows, and observability patterns.',
@@ -240,7 +234,6 @@ export const projects: Project[] = [
       'Automation support for storage migrations with pre-checks, reporting, and rollback-oriented preparation.',
     role: 'DevOps Engineer (Automation & Storage)',
     timeline: 'Q3 2023',
-    featured: true,
     tags: ['Ceph', 'Ansible', 'Storage'],
     context:
       'The goal was to make storage migration work more structured and less risky by adding repeatable checks and operational guidance.',

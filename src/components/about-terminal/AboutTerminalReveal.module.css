@@ -1,0 +1,253 @@
+.aboutTerminal {
+  min-height: 0;
+  padding: 0;
+  overflow: visible;
+  scroll-margin-top: 88px;
+}
+
+.commandLine {
+  position: fixed;
+  left: 50%;
+  bottom: max(22px, env(safe-area-inset-bottom));
+  z-index: 5;
+  width: min(calc(100vw - 24px), 1140px);
+  margin: 0;
+  padding: 0 8px;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  color: var(--mono-muted);
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  line-height: 1.6;
+  transform: translateX(-50%);
+  transition: opacity 0.2s ease;
+  will-change: transform;
+}
+
+.commandText {
+  min-width: 0;
+  white-space: nowrap;
+}
+
+.prompt {
+  color: var(--success);
+  margin-right: 10px;
+}
+
+.command {
+  color: var(--heading);
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.58em;
+  height: 1.12em;
+  margin-left: 7px;
+  transform: translateY(0.16em);
+  background: var(--accent);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--accent) 38%, transparent);
+  animation: terminalCursor 1.05s steps(2, start) infinite;
+}
+
+.enterButton {
+  flex: 0 0 auto;
+  padding: 5px 10px;
+  border: 1px solid color-mix(in srgb, var(--accent) 44%, var(--panel-border));
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--panel-strong) 86%, transparent);
+  color: var(--heading);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.2;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--accent) 12%, transparent);
+  transition:
+    background-color 0.18s ease,
+    border-color 0.18s ease,
+    color 0.18s ease,
+    transform 0.18s ease;
+}
+
+.enterButton:hover,
+.enterButton:focus-visible {
+  background: color-mix(in srgb, var(--accent) 14%, var(--panel-strong));
+  border-color: color-mix(in srgb, var(--accent) 68%, var(--panel-border));
+  color: var(--accent);
+  transform: translateY(-1px);
+}
+
+.enterButton:focus-visible {
+  outline: none;
+  box-shadow: var(--focus);
+}
+
+.output {
+  position: relative;
+  max-height: 0;
+  overflow: hidden;
+  transition:
+    max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.36s ease,
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.output::before {
+  content: "";
+  position: absolute;
+  inset: 1px 12px auto;
+  height: 1px;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--accent) 52%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transform: translateX(-16%);
+  pointer-events: none;
+}
+
+.output::after {
+  content: "";
+  position: absolute;
+  inset: 0 12px;
+  z-index: 2;
+  background: repeating-linear-gradient(
+    180deg,
+    transparent 0,
+    transparent 7px,
+    color-mix(in srgb, var(--accent) 8%, transparent) 8px
+  );
+  opacity: 0;
+  pointer-events: none;
+}
+
+.isEnhanced .commandLine {
+  opacity: 0.74;
+}
+
+.isEnhanced .output {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0 round var(--radius));
+  transform: translateY(34px) scale(0.985);
+  transform-origin: top center;
+}
+
+.isVisible .commandLine {
+  position: static;
+  width: min(100% - 24px, 1140px);
+  margin: 0 auto 14px;
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.22s ease;
+}
+
+.isVisible.aboutTerminal {
+  min-height: 100svh;
+  padding: 56px 0;
+}
+
+.isDismissed .commandLine {
+  display: none;
+}
+
+.isVisible .output {
+  opacity: 1;
+  max-height: none;
+  clip-path: inset(0 0 0 0 round var(--radius));
+  transform: translateY(0) scale(1);
+}
+
+.isVisible .output::before {
+  animation: terminalSweep 0.78s 0.16s ease-out both;
+}
+
+.isVisible .output::after {
+  animation: terminalScanlines 0.9s 0.08s ease-out both;
+}
+
+.isSettled .output,
+.isSettled .output::before,
+.isSettled .output::after {
+  animation: none;
+  transition: none;
+}
+
+@keyframes terminalCursor {
+  0%,
+  46% {
+    opacity: 1;
+  }
+
+  47%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes terminalSweep {
+  0% {
+    opacity: 0;
+    transform: translateX(-20%);
+  }
+
+  28% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translateX(20%);
+  }
+}
+
+@keyframes terminalScanlines {
+  0% {
+    opacity: 0;
+  }
+
+  24% {
+    opacity: 0.55;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .aboutTerminal {
+    min-height: auto;
+  }
+
+  .commandLine {
+    position: static;
+    width: min(100% - 24px, 1140px);
+    margin: 0 auto 14px;
+    transform: none;
+  }
+
+  .output {
+    padding-top: 0;
+  }
+
+  .cursor {
+    animation: none;
+  }
+
+  .isEnhanced .commandLine,
+  .isEnhanced .output {
+    opacity: 1;
+    clip-path: none;
+    transform: none;
+    transition: none;
+  }
+
+  .isVisible .output::before,
+  .isVisible .output::after {
+    animation: none;
+  }
+}

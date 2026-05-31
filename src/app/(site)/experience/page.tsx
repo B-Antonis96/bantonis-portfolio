@@ -1,6 +1,6 @@
 import Link from 'next/link';
 
-import Experience from '@/components/Experience';
+import Experience from '@/components/pages/Experience';
 import SitePageShell from '@/components/SitePageShell';
 import { pageContent } from '@/data/site';
 
