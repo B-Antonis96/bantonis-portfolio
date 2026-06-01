@@ -16,6 +16,7 @@ export type TerminalRevealProps = {
   revealKey?: string;
   documentDataAttribute?: string;
   documentDataValue?: string;
+  updateHashOnReveal?: boolean;
 };
 
 const revealedTerminalKeys = new Set<string>();
@@ -32,6 +33,7 @@ export default function TerminalReveal({
   revealKey,
   documentDataAttribute,
   documentDataValue = 'revealed',
+  updateHashOnReveal = false,
 }: TerminalRevealProps) {
   const rootRef = useRef<HTMLElement>(null);
   const revealRef = useRef<(shouldScroll?: boolean) => void>(() => {});
@@ -58,8 +60,15 @@ export default function TerminalReveal({
       }
     };
 
+    const updateLocationHash = () => {
+      if (updateHashOnReveal && window.location.hash !== sectionHash) {
+        history.pushState(null, '', sectionHash);
+      }
+    };
+
     const reveal = (shouldScroll = true) => {
       if (hasRevealed) {
+        updateLocationHash();
         root.scrollIntoView({ behavior: reduceMotion ? 'instant' : 'smooth', block: 'start' });
         return;
       }
@@ -69,6 +78,10 @@ export default function TerminalReveal({
       root.classList.add(styles.isVisible);
       root.classList.add(styles.isDismissed);
       markDocumentAsRevealed();
+
+      if (shouldScroll) {
+        updateLocationHash();
+      }
 
       if (shouldScroll && !reduceMotion) {
         window.setTimeout(() => {
@@ -103,7 +116,7 @@ export default function TerminalReveal({
     return () => {
       window.removeEventListener('hashchange', handleHashChange);
     };
-  }, [documentDataAttribute, documentDataValue, sectionHash, terminalKey]);
+  }, [documentDataAttribute, documentDataValue, sectionHash, terminalKey, updateHashOnReveal]);
 
   const rootClassName = [
     'section',

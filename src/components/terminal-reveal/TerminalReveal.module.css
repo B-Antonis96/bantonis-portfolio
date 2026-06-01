@@ -1,3 +1,4 @@
+/* Shell */
 .terminalReveal {
   position: relative;
   z-index: 3;
@@ -7,6 +8,7 @@
   scroll-margin-top: 88px;
 }
 
+/* Rail */
 .terminalRail {
   position: relative;
   z-index: 1;
@@ -16,6 +18,7 @@
   box-sizing: border-box;
 }
 
+/* Window */
 .terminalWindow {
   width: fit-content;
   max-width: 100%;
@@ -34,6 +37,7 @@
   transition: opacity 0.2s ease;
 }
 
+/* Breakpoints */
 @media (min-width: 576px) {
   .terminalRail {
     max-width: 540px;
@@ -64,6 +68,7 @@
   }
 }
 
+/* Title bar */
 .windowBar {
   display: flex;
   align-items: center;
@@ -79,6 +84,7 @@
   line-height: 1;
 }
 
+/* Command line */
 .commandLine {
   display: flex;
   align-items: center;
@@ -105,6 +111,7 @@
   color: var(--heading);
 }
 
+/* Cursor */
 .cursor {
   display: inline-block;
   width: 0.58em;
@@ -116,6 +123,7 @@
   animation: terminalCursor 1.05s steps(2, start) infinite;
 }
 
+/* Enter button */
 .enterButton {
   flex: 0 0 auto;
   padding: 5px 10px;
@@ -147,6 +155,7 @@
   box-shadow: var(--focus);
 }
 
+/* Output */
 .output {
   position: relative;
   max-height: 0;
@@ -189,6 +198,7 @@
   pointer-events: none;
 }
 
+/* Hidden state */
 .isEnhanced .terminalRail {
   opacity: 0.74;
 }
@@ -200,6 +210,7 @@
   transform-origin: top center;
 }
 
+/* Visible state */
 .isVisible .terminalRail {
   margin: 0 auto 14px;
   opacity: 1;
@@ -229,6 +240,7 @@
   animation: terminalScanlines 0.9s 0.08s ease-out both;
 }
 
+/* Settled state */
 .isSettled .output,
 .isSettled .output::before,
 .isSettled .output::after {
@@ -236,6 +248,7 @@
   transition: none;
 }
 
+/* Cursor animation */
 @keyframes terminalCursor {
   0%,
   46% {
@@ -248,6 +261,7 @@
   }
 }
 
+/* Reveal sweep */
 @keyframes terminalSweep {
   0% {
     opacity: 0;
@@ -264,6 +278,7 @@
   }
 }
 
+/* Scanlines */
 @keyframes terminalScanlines {
   0% {
     opacity: 0;
@@ -278,6 +293,7 @@
   }
 }
 
+/* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .terminalReveal {
     min-height: auto;
@@ -310,4 +326,3 @@
     animation: none;
   }
 }
-

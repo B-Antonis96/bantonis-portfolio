@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
 
 import { homeContent, profile } from '@/data/portfolio';
 
@@ -29,9 +28,6 @@ export default function Hero() {
                   <Link href="/internship" className="btn btn-outline-light">
                     {hero.secondaryCtaLabel}
                   </Link>
-                  <Button href="#about" variant="outline-light">
-                    {hero.aboutCtaLabel}
-                  </Button>
                 </div>
               </div>
             </Col>

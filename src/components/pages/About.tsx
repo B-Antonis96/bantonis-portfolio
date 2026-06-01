@@ -18,7 +18,11 @@ export default function About() {
   const { about } = homeContent;
 
   return (
-    <TerminalReveal {...aboutTerminalContent} documentDataAttribute="about-terminal">
+    <TerminalReveal
+      {...aboutTerminalContent}
+      documentDataAttribute="about-terminal"
+      updateHashOnReveal
+    >
       <Container>
         <div className="glass p-4 p-md-5">
           <Row className="g-4">
