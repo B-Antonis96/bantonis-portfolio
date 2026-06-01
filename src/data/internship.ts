@@ -2,6 +2,7 @@ import type { DocumentLink } from '@/data/portfolio';
 
 export type InternshipSection = {
   title: string;
+  command: string;
   body?: string;
   items?: string[];
 };
@@ -16,6 +17,21 @@ export type InternshipCaseStudy = {
   role: string;
   period: string;
   focus: string[];
+  eyebrow: string;
+  focusKicker: string;
+  focusCardLabels: {
+    role: string;
+    period: string;
+    organization: string;
+  };
+  commands: {
+    overview: string;
+    context: string;
+    contribution: string;
+    approach: string;
+    learning: string;
+    documents: string;
+  };
   overview: string;
   context: string[];
   contribution: string[];
@@ -48,6 +64,21 @@ export const internshipCaseStudy: InternshipCaseStudy = {
   role: 'DevOps / Platform Engineer Intern',
   period: '2023 — 2024',
   focus: ['Assignment', 'Contribution', 'Approach', 'Documents'],
+  eyebrow: 'Bachelor internship case study',
+  focusKicker: 'Case study focus',
+  focusCardLabels: {
+    role: 'Role',
+    period: 'Period',
+    organization: 'Organization',
+  },
+  commands: {
+    overview: 'internship / focus',
+    context: 'internship / technical context',
+    contribution: 'internship / contribution',
+    approach: 'internship / approach',
+    learning: 'internship / reflection',
+    documents: 'internship / documents',
+  },
   overview:
     'This section is meant as a concise case study of the internship assignment. The emphasis is on what the assignment was, how I approached it, and what I delivered, without turning the page into a week-by-week logbook.',
   context: [
@@ -110,11 +141,13 @@ export const internshipCaseStudy: InternshipCaseStudy = {
   sections: [
     {
       title: 'Assignment Summary',
+      command: 'internship / assignment summary',
       body:
         'Use this block for the abstract or synopsis of the internship assignment. This is the place to explain the assignment clearly in past tense and in a concise professional style.',
     },
     {
       title: 'Supporting Notes',
+      command: 'internship / supporting notes',
       items: [
         'Keep the focus on what the internship assignment was and how it was handled',
         'Avoid a chronological week-by-week report structure',

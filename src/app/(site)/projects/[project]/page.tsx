@@ -39,6 +39,10 @@ function getMetadataBase() {
   }
 }
 
+function formatProjectCommand(template: string, slug: string) {
+  return template.replace('{slug}', slug);
+}
+
 export function generateStaticParams() {
   // Prebuild the known project routes so detail pages stay static and fast.
   return projects.map((p) => ({ project: p.slug }));
@@ -71,6 +75,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const { project: projectSlug } = await params;
   const project = getProject(projectSlug);
   const { projectDetail } = pageContent;
+  const detailCommand = (template: string) => formatProjectCommand(template, projectSlug);
 
   if (!project) {
     // Guard against stale links or unknown slugs.
@@ -81,36 +86,90 @@ export default async function ProjectDetailPage({ params }: PageProps) {
     <SitePageShell>
       <section className="section">
         <Container>
-          <div className="mb-4">
-            <Link href="/projects" className="page-back-link mb-3">
-              {projectDetail.backToProjectsLabel}
-            </Link>
-            <h1 className="fw-bold mb-2 project-detail-title">{project.title}</h1>
-            <p className="project-detail-summary detail-summary-max mb-0">
-              {project.summary}
-            </p>
-            <div className="d-flex flex-wrap gap-2 mt-3">
-              <TagChip>{project.role}</TagChip>
-              <TagChip>{project.timeline}</TagChip>
-              {project.tags.map((tag) => (
-                <TagChip key={tag}>{tag}</TagChip>
-              ))}
-            </div>
+          <div className="section-head-wrap portfolio-header">
+            <Row className="align-items-end g-3 mb-4">
+              <Col lg={9}>
+                <Link href="/projects" className="page-back-link mb-3">
+                  {projectDetail.backToProjectsLabel}
+                </Link>
+                <p className="portfolio-eyebrow mb-2">{projectDetail.eyebrow}</p>
+                <h1 className="fw-bold mb-2 project-detail-title">{project.title}</h1>
+                <p className="project-detail-summary detail-summary-max mb-0">
+                  {project.summary}
+                </p>
+              </Col>
+            </Row>
           </div>
+
+          <Row className="g-3 mb-4">
+            <Col md={4}>
+              <div className="glass portfolio-focus-card h-100">
+                <span className="portfolio-focus-index">01</span>
+                <h2 className="portfolio-focus-title">{projectDetail.focusCardLabels.role}</h2>
+                <p className="portfolio-focus-copy mb-0">{project.role}</p>
+              </div>
+            </Col>
+            <Col md={4}>
+              <div className="glass portfolio-focus-card h-100">
+                <span className="portfolio-focus-index">02</span>
+                <h2 className="portfolio-focus-title">{projectDetail.focusCardLabels.timeline}</h2>
+                <p className="portfolio-focus-copy mb-0">{project.timeline}</p>
+              </div>
+            </Col>
+            <Col md={4}>
+              <div className="glass portfolio-focus-card h-100">
+                <span className="portfolio-focus-index">03</span>
+                <h2 className="portfolio-focus-title">{projectDetail.focusCardLabels.evidence}</h2>
+                <div className="portfolio-stack-tags">
+                  {project.tags.map((tag) => (
+                    <TagChip key={tag}>{tag}</TagChip>
+                  ))}
+                </div>
+              </div>
+            </Col>
+          </Row>
 
           <Row className="g-4">
             <Col lg={7}>
-              <DetailPanel title={projectDetail.sectionLabels.context} body={project.context} />
-              <DetailPanel title={projectDetail.sectionLabels.contribution} items={project.contribution} />
+              <DetailPanel
+                title={projectDetail.sectionLabels.context}
+                command={detailCommand(projectDetail.commandTemplates.context)}
+                body={project.context}
+              />
+              <DetailPanel
+                title={projectDetail.sectionLabels.contribution}
+                command={detailCommand(projectDetail.commandTemplates.contribution)}
+                items={project.contribution}
+              />
               {project.teamContext ? (
-                <DetailPanel title={projectDetail.sectionLabels.teamContext} body={project.teamContext} />
+                <DetailPanel
+                  title={projectDetail.sectionLabels.teamContext}
+                  command={detailCommand(projectDetail.commandTemplates.teamContext)}
+                  body={project.teamContext}
+                />
               ) : null}
-              <DetailPanel title={projectDetail.sectionLabels.approach} items={project.approach} />
-              <DetailPanel title={projectDetail.sectionLabels.results} items={project.results} />
-              <DetailPanel title={projectDetail.sectionLabels.evidence} items={project.evidence} />
+              <DetailPanel
+                title={projectDetail.sectionLabels.approach}
+                command={detailCommand(projectDetail.commandTemplates.approach)}
+                items={project.approach}
+              />
+              <DetailPanel
+                title={projectDetail.sectionLabels.results}
+                command={detailCommand(projectDetail.commandTemplates.results)}
+                items={project.results}
+              />
+              <DetailPanel
+                title={projectDetail.sectionLabels.evidence}
+                command={detailCommand(projectDetail.commandTemplates.evidence)}
+                items={project.evidence}
+              />
 
               <div className="mt-4">
-                <h2 className="h5 fw-semibold mb-3 panel-title">{projectDetail.sectionLabels.media}</h2>
+                <div className="portfolio-command-bar mb-3">
+                  <p className="portfolio-command mb-0">
+                    {detailCommand(projectDetail.commandTemplates.media)}
+                  </p>
+                </div>
                 <div className="media-grid">
                   {project.media.map((mediaItem) => {
                     if (mediaItem.type === 'image') {
@@ -170,24 +229,39 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </Col>
 
             <Col lg={5}>
-              <DetailPanel title={projectDetail.sectionLabels.systemOverview} items={project.systemOverview} />
+              <DetailPanel
+                title={projectDetail.sectionLabels.systemOverview}
+                command={detailCommand(projectDetail.commandTemplates.systemOverview)}
+                items={project.systemOverview}
+              />
 
-              <DetailPanel title={projectDetail.sectionLabels.stack}>
-                <div className="d-flex flex-wrap gap-2">
+              <DetailPanel
+                title={projectDetail.sectionLabels.stack}
+                command={detailCommand(projectDetail.commandTemplates.stack)}
+              >
+                <div className="portfolio-stack-tags">
                   {project.stack.map((stackItem) => (
-                    <TagChip key={stackItem}>{stackItem}</TagChip>
+                    <TagChip key={stackItem} className="portfolio-stack-chip">
+                      {stackItem}
+                    </TagChip>
                   ))}
                 </div>
               </DetailPanel>
 
-              <DetailPanel title={projectDetail.sectionLabels.documents}>
+              <DetailPanel
+                title={projectDetail.sectionLabels.documents}
+                command={detailCommand(projectDetail.commandTemplates.documents)}
+              >
                 <DocumentList
                   documents={project.documents ?? []}
                   emptyState={projectDetail.documentsEmptyState}
                 />
               </DetailPanel>
 
-              <DetailPanel title={projectDetail.sectionLabels.links}>
+              <DetailPanel
+                title={projectDetail.sectionLabels.links}
+                command={detailCommand(projectDetail.commandTemplates.links)}
+              >
                 {project.links.length > 0 ? (
                   <div className="d-flex flex-wrap gap-2">
                     {project.links.map((link) => (

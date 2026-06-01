@@ -12,11 +12,11 @@ export default function Hero() {
   return (
     <section className="section hero-terminal-stage">
       <Container>
-        <div className="glass p-4 p-md-5">
+        <div className="glass hero-card p-4 p-md-5">
           <Row className="g-4 align-items-center">
             <Col lg={7} xl={8}>
               <div className="content-max-hero">
-                <p className="project-meta mb-3">{hero.eyebrow}</p>
+                <p className="portfolio-eyebrow mb-3">{hero.eyebrow}</p>
                 <h1 className="display-5 fw-bold mb-3">{profile.name}</h1>
                 <p className="hero-summary mb-3">{hero.title}</p>
                 <p className="section-copy mb-4">{hero.purpose}</p>
@@ -36,7 +36,7 @@ export default function Hero() {
               <div className="hero-avatar-frame">
                 <Image
                   src="/avatar.png"
-                  alt={`${profile.name} profile photo`}
+                  alt={`${profile.name} ${hero.photoAltSuffix}`}
                   width={320}
                   height={320}
                   priority

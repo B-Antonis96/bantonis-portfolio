@@ -1,5 +1,6 @@
 type DetailPanelProps = {
   title: string;
+  command?: string;
   body?: string;
   items?: string[];
   children?: React.ReactNode;
@@ -7,22 +8,31 @@ type DetailPanelProps = {
 
 export default function DetailPanel({
   title,
+  command,
   body,
   items,
   children,
 }: DetailPanelProps) {
   return (
-    <div className="glass p-4 mb-4">
-      <h2 className="h5 fw-semibold mb-3 panel-title">{title}</h2>
-      {body ? <p className="section-copy mb-0">{body}</p> : null}
-      {items && items.length > 0 ? (
-        <ul className={`code-list mb-0${body ? ' mt-3' : ''}`}>
-          {items.map((item) => (
-            <li key={item}>{item}</li>
-          ))}
-        </ul>
+    <section className="glass detail-panel mb-4">
+      {command ? (
+        <div className="portfolio-command-bar">
+          <p className="portfolio-command mb-0">{command}</p>
+        </div>
       ) : null}
-      {children ? <div className={body || items?.length ? 'mt-3' : undefined}>{children}</div> : null}
-    </div>
+
+      <div className="detail-panel-body">
+        <h2 className="portfolio-panel-title panel-title">{title}</h2>
+        {body ? <p className="section-copy mb-0">{body}</p> : null}
+        {items && items.length > 0 ? (
+          <ul className={`code-list mb-0${body ? ' mt-3' : ''}`}>
+            {items.map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+        ) : null}
+        {children ? <div className={body || items?.length ? 'mt-3' : undefined}>{children}</div> : null}
+      </div>
+    </section>
   );
 }

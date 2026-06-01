@@ -24,7 +24,7 @@ export default function About() {
       updateHashOnReveal
     >
       <Container>
-        <div className="glass p-4 p-md-5">
+        <div className="glass about-card p-4 p-md-5">
           <Row className="g-4">
             <Col lg={4}>
               <div
@@ -64,7 +64,7 @@ export default function About() {
                   <h3 className="h5 fw-semibold mb-3 panel-title">{about.contactHeading}</h3>
                   <div className="d-grid gap-2">
                     {aboutContacts.map((item) => (
-                      <div key={item.label}>
+                  <div key={item.label} className="profile-meta-item">
                         <div className="fw-semibold">{item.label}</div>
                         {item.href ? (
                           <a href={item.href}>{item.value}</a>

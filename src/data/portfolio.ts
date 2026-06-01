@@ -69,8 +69,21 @@ export type ExperienceItem = {
   location?: string;
   employmentType?: string;
   summary: string;
-  achievements: string[];
-  deliveries: string[];
+  sections: {
+    label: string;
+    items: string[];
+  }[];
+  technologies?: string[];
+};
+
+export type EducationItem = {
+  slug: string;
+  programme: string;
+  institution: string;
+  period: string;
+  focus: string;
+  competencies: string[];
+  evidence?: ExternalLink;
   technologies?: string[];
 };
 
@@ -83,6 +96,7 @@ export const homeContent = {
     primaryCtaLabel: 'View projects',
     secondaryCtaLabel: 'View internship',
     aboutCtaLabel: 'cat about.md',
+    photoAltSuffix: 'profile photo',
   },
   experience: {
     heading: 'Experience',
@@ -155,6 +169,46 @@ export const skills = [
 
 export const experience: ExperienceItem[] = [
   {
+    slug: 'internship-platform',
+    company: 'Stage / Internship',
+    title: 'DevOps / Platform Engineer',
+    period: '2023 — 2024',
+    employmentType: 'Internship',
+    summary:
+      'Supported platform reliability, automation, and delivery workflows in a professional internship context.',
+    sections: [
+      {
+        label: 'Context',
+        items: [
+          'Worked in a platform-oriented environment where reliability, repeatability, and clear handover were important.',
+          'Focused on operational support and automation without exposing confidential internal details.',
+        ],
+      },
+      {
+        label: 'Responsibilities',
+        items: [
+          'Support safe deployment and operational workflows for internal technical users.',
+          'Document technical procedures so work could be reviewed, repeated, and maintained.',
+        ],
+      },
+      {
+        label: 'Key tasks',
+        items: [
+          'Added health checks and validation steps around deployment and infrastructure changes.',
+          'Used scripting and infrastructure automation to reduce recurring manual work.',
+        ],
+      },
+      {
+        label: 'Deliveries / results',
+        items: [
+          'Reviewer-safe delivery evidence for automation and platform support work.',
+          'Improved structure around operational checks, documentation, and handover material.',
+        ],
+      },
+    ],
+    technologies: ['Linux', 'CI/CD', 'Scripting', 'Infrastructure automation', 'Platform operations'],
+  },
+  {
     slug: 'school-lab',
     company: 'School Project / Lab',
     title: 'DevOps Engineer',
@@ -162,17 +216,54 @@ export const experience: ExperienceItem[] = [
     employmentType: 'Student project work',
     summary:
       'Built and documented technical environments that focus on repeatability, reliability, and safe change management.',
-    achievements: [
-      'Set up GitOps-oriented workflows for infrastructure and service changes',
-      'Standardized monitoring and dashboard structure for technical environments',
-      'Automated recurring operational checks and validation steps',
-    ],
-    deliveries: [
-      'Reusable CI/CD and automation workflows',
-      'Monitoring dashboards and alerting baselines',
-      'Technical documentation and validation procedures',
+    sections: [
+      {
+        label: 'Learning context',
+        items: [
+          'Used school and lab work to connect Software Development practice with DevOps-oriented operations.',
+          'Built technical environments where implementation choices could be tested, documented, and explained.',
+        ],
+      },
+      {
+        label: 'My contribution',
+        items: [
+          'Designed repeatable workflows for infrastructure and service changes.',
+          'Structured documentation around setup, validation, and operational use.',
+        ],
+      },
+      {
+        label: 'Technical work',
+        items: [
+          'Set up GitOps-oriented workflows for infrastructure and application changes.',
+          'Standardized monitoring dashboards and automated recurring validation steps.',
+        ],
+      },
+      {
+        label: 'Result',
+        items: [
+          'Reusable CI/CD and automation workflows for portfolio evidence.',
+          'Monitoring baselines, validation procedures, and clearer technical handover material.',
+        ],
+      },
     ],
     technologies: ['Kubernetes', 'GitOps', 'Prometheus', 'Grafana', 'Ansible'],
+  },
+];
+
+export const education: EducationItem[] = [
+  {
+    slug: 'bachelor-software-development',
+    programme: 'Bachelor IT - Software Development',
+    institution: 'Bachelor programme',
+    period: 'In progress',
+    focus:
+      'Software Development studies with a practical DevOps profile: implementation, automation, infrastructure, and technical delivery evidence.',
+    competencies: [
+      'Software design and implementation with maintainability in mind',
+      'CI/CD, Linux, infrastructure automation, and operational reliability',
+      'Technical documentation, validation, and evidence-based communication',
+    ],
+    technologies: ['Java / Spring', 'Python', 'CI/CD', 'Linux', 'DevOps'],
   },
 ];
 

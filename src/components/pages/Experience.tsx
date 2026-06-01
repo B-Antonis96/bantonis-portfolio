@@ -3,22 +3,8 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
 import TagChip from '@/components/TagChip';
-import { experience, homeContent } from '@/data/portfolio';
-
-const focusAreas = [
-  {
-    label: 'Software Development',
-    description: 'Structured solutions, maintainable implementation, and bachelor-level engineering practice.',
-  },
-  {
-    label: 'DevOps Engineering',
-    description: 'Automation, observability, repeatable infrastructure, and operational reliability.',
-  },
-  {
-    label: 'Delivery & Documentation',
-    description: 'Clear handover material, validation steps, and evidence-focused technical communication.',
-  },
-];
+import { education, experience, homeContent } from '@/data/portfolio';
+import { pageContent } from '@/data/site';
 
 type ExperienceProps = {
   limit?: number;
@@ -28,6 +14,53 @@ type ExperienceProps = {
   pageIntro?: boolean;
 };
 
+type PanelSection = {
+  label: string;
+  items: string[];
+};
+
+function ExperiencePanel({ section }: { section: PanelSection }) {
+  if (section.items.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="portfolio-inner-panel h-100">
+      <h4 className="portfolio-panel-title panel-title">{section.label}</h4>
+      <ul className="code-list mb-0">
+        {section.items.map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+function StackStrip({
+  label,
+  technologies,
+}: {
+  label: string;
+  technologies?: string[];
+}) {
+  if (!technologies || technologies.length === 0) {
+    return null;
+  }
+
+  return (
+    <div className="portfolio-stack-strip">
+      <span className="portfolio-stack-label">{label}</span>
+      <div className="portfolio-stack-tags">
+        {technologies.map((technology) => (
+          <TagChip key={technology} className="portfolio-stack-chip">
+            {technology}
+          </TagChip>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 export default function Experience({
   limit,
   heading = homeContent.experience.heading,
@@ -36,15 +69,17 @@ export default function Experience({
   pageIntro = false,
 }: ExperienceProps) {
   const visibleItems = limit ? experience.slice(0, limit) : experience;
+  const { experience: experienceContent } = pageContent;
+  const showEducation = !limit && education.length > 0;
 
   return (
     <section id="experience" className="section">
       <Container>
-        <div className="section-head-wrap experience-header">
+        <div className="section-head-wrap portfolio-header">
           <Row className="align-items-end g-3 mb-4">
             <Col lg={9}>
               {headerBelow ? <div className="mb-3">{headerBelow}</div> : null}
-              <p className="experience-eyebrow mb-2">Professional profile</p>
+              <p className="portfolio-eyebrow mb-2">{experienceContent.eyebrow}</p>
               <h2 className={pageIntro ? 'fw-bold mb-2 project-detail-title' : 'fw-bold mb-1'}>
                 {heading}
               </h2>
@@ -60,92 +95,139 @@ export default function Experience({
         </div>
 
         <Row className="g-3 mb-4">
-          {focusAreas.map((area, index) => (
+          {experienceContent.focusAreas.map((area, index) => (
             <Col key={area.label} md={4}>
-              <div className="glass experience-focus-card h-100">
-                <span className="experience-focus-index">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="experience-focus-title">{area.label}</h3>
-                <p className="experience-focus-copy mb-0">{area.description}</p>
+              <div className="glass portfolio-focus-card h-100">
+                <span className="portfolio-focus-index">{String(index + 1).padStart(2, '0')}</span>
+                <h3 className="portfolio-focus-title">{area.label}</h3>
+                <p className="portfolio-focus-copy mb-0">{area.description}</p>
               </div>
             </Col>
           ))}
         </Row>
 
-        <div className="experience-timeline">
-          {visibleItems.map((item, index) => (
-            <article key={item.slug} className="experience-timeline-item">
-              <div className="experience-timeline-marker" aria-hidden="true">
-                <span>{String(index + 1).padStart(2, '0')}</span>
-              </div>
-
-              <div className="glass experience-card">
-                <div className="experience-command-bar">
-                  <div className="experience-window-dots" aria-hidden="true">
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <p className="experience-command mb-0">
-                    bryan@portfolio:~/experience$ list --roles
+        <div className="portfolio-list">
+          {visibleItems.map((item) => (
+            <article key={item.slug} className="portfolio-list-item">
+              <div className="glass portfolio-card">
+                <div className="portfolio-command-bar">
+                  <p className="portfolio-command mb-0">
+                    {experienceContent.cardCommandTemplate.replace('{slug}', item.slug)}
                   </p>
                 </div>
 
-                <div className="experience-card-body">
-                  <div className="experience-card-top">
+                <div className="portfolio-card-body">
+                  <div className="portfolio-card-top">
                     <div>
-                      <p className="experience-role-label mb-1">{item.company}</p>
-                      <h3 className="experience-role-title">{item.title}</h3>
+                      <p className="portfolio-kicker mb-1">{item.company}</p>
+                      <h3 className="portfolio-title">{item.title}</h3>
                     </div>
-                    <div className="experience-meta-cluster">
+                    <div className="portfolio-meta-cluster">
                       <TagChip>{item.period}</TagChip>
                       {item.employmentType ? <TagChip>{item.employmentType}</TagChip> : null}
                       {item.location ? <TagChip>{item.location}</TagChip> : null}
                     </div>
                   </div>
 
-                  <p className="section-copy experience-summary">{item.summary}</p>
+                  <p className="section-copy portfolio-summary">{item.summary}</p>
 
                   <Row className="g-3">
-                    <Col lg={6}>
-                      <div className="experience-inner-panel h-100">
-                        <h4 className="experience-panel-title">Achievements</h4>
-                        <ul className="code-list mb-0">
-                          {item.achievements.map((achievement) => (
-                            <li key={achievement}>{achievement}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </Col>
-
-                    <Col lg={6}>
-                      <div className="experience-inner-panel h-100">
-                        <h4 className="experience-panel-title">Deliveries</h4>
-                        <ul className="code-list mb-0">
-                          {item.deliveries.map((delivery) => (
-                            <li key={delivery}>{delivery}</li>
-                          ))}
-                        </ul>
-                      </div>
-                    </Col>
+                    {item.sections.map((section) => (
+                      <Col key={section.label} lg={6}>
+                        <ExperiencePanel section={section} />
+                      </Col>
+                    ))}
                   </Row>
 
-                  {item.technologies && item.technologies.length > 0 ? (
-                    <div className="experience-stack-strip">
-                      <span className="experience-stack-label">Stack</span>
-                      <div className="experience-stack-tags">
-                        {item.technologies.map((technology) => (
-                          <TagChip key={technology} className="experience-stack-chip">
-                            {technology}
-                          </TagChip>
-                        ))}
-                      </div>
-                    </div>
-                  ) : null}
+                  <StackStrip
+                    label={experienceContent.sectionLabels.stack}
+                    technologies={item.technologies}
+                  />
                 </div>
               </div>
             </article>
           ))}
         </div>
+
+        {showEducation ? (
+          <div className="section-head-wrap portfolio-header mt-5">
+            <Row className="align-items-end g-3 mb-4">
+              <Col lg={9}>
+                <p className="portfolio-eyebrow mb-2">{experienceContent.eyebrow}</p>
+                <h2 className="fw-bold mb-1">{experienceContent.educationHeading}</h2>
+                <p className="section-copy section-copy-compact mb-0">
+                  {experienceContent.educationSubheading}
+                </p>
+              </Col>
+            </Row>
+          </div>
+        ) : null}
+
+        {showEducation ? (
+          <div className="portfolio-list">
+            {education.map((item) => (
+              <article key={item.slug} className="portfolio-list-item">
+                <div className="glass portfolio-card">
+                  <div className="portfolio-command-bar">
+                    <p className="portfolio-command mb-0">
+                      {experienceContent.educationCommandTemplate.replace('{slug}', item.slug)}
+                    </p>
+                  </div>
+
+                  <div className="portfolio-card-body">
+                    <div className="portfolio-card-top">
+                      <div>
+                        <p className="portfolio-kicker mb-1">{item.institution}</p>
+                        <h3 className="portfolio-title">{item.programme}</h3>
+                      </div>
+                      <div className="portfolio-meta-cluster">
+                        <TagChip>{item.period}</TagChip>
+                      </div>
+                    </div>
+
+                    <Row className="g-3">
+                      <Col lg={6}>
+                        <ExperiencePanel
+                          section={{
+                            label: experienceContent.sectionLabels.focus,
+                            items: [item.focus],
+                          }}
+                        />
+                      </Col>
+
+                      <Col lg={6}>
+                        <ExperiencePanel
+                          section={{
+                            label: experienceContent.sectionLabels.competencies,
+                            items: item.competencies,
+                          }}
+                        />
+                      </Col>
+                    </Row>
+
+                    <StackStrip
+                      label={experienceContent.sectionLabels.stack}
+                      technologies={item.technologies}
+                    />
+
+                    {item.evidence ? (
+                      <div className="project-card-actions">
+                        <a
+                          href={item.evidence.href}
+                          className="btn btn-primary btn-sm"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {item.evidence.label}
+                        </a>
+                      </div>
+                    ) : null}
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        ) : null}
       </Container>
     </section>
   );

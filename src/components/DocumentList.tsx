@@ -1,4 +1,5 @@
 import type { DocumentLink } from '@/data/portfolio';
+import { documentListContent } from '@/data/site';
 
 type DocumentListProps = {
   documents: DocumentLink[];
@@ -23,24 +24,39 @@ export default function DocumentList({
         ]
           .filter(Boolean)
           .join(' • ');
-
-        return (
-          <div key={document.title} className="glass p-3">
-            <div className="fw-semibold">{document.title}</div>
+        const isAvailable = Boolean(document.href && document.available !== false);
+        const content = (
+          <>
+            <div className="document-card-title">{document.title}</div>
             {document.description ? (
               <p className="section-copy section-copy-compact mb-2">{document.description}</p>
             ) : null}
             {suffix ? <small className="footer-meta d-block mb-2">{suffix}</small> : null}
-            {document.href && document.available !== false ? (
-              <a
-                href={document.href}
-                target={document.openInNewTab ? '_blank' : undefined}
-                rel={document.openInNewTab ? 'noopener noreferrer' : undefined}
-                className="btn btn-outline-light btn-sm"
-              >
-                Open document
-              </a>
+            {isAvailable ? (
+              <span className="document-card-action">
+                {documentListContent.openDocumentLabel}
+              </span>
             ) : null}
+          </>
+        );
+
+        if (isAvailable) {
+          return (
+            <a
+              key={document.title}
+              href={document.href}
+              target={document.openInNewTab ? '_blank' : undefined}
+              rel={document.openInNewTab ? 'noopener noreferrer' : undefined}
+              className="portfolio-inner-panel document-card"
+            >
+              {content}
+            </a>
+          );
+        }
+
+        return (
+          <div key={document.title} className="portfolio-inner-panel document-card" aria-disabled="true">
+            {content}
           </div>
         );
       })}
