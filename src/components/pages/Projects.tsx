@@ -27,6 +27,7 @@ export default function Projects({
         <div className="section-head-wrap">
           <Row className="align-items-end g-3 mb-3">
             <Col md={8}>
+              {headerBelow ? <div className="mb-3">{headerBelow}</div> : null}
               <h2 className={pageIntro ? 'fw-bold mb-2 project-detail-title' : 'fw-bold mb-1'}>
                 {heading}
               </h2>
@@ -37,7 +38,6 @@ export default function Projects({
               >
                 {subheading}
               </p>
-              {headerBelow ? <div className="mt-3">{headerBelow}</div> : null}
             </Col>
           </Row>
         </div>

@@ -221,24 +221,6 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .panel-title {
   font-family: var(--font-mono);
   font-weight: 600;
-  position: relative;
-  display: inline-block;
-  padding-left: 1.6rem;
-}
-
-.section-head-wrap h2::before,
-.section-head-wrap h3::before,
-.terminal-title::before,
-.panel-title::before {
-  content: ">";
-  position: absolute;
-  left: 0;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--accent);
-  font-family: var(--font-mono);
-  font-weight: 700;
-  line-height: 1;
 }
 
 .tag-chip {
@@ -380,12 +362,6 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   color: var(--heading);
 }
 
-.project-detail-title::before {
-  content: "~/";
-  color: var(--accent);
-  margin-right: 8px;
-}
-
 .project-detail-summary {
   color: var(--copy-strong);
   font-size: 1.04rem;
@@ -396,6 +372,25 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .code-list {
   color: var(--copy-soft);
   line-height: 1.7;
+}
+
+.page-back-link {
+  display: inline-flex;
+  width: max-content;
+  padding: 0 0 3px;
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
+  color: var(--mono-muted);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.page-back-link:hover,
+.page-back-link:focus-visible {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  opacity: 1;
 }
 
 /* Bootstrap-ish tweaks */
@@ -532,7 +527,7 @@ select option {
   top: 0;
   left: 0;
   right: 0;
-  z-index: 1100;
+  z-index: 100;
   background: color-mix(in srgb, var(--bg) 82%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 10%, var(--panel-border));
   backdrop-filter: blur(10px);
@@ -677,12 +672,6 @@ select option {
   color: var(--heading);
 }
 
-.project-title::before {
-  content: "~/";
-  color: var(--accent);
-  margin-right: 6px;
-}
-
 .content-max-hero {
   max-width: 860px;
 }
@@ -734,6 +723,7 @@ select option {
   }
 
   a,
+  .page-back-link,
   .btn.btn-primary,
   .btn.btn-outline-light,
   .btn.btn-outline-dark,

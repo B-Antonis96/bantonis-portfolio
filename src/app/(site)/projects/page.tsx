@@ -17,7 +17,7 @@ export default function ProjectsPage() {
           heading={pageContent.projects.heading}
           subheading={pageContent.projects.subheading}
           headerBelow={
-            <Link href="/" className="btn btn-amber btn-sm">
+            <Link href="/" className="page-back-link">
               {pageContent.projects.backHomeLabel}
             </Link>
           }

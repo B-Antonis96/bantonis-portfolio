@@ -82,6 +82,9 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <section className="section">
         <Container>
           <div className="mb-4">
+            <Link href="/projects" className="page-back-link mb-3">
+              {projectDetail.backToProjectsLabel}
+            </Link>
             <h1 className="fw-bold mb-2 project-detail-title">{project.title}</h1>
             <p className="project-detail-summary detail-summary-max mb-0">
               {project.summary}
@@ -92,11 +95,6 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {project.tags.map((tag) => (
                 <TagChip key={tag}>{tag}</TagChip>
               ))}
-            </div>
-            <div className="mt-3 d-flex flex-wrap gap-2">
-              <Link href="/projects" className="btn btn-amber btn-sm">
-                {projectDetail.backToProjectsLabel}
-              </Link>
             </div>
           </div>
 

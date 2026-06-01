@@ -16,6 +16,9 @@ export default function Internship() {
     <section id="internship" className="section">
       <Container>
         <div className="mb-4">
+          <Link href="/" className="page-back-link mb-3">
+            {navigation.backHomeLabel}
+          </Link>
           <h1 className="fw-bold mb-2 project-detail-title">{internship.title}</h1>
           <p className="project-detail-summary detail-summary-max mb-0">
             {internship.summary}
@@ -24,11 +27,6 @@ export default function Internship() {
             <TagChip>{internship.role}</TagChip>
             <TagChip>{internship.period}</TagChip>
             <TagChip>{internship.company}</TagChip>
-          </div>
-          <div className="mt-3 d-flex flex-wrap gap-2">
-            <Link href="/" className="btn btn-amber btn-sm">
-              {navigation.backHomeLabel}
-            </Link>
           </div>
         </div>
 

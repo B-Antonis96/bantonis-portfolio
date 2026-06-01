@@ -17,7 +17,7 @@ export default function ExperiencePage() {
         heading={pageContent.experience.heading}
         subheading={pageContent.experience.subheading}
         headerBelow={(
-          <Link href="/" className="btn btn-amber btn-sm">
+          <Link href="/" className="page-back-link">
             {pageContent.experience.backHomeLabel}
           </Link>
         )}
