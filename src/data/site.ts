@@ -40,7 +40,7 @@ export const projectsBrowserContent = {
   defaultHeading: 'Achievements & Projects',
   defaultSubheading: 'A selection of work, achievements, and technical case studies.',
   viewDetailsLabel: 'View details',
-  contributionLabel: 'Contribution',
+  contextLabel: 'Context',
   eyebrow: 'Selected technical work',
   cardCommandTemplate: 'projects / {slug}',
   stackLabel: 'Stack',
@@ -112,8 +112,9 @@ export const pageContent = {
     focusCardLabels: {
       role: 'Role',
       timeline: 'Timeline',
-      evidence: 'Evidence'
+      focus: 'Focus'
     },
+    sidebarLabel: 'Project supporting details',
     commandTemplates: {
       context: 'projects / {slug} / context',
       contribution: 'projects / {slug} / contribution',

@@ -4,6 +4,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 
+import FocusCard from '@/components/FocusCard';
 import TagChip from '@/components/TagChip';
 import { projectsBrowserContent } from '@/data/site';
 import { projects } from '@/data/portfolio';
@@ -22,7 +23,7 @@ export default function Projects({
   pageIntro = false,
 }: ProjectsProps) {
   return (
-    <section id="projects" className="section">
+    <section id="projects" className={pageIntro ? 'section section-with-back-link' : 'section'}>
       <Container>
         <div className="section-head-wrap portfolio-header">
           <Row className="align-items-end g-3 mb-4">
@@ -44,21 +45,17 @@ export default function Projects({
         </div>
 
         <Row className="g-3 mb-4">
-          {projectsBrowserContent.focusAreas.map((area, index) => (
+          {projectsBrowserContent.focusAreas.map((area) => (
             <Col key={area.label} md={4}>
-              <div className="glass portfolio-focus-card h-100">
-                <span className="portfolio-focus-index">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="portfolio-focus-title">{area.label}</h3>
-                <p className="portfolio-focus-copy mb-0">{area.description}</p>
-              </div>
+              <FocusCard title={area.label} description={area.description} />
             </Col>
           ))}
         </Row>
 
-        <Row className="g-3">
+        <div className="portfolio-list">
           {projects.map((project) => (
-            <Col key={project.slug} md={6}>
-              <article className="glass portfolio-card project-card d-flex flex-column">
+            <article key={project.slug} className="portfolio-list-item">
+              <div className="glass portfolio-card project-card d-flex flex-column">
                 <div className="portfolio-command-bar">
                   <p className="portfolio-command mb-0">
                     {projectsBrowserContent.cardCommandTemplate.replace('{slug}', project.slug)}
@@ -83,10 +80,10 @@ export default function Projects({
 
                   <div className="portfolio-inner-panel mb-3">
                     <h4 className="portfolio-panel-title panel-title">
-                      {projectsBrowserContent.contributionLabel}
+                      {projectsBrowserContent.contextLabel}
                     </h4>
                     <ul className="code-list mb-0">
-                      {project.contribution.slice(0, 2).map((item) => (
+                      {project.context.slice(0, 2).map((item) => (
                         <li key={item}>{item}</li>
                       ))}
                     </ul>
@@ -121,10 +118,10 @@ export default function Projects({
                     ))}
                   </div>
                 </div>
-              </article>
-            </Col>
+              </div>
+            </article>
           ))}
-        </Row>
+        </div>
       </Container>
     </section>
   );

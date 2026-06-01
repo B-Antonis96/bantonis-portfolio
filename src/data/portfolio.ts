@@ -38,17 +38,17 @@ export type Project = {
   role: string;
   timeline: string;
   tags: string[];
-  context: string;
-  contribution: string[];
+  context: string[];
+  contribution?: string[];
   teamContext?: string;
-  approach: string[];
-  results: string[];
-  evidence: string[];
-  systemOverview: string[];
+  approach?: string[];
+  results?: string[];
+  evidence?: string[];
+  systemOverview?: string[];
   stack: string[];
   links: ExternalLink[];
   documents?: DocumentLink[];
-  media: MediaItem[];
+  media?: MediaItem[];
 };
 
 export type Profile = {
@@ -276,13 +276,10 @@ export const projects: Project[] = [
     role: 'Platform / DevOps Engineer',
     timeline: 'Q1 2024 — ongoing',
     tags: ['Kubernetes', 'GitOps', 'Monitoring'],
-    context:
+    context: [
       'This project serves as a controlled environment for testing infrastructure changes, deployment workflows, and observability patterns.',
-    contribution: [
-      'Designed and maintained the GitOps workflow for infrastructure and application changes',
-      'Set up the monitoring baseline with dashboards and alerting structure',
-      'Added backup and restore validation flows to improve operational confidence',
     ],
+    contribution: [],
     approach: [
       'Codified infrastructure and deployment changes through version-controlled workflows',
       'Used dashboards and alerting to make service health visible',
@@ -326,8 +323,9 @@ export const projects: Project[] = [
     role: 'DevOps Engineer (Automation & Storage)',
     timeline: 'Q3 2023',
     tags: ['Ceph', 'Ansible', 'Storage'],
-    context:
+    context: [
       'The goal was to make storage migration work more structured and less risky by adding repeatable checks and operational guidance.',
+    ],
     contribution: [
       'Prepared validation logic before migration activities started',
       'Structured the migration workflow so progress and results were easier to follow',

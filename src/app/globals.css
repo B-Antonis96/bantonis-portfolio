@@ -5,6 +5,15 @@
   --panel: rgba(18, 27, 38, 0.92);
   --panel-strong: rgba(25, 36, 50, 0.96);
   --panel-border: rgba(120, 145, 170, 0.18);
+  --panel-inner: color-mix(in srgb, var(--panel) 78%, transparent);
+  --panel-inner-border: color-mix(in srgb, var(--accent) 14%, var(--panel-border));
+  --command-surface: color-mix(in srgb, var(--panel-strong) 72%, transparent);
+  --command-accent: color-mix(in srgb, var(--accent) 5%, transparent);
+  --command-border: color-mix(in srgb, var(--accent) 10%, var(--panel-border));
+  --chip-surface: color-mix(in srgb, var(--accent) 12%, transparent);
+  --chip-border: color-mix(in srgb, var(--accent) 24%, transparent);
+  --stack-chip-surface: color-mix(in srgb, var(--bg-elevated) 74%, transparent);
+  --stack-chip-border: color-mix(in srgb, var(--accent) 18%, var(--panel-border));
 
   --text: #d8e1ea;
   --muted: #8c9aae;
@@ -51,30 +60,39 @@
 
 /* Light theme */
 [data-theme="light"] {
-  --bg: #f4f7fb;
+  --bg: #eef3f7;
   --bg-elevated: #ffffff;
-  --panel: rgba(255, 255, 255, 0.9);
-  --panel-strong: rgba(255, 255, 255, 0.96);
-  --panel-border: rgba(30, 41, 59, 0.12);
+  --panel: rgba(255, 255, 255, 0.95);
+  --panel-strong: rgba(255, 255, 255, 0.98);
+  --panel-border: rgba(24, 35, 48, 0.18);
+  --panel-inner: #f7fafc;
+  --panel-inner-border: rgba(24, 35, 48, 0.15);
+  --command-surface: #eef4f7;
+  --command-accent: rgba(7, 122, 151, 0.09);
+  --command-border: rgba(24, 35, 48, 0.16);
+  --chip-surface: #eef7fa;
+  --chip-border: rgba(7, 122, 151, 0.28);
+  --stack-chip-surface: #f4f8fb;
+  --stack-chip-border: rgba(24, 35, 48, 0.14);
 
   --text: #16202b;
-  --muted: #617082;
+  --muted: #526172;
   --heading: #0d1722;
   --copy: color-mix(in srgb, var(--text) 84%, var(--muted));
   --copy-strong: color-mix(in srgb, var(--text) 88%, var(--muted));
   --copy-soft: color-mix(in srgb, var(--text) 80%, var(--muted));
   --mono-muted: color-mix(in srgb, var(--muted) 88%, var(--panel-border));
 
-  --accent: #0f8aa8;
-  --accent-2: #3d6df2;
-  --accent-soft: rgba(15, 138, 168, 0.10);
+  --accent: #077a97;
+  --accent-2: #315fd4;
+  --accent-soft: rgba(7, 122, 151, 0.14);
   --accent-contrast: #ffffff;
 
   --success: #1d7f39;
   --warning: #9b6500;
 
   --bs-primary: var(--accent);
-  --bs-primary-rgb: 15, 138, 168;
+  --bs-primary-rgb: 7, 122, 151;
   --bs-btn-bg: var(--accent);
   --bs-btn-border-color: var(--accent);
   --bs-btn-hover-bg: var(--accent);
@@ -82,13 +100,13 @@
   --bs-btn-active-bg: var(--accent);
   --bs-btn-active-border-color: var(--accent);
 
-  --shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
-  --shadow-soft: 0 10px 22px rgba(15, 23, 42, 0.08);
-  --focus: 0 0 0 3px rgba(15, 138, 168, 0.20);
+  --shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
+  --shadow-soft: 0 10px 22px rgba(15, 23, 42, 0.09);
+  --focus: 0 0 0 3px rgba(7, 122, 151, 0.22);
 
-  --grad1: rgba(61, 109, 242, 0.06);
-  --grad2: rgba(15, 138, 168, 0.08);
-  --grid: rgba(30, 41, 59, 0.05);
+  --grad1: rgba(49, 95, 212, 0.055);
+  --grad2: rgba(7, 122, 151, 0.075);
+  --grid: rgba(24, 35, 48, 0.032);
 
   --select-option-text: #16202b;
   --select-option-bg: #ffffff;
@@ -183,6 +201,10 @@ h1, h2, h3, h4, h5, h6 {
   padding: 56px 0;
 }
 
+.section-with-back-link {
+  padding-top: 28px;
+}
+
 /* Hero */
 .hero-terminal-stage {
   position: sticky;
@@ -256,8 +278,8 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   text-align: center;
   vertical-align: middle;
   white-space: nowrap;
-  background: color-mix(in srgb, var(--accent) 12%, transparent);
-  border: 1px solid color-mix(in srgb, var(--accent) 24%, transparent);
+  background: var(--chip-surface);
+  border: 1px solid var(--chip-border);
   color: var(--text);
 }
 
@@ -346,10 +368,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   align-items: center;
   gap: 0.85rem;
   padding: 0.62rem 1rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--accent) 10%, var(--panel-border));
+  border-bottom: 1px solid var(--command-border);
   background:
-    linear-gradient(90deg, color-mix(in srgb, var(--accent) 5%, transparent), transparent 32%),
-    color-mix(in srgb, var(--panel-strong) 72%, transparent);
+    linear-gradient(90deg, var(--command-accent), transparent 32%),
+    var(--command-surface);
 }
 
 .portfolio-command,
@@ -405,11 +427,11 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .portfolio-inner-panel,
 .experience-inner-panel {
   padding: 1.1rem;
-  border: 1px solid color-mix(in srgb, var(--accent) 14%, var(--panel-border));
+  border: 1px solid var(--panel-inner-border);
   border-radius: var(--radius);
   background:
     linear-gradient(180deg, color-mix(in srgb, var(--panel-strong) 72%, transparent), transparent),
-    color-mix(in srgb, var(--panel) 78%, transparent);
+    var(--panel-inner);
 }
 
 .portfolio-panel-title,
@@ -447,8 +469,8 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .portfolio-stack-chip,
 .experience-stack-chip {
-  background: color-mix(in srgb, var(--bg-elevated) 74%, transparent);
-  border-color: color-mix(in srgb, var(--accent) 18%, var(--panel-border));
+  background: var(--stack-chip-surface);
+  border-color: var(--stack-chip-border);
 }
 
 .project-card {
@@ -577,6 +599,21 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .detail-panel .code-list {
   padding-top: 0.1rem;
+}
+
+.project-detail-section-stack,
+.project-detail-sidebar {
+  display: grid;
+  gap: 1rem;
+}
+
+.project-detail-section-stack .detail-panel,
+.project-detail-sidebar .detail-panel {
+  margin-bottom: 0 !important;
+}
+
+.project-detail-media-section {
+  margin-top: 1.5rem;
 }
 
 /* Documents */
@@ -932,6 +969,7 @@ select option {
   display: grid;
   gap: 16px;
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  margin-top: 1rem;
 }
 
 /* Media cards */
@@ -946,6 +984,34 @@ select option {
   height: auto;
   display: block;
   border-bottom: 1px solid var(--panel-border);
+}
+
+.project-image-carousel {
+  overflow: hidden;
+  width: 90%;
+  margin-inline: auto;
+}
+
+.project-image-carousel-figure {
+  margin: 0;
+}
+
+.project-image-carousel-img {
+  display: block;
+  width: 100%;
+  height: clamp(220px, 32vw, 400px);
+  object-fit: contain;
+  background: var(--panel-inner);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.project-image-carousel .carousel-control-prev,
+.project-image-carousel .carousel-control-next {
+  width: 12%;
+}
+
+.project-image-carousel .carousel-indicators {
+  margin-bottom: 0.7rem;
 }
 
 /* Embeds */

@@ -5,6 +5,7 @@ import Col from 'react-bootstrap/Col';
 
 import DetailPanel from '@/components/DetailPanel';
 import DocumentList from '@/components/DocumentList';
+import FocusCard from '@/components/FocusCard';
 import TagChip from '@/components/TagChip';
 import { internshipCaseStudy } from '@/data/internship';
 
@@ -27,7 +28,7 @@ export default function Internship() {
   ];
 
   return (
-    <section id="internship" className="section">
+    <section id="internship" className="section section-with-back-link">
       <Container>
         <div className="section-head-wrap portfolio-header">
           <Row className="align-items-end g-3 mb-4">
@@ -45,13 +46,9 @@ export default function Internship() {
         </div>
 
         <Row className="g-3 mb-4">
-          {focusCards.map((card, index) => (
+          {focusCards.map((card) => (
             <Col key={card.label} md={4}>
-              <div className="glass portfolio-focus-card h-100">
-                <span className="portfolio-focus-index">{String(index + 1).padStart(2, '0')}</span>
-                <h2 className="portfolio-focus-title">{card.label}</h2>
-                <p className="portfolio-focus-copy mb-0">{card.value}</p>
-              </div>
+              <FocusCard title={card.label} description={card.value} titleAs="h2" />
             </Col>
           ))}
         </Row>

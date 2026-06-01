@@ -2,6 +2,7 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
+import FocusCard from '@/components/FocusCard';
 import TagChip from '@/components/TagChip';
 import { education, experience, homeContent } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
@@ -73,7 +74,7 @@ export default function Experience({
   const showEducation = !limit && education.length > 0;
 
   return (
-    <section id="experience" className="section">
+    <section id="experience" className={pageIntro ? 'section section-with-back-link' : 'section'}>
       <Container>
         <div className="section-head-wrap portfolio-header">
           <Row className="align-items-end g-3 mb-4">
@@ -95,13 +96,9 @@ export default function Experience({
         </div>
 
         <Row className="g-3 mb-4">
-          {experienceContent.focusAreas.map((area, index) => (
+          {experienceContent.focusAreas.map((area) => (
             <Col key={area.label} md={4}>
-              <div className="glass portfolio-focus-card h-100">
-                <span className="portfolio-focus-index">{String(index + 1).padStart(2, '0')}</span>
-                <h3 className="portfolio-focus-title">{area.label}</h3>
-                <p className="portfolio-focus-copy mb-0">{area.description}</p>
-              </div>
+              <FocusCard title={area.label} description={area.description} />
             </Col>
           ))}
         </Row>
