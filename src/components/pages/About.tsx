@@ -3,8 +3,9 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
-import AboutTerminalReveal from '@/components/about-terminal/AboutTerminalReveal';
+import TerminalReveal from '@/components/terminal-reveal/TerminalReveal';
 import TagChip from '@/components/TagChip';
+import { aboutTerminalContent } from '@/data/aboutTerminal';
 import {
   aboutContacts,
   aboutSocials,
@@ -17,7 +18,7 @@ export default function About() {
   const { about } = homeContent;
 
   return (
-    <AboutTerminalReveal>
+    <TerminalReveal {...aboutTerminalContent} documentDataAttribute="about-terminal">
       <Container>
         <div className="glass p-4 p-md-5">
           <Row className="g-4">
@@ -101,6 +102,6 @@ export default function About() {
           </Row>
         </div>
       </Container>
-    </AboutTerminalReveal>
+    </TerminalReveal>
   );
 }

@@ -1,4 +1,4 @@
-.aboutTerminal {
+.terminalReveal {
   position: relative;
   z-index: 3;
   min-height: 0;
@@ -206,7 +206,7 @@
   transition: opacity 0.22s ease;
 }
 
-.isVisible.aboutTerminal {
+.isVisible.terminalReveal {
   padding: 28px 0 56px;
 }
 
@@ -279,7 +279,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .aboutTerminal {
+  .terminalReveal {
     min-height: auto;
   }
 
@@ -310,3 +310,4 @@
     animation: none;
   }
 }
+
