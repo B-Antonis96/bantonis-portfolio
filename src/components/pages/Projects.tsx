@@ -7,7 +7,7 @@ import Button from 'react-bootstrap/Button';
 import FocusCard from '@/components/FocusCard';
 import TagChip from '@/components/TagChip';
 import { projectsBrowserContent } from '@/data/site';
-import { projects } from '@/data/portfolio';
+import { projects, type MediaItem } from '@/data/portfolio';
 
 type ProjectsProps = {
   heading?: string;
@@ -15,6 +15,42 @@ type ProjectsProps = {
   headerBelow?: React.ReactNode;
   pageIntro?: boolean;
 };
+
+type ProjectCardSectionProps = {
+  title: string;
+  items?: string[];
+};
+
+function formatMediaCount(media?: MediaItem[]) {
+  const count = media?.length ?? 0;
+
+  if (count === 0) {
+    return projectsBrowserContent.noMediaLabel;
+  }
+
+  return count === 1 ? '1 item' : `${count} items`;
+}
+
+function getMediaItems(media?: MediaItem[]) {
+  return media?.map((mediaItem) => mediaItem.caption ?? mediaItem.alt ?? mediaItem.type) ?? [];
+}
+
+function ProjectCardSection({ title, items }: ProjectCardSectionProps) {
+  if (!items || items.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="portfolio-inner-panel project-card-section h-100">
+      <h4 className="portfolio-panel-title panel-title">{title}</h4>
+      <ul className="code-list mb-0">
+        {items.slice(0, 2).map((item) => (
+          <li key={item}>{item}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
 
 export default function Projects({
   heading = projectsBrowserContent.defaultHeading,
@@ -64,40 +100,52 @@ export default function Projects({
 
                 <div className="portfolio-card-body d-flex flex-column flex-grow-1">
                   <div className="portfolio-card-top">
-                    <div>
-                      <p className="portfolio-kicker mb-1">{project.role}</p>
-                      <h3 className="portfolio-title">{project.title}</h3>
-                    </div>
+                    <h3 className="portfolio-title">{project.title}</h3>
                     <div className="portfolio-meta-cluster">
-                      <TagChip>{project.timeline}</TagChip>
                       {project.tags.map((tag) => (
                         <TagChip key={tag}>{tag}</TagChip>
                       ))}
                     </div>
                   </div>
 
+                  <dl className="project-card-facts">
+                    <div>
+                      <dt>{projectsBrowserContent.roleLabel}</dt>
+                      <dd>{project.role}</dd>
+                    </div>
+                    <div>
+                      <dt>{projectsBrowserContent.timelineLabel}</dt>
+                      <dd>{project.timeline}</dd>
+                    </div>
+                    <div>
+                      <dt>{projectsBrowserContent.mediaLabel}</dt>
+                      <dd>{formatMediaCount(project.media)}</dd>
+                    </div>
+                  </dl>
+
                   <p className="section-copy portfolio-summary">{project.summary}</p>
 
-                  <div className="portfolio-inner-panel mb-3">
-                    <h4 className="portfolio-panel-title panel-title">
-                      {projectsBrowserContent.contextLabel}
-                    </h4>
-                    <ul className="code-list mb-0">
-                      {project.context.slice(0, 2).map((item) => (
-                        <li key={item}>{item}</li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="portfolio-stack-strip mt-auto">
-                    <span className="portfolio-stack-label">{projectsBrowserContent.stackLabel}</span>
-                    <div className="portfolio-stack-tags">
-                      {project.stack.slice(0, 5).map((stackItem) => (
-                        <TagChip key={stackItem} className="portfolio-stack-chip">
-                          {stackItem}
-                        </TagChip>
-                      ))}
-                    </div>
+                  <div className="project-card-section-grid">
+                    <ProjectCardSection
+                      title={projectsBrowserContent.goalLabel}
+                      items={project.context}
+                    />
+                    <ProjectCardSection
+                      title={projectsBrowserContent.planningLabel}
+                      items={project.approach}
+                    />
+                    <ProjectCardSection
+                      title={projectsBrowserContent.resultsLabel}
+                      items={project.results}
+                    />
+                    <ProjectCardSection
+                      title={projectsBrowserContent.overviewLabel}
+                      items={project.systemOverview}
+                    />
+                    <ProjectCardSection
+                      title={projectsBrowserContent.mediaLabel}
+                      items={getMediaItems(project.media)}
+                    />
                   </div>
 
                   <div className="project-card-actions">

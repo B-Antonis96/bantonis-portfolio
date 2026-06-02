@@ -40,22 +40,28 @@ export const projectsBrowserContent = {
   defaultHeading: 'Achievements & Projects',
   defaultSubheading: 'A selection of work, achievements, and technical case studies.',
   viewDetailsLabel: 'View details',
-  contextLabel: 'Context',
+  goalLabel: 'Goal',
+  planningLabel: 'Planning',
+  resultsLabel: 'Results',
+  overviewLabel: 'Overview',
+  roleLabel: 'Role',
+  timelineLabel: 'Timeline',
+  mediaLabel: 'Media',
+  noMediaLabel: 'No media',
   eyebrow: 'Selected technical work',
   cardCommandTemplate: 'projects / {slug}',
-  stackLabel: 'Stack',
   focusAreas: [
     {
-      label: 'Software Projects',
-      description: 'Implemented systems, automation, and platform-oriented case studies.'
+      label: 'Goal & Planning',
+      description: 'What the project needed to achieve and how the work was structured.'
     },
     {
-      label: 'Internship Support Work',
-      description: 'Operational support, migration preparation, and reviewer-safe delivery evidence.'
+      label: 'Role & Timeline',
+      description: 'My responsibility and the period in which the work was carried out.'
     },
     {
-      label: 'Technical Evidence',
-      description: 'Clear summaries, contribution notes, stack details, and supporting documents.'
+      label: 'Results & Media',
+      description: 'The visible outcomes, overview notes, and supporting project visuals.'
     }
   ]
 };
@@ -107,39 +113,18 @@ export const pageContent = {
   projectDetail: {
     backToProjectsLabel: 'Back to projects',
     eyebrow: 'Project detail',
-    linksEmptyState: 'External links are not published for this project yet.',
-    documentsEmptyState: 'No supporting documents are published for this project yet.',
     focusCardLabels: {
       role: 'Role',
       timeline: 'Timeline',
-      focus: 'Focus'
+      media: 'Media'
     },
     sidebarLabel: 'Project supporting details',
-    commandTemplates: {
-      context: 'projects / {slug} / context',
-      contribution: 'projects / {slug} / contribution',
-      teamContext: 'projects / {slug} / team context',
-      approach: 'projects / {slug} / approach',
-      results: 'projects / {slug} / results',
-      evidence: 'projects / {slug} / evidence',
-      media: 'projects / {slug} / media',
-      systemOverview: 'projects / {slug} / system',
-      stack: 'projects / {slug} / stack',
-      documents: 'projects / {slug} / documents',
-      links: 'projects / {slug} / links'
-    },
     sectionLabels: {
-      context: 'Context',
-      contribution: 'My Contribution',
-      teamContext: 'Team Context',
-      approach: 'Approach',
+      context: 'Goal',
+      approach: 'Planning',
       results: 'Results',
-      evidence: 'Evidence',
       media: 'Media',
-      systemOverview: 'System Overview',
-      stack: 'Tech Stack',
-      documents: 'Documents',
-      links: 'Links'
+      systemOverview: 'Overview'
     },
   },
 };

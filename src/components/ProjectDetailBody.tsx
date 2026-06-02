@@ -1,12 +1,9 @@
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
-import Button from 'react-bootstrap/Button';
 
 import DetailPanel from '@/components/DetailPanel';
-import DocumentList from '@/components/DocumentList';
 import FocusCard from '@/components/FocusCard';
 import ProjectImageCarousel from '@/components/ProjectImageCarousel';
-import TagChip from '@/components/TagChip';
 import type { Project } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
 
@@ -33,6 +30,16 @@ function hasSectionContent(section: ProjectSection) {
   return hasText(section.body) || hasItems(section.items);
 }
 
+function formatMediaCount(project: Project) {
+  const count = project.media?.length ?? 0;
+
+  if (count === 0) {
+    return 'No media';
+  }
+
+  return count === 1 ? '1 item' : `${count} items`;
+}
+
 function ProjectMedia({ project }: { project: Project }) {
   const media = project.media ?? [];
   const imageMedia = media.filter((mediaItem) => mediaItem.type === 'image');
@@ -44,7 +51,9 @@ function ProjectMedia({ project }: { project: Project }) {
 
   return (
     <section className="project-detail-media-section">
-      <h2 className="portfolio-panel-title panel-title">{pageContent.projectDetail.sectionLabels.media}</h2>
+      <h2 className="portfolio-panel-title panel-title project-detail-media-title">
+        {pageContent.projectDetail.sectionLabels.media}
+      </h2>
       <ProjectImageCarousel images={imageMedia} fallbackAlt={project.title} />
 
       {otherMedia.length > 0 ? (
@@ -94,16 +103,6 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
       items: project.context,
     },
     {
-      key: 'contribution',
-      title: projectDetail.sectionLabels.contribution,
-      items: project.contribution,
-    },
-    {
-      key: 'teamContext',
-      title: projectDetail.sectionLabels.teamContext,
-      body: project.teamContext,
-    },
-    {
       key: 'approach',
       title: projectDetail.sectionLabels.approach,
       items: project.approach,
@@ -114,20 +113,13 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
       items: project.results,
     },
   ].filter(hasSectionContent);
-  const supportSections: ProjectSection[] = [
+  const overviewSections: ProjectSection[] = [
     {
       key: 'systemOverview',
       title: projectDetail.sectionLabels.systemOverview,
       items: project.systemOverview,
     },
-    {
-      key: 'evidence',
-      title: projectDetail.sectionLabels.evidence,
-      items: project.evidence,
-    },
   ].filter(hasSectionContent);
-  const hasDocuments = Boolean(project.documents && project.documents.length > 0);
-  const hasLinks = project.links.length > 0;
 
   return (
     <>
@@ -147,13 +139,11 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
           />
         </Col>
         <Col md={4}>
-          <FocusCard title={projectDetail.focusCardLabels.focus} titleAs="h2">
-            <div className="portfolio-stack-tags">
-              {project.tags.map((tag) => (
-                <TagChip key={tag}>{tag}</TagChip>
-              ))}
-            </div>
-          </FocusCard>
+          <FocusCard
+            title={projectDetail.focusCardLabels.media}
+            description={formatMediaCount(project)}
+            titleAs="h2"
+          />
         </Col>
       </Row>
 
@@ -173,19 +163,7 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
 
         <Col lg={5}>
           <aside className="project-detail-sidebar" aria-label={projectDetail.sidebarLabel}>
-            {project.stack.length > 0 ? (
-              <DetailPanel title={projectDetail.sectionLabels.stack}>
-                <div className="portfolio-stack-tags">
-                  {project.stack.map((stackItem) => (
-                    <TagChip key={stackItem} className="portfolio-stack-chip">
-                      {stackItem}
-                    </TagChip>
-                  ))}
-                </div>
-              </DetailPanel>
-            ) : null}
-
-            {supportSections.map((section) => (
+            {overviewSections.map((section) => (
               <DetailPanel
                 key={section.key}
                 title={section.title}
@@ -193,31 +171,6 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
                 items={section.items}
               />
             ))}
-
-            {hasDocuments ? (
-              <DetailPanel title={projectDetail.sectionLabels.documents}>
-                <DocumentList documents={project.documents ?? []} />
-              </DetailPanel>
-            ) : null}
-
-            {hasLinks ? (
-              <DetailPanel title={projectDetail.sectionLabels.links}>
-                <div className="d-flex flex-wrap gap-2">
-                  {project.links.map((link) => (
-                    <Button
-                      key={link.href}
-                      href={link.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      size="sm"
-                      variant="outline-light"
-                    >
-                      {link.label}
-                    </Button>
-                  ))}
-                </div>
-              </DetailPanel>
-            ) : null}
           </aside>
         </Col>
       </Row>

@@ -4,9 +4,11 @@
   --bg-elevated: #0f1620;
   --panel: rgba(18, 27, 38, 0.92);
   --panel-strong: rgba(25, 36, 50, 0.96);
-  --panel-border: rgba(120, 145, 170, 0.18);
-  --panel-inner: color-mix(in srgb, var(--panel) 78%, transparent);
-  --panel-inner-border: color-mix(in srgb, var(--accent) 14%, var(--panel-border));
+  --panel-border: rgba(120, 145, 170, 0.24);
+  --panel-inner: color-mix(in srgb, var(--bg-elevated) 88%, var(--accent) 4%);
+  --panel-inner-border: color-mix(in srgb, var(--accent) 30%, var(--panel-border));
+  --panel-inner-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
+  --panel-inner-accent: color-mix(in srgb, var(--accent) 72%, transparent);
   --command-surface: color-mix(in srgb, var(--panel-strong) 72%, transparent);
   --command-accent: color-mix(in srgb, var(--accent) 5%, transparent);
   --command-border: color-mix(in srgb, var(--accent) 10%, var(--panel-border));
@@ -65,8 +67,10 @@
   --panel: rgba(255, 255, 255, 0.95);
   --panel-strong: rgba(255, 255, 255, 0.98);
   --panel-border: rgba(24, 35, 48, 0.18);
-  --panel-inner: #f7fafc;
-  --panel-inner-border: rgba(24, 35, 48, 0.15);
+  --panel-inner: rgba(255, 255, 255, 0.86);
+  --panel-inner-border: color-mix(in srgb, var(--accent) 22%, rgba(24, 35, 48, 0.18));
+  --panel-inner-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+  --panel-inner-accent: color-mix(in srgb, var(--accent) 62%, transparent);
   --command-surface: #eef4f7;
   --command-accent: rgba(7, 122, 151, 0.09);
   --command-border: rgba(24, 35, 48, 0.16);
@@ -426,12 +430,30 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .portfolio-inner-panel,
 .experience-inner-panel {
+  position: relative;
+  overflow: hidden;
   padding: 1.1rem;
   border: 1px solid var(--panel-inner-border);
   border-radius: var(--radius);
   background:
-    linear-gradient(180deg, color-mix(in srgb, var(--panel-strong) 72%, transparent), transparent),
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-strong) 82%, transparent), transparent),
     var(--panel-inner);
+  box-shadow: var(--panel-inner-shadow);
+}
+
+.portfolio-inner-panel::before,
+.experience-inner-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 3px;
+  background: var(--panel-inner-accent);
+}
+
+.portfolio-inner-panel > *,
+.experience-inner-panel > * {
+  position: relative;
+  z-index: 1;
 }
 
 .portfolio-panel-title,
@@ -477,11 +499,54 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   height: 100%;
 }
 
+.project-card-facts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1rem 0 1.1rem;
+}
+
+.project-card-facts div {
+  min-width: 0;
+}
+
+.project-card-facts dt {
+  margin-bottom: 0.2rem;
+  color: var(--accent);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 650;
+}
+
+.project-card-facts dd {
+  margin: 0;
+  color: var(--copy-strong);
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+.project-card-section-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin-bottom: 1rem;
+}
+
+.project-card-section {
+  min-width: 0;
+}
+
+.project-card-section .portfolio-panel-title {
+  margin-bottom: 0.55rem;
+  font-size: 0.86rem;
+}
+
 .project-card-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-top: 1rem;
+  margin-top: auto;
+  padding-top: 1rem;
 }
 
 /* Lists */
@@ -614,6 +679,12 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .project-detail-media-section {
   margin-top: 1.5rem;
+  width: 90%;
+  margin-inline: auto;
+}
+
+.project-detail-media-title {
+  margin-bottom: 0.7rem;
 }
 
 /* Documents */
@@ -962,6 +1033,11 @@ select option {
     justify-content: flex-start;
     min-width: 0;
   }
+
+  .project-card-facts,
+  .project-card-section-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Media grid */
@@ -987,9 +1063,10 @@ select option {
 }
 
 .project-image-carousel {
+  --project-media-height: clamp(220px, 32vw, 400px);
   overflow: hidden;
-  width: 90%;
-  margin-inline: auto;
+  width: 100%;
+  margin-inline: 0;
 }
 
 .project-image-carousel-figure {
@@ -999,7 +1076,7 @@ select option {
 .project-image-carousel-img {
   display: block;
   width: 100%;
-  height: clamp(220px, 32vw, 400px);
+  height: var(--project-media-height);
   object-fit: contain;
   background: var(--panel-inner);
   border-bottom: 1px solid var(--panel-border);
@@ -1007,11 +1084,92 @@ select option {
 
 .project-image-carousel .carousel-control-prev,
 .project-image-carousel .carousel-control-next {
-  width: 12%;
+  position: absolute;
+  top: calc(var(--project-media-height) / 2);
+  bottom: auto;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin-inline: 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 20%, var(--panel-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  opacity: 0.95;
+  transform: translateY(-50%);
+}
+
+.project-image-carousel .carousel-control-prev {
+  left: 0;
+  right: auto;
+}
+
+.project-image-carousel .carousel-control-next {
+  left: auto;
+  right: 0;
+}
+
+.project-image-carousel .carousel-control-prev:hover,
+.project-image-carousel .carousel-control-prev:focus-visible,
+.project-image-carousel .carousel-control-next:hover,
+.project-image-carousel .carousel-control-next:focus-visible {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated));
+  opacity: 1;
+}
+
+.project-image-carousel .carousel-control-prev-icon,
+.project-image-carousel .carousel-control-next-icon {
+  position: relative;
+  width: 1rem;
+  height: 1rem;
+  background-image: none;
+}
+
+.project-image-carousel .carousel-control-prev-icon::before,
+.project-image-carousel .carousel-control-next-icon::before {
+  content: "";
+  position: absolute;
+  inset: 0.08rem;
+  border-color: var(--heading);
+  border-style: solid;
+}
+
+.project-image-carousel .carousel-control-prev-icon::before {
+  border-width: 0 0 3px 3px;
+  transform: rotate(45deg);
+}
+
+.project-image-carousel .carousel-control-next-icon::before {
+  border-width: 3px 3px 0 0;
+  transform: rotate(45deg);
+}
+
+.project-image-carousel .carousel-control-prev:hover .carousel-control-prev-icon::before,
+.project-image-carousel .carousel-control-prev:focus-visible .carousel-control-prev-icon::before,
+.project-image-carousel .carousel-control-next:hover .carousel-control-next-icon::before,
+.project-image-carousel .carousel-control-next:focus-visible .carousel-control-next-icon::before {
+  border-color: var(--accent);
 }
 
 .project-image-carousel .carousel-indicators {
   margin-bottom: 0.7rem;
+}
+
+.project-image-carousel .carousel-indicators [data-bs-target] {
+  width: 2.7rem;
+  height: 0.28rem;
+  margin-inline: 0.28rem;
+  border: 0;
+  border-radius: 999px;
+  background-color: color-mix(in srgb, var(--heading) 42%, var(--panel-border));
+  opacity: 1;
+}
+
+.project-image-carousel .carousel-indicators .active {
+  background-color: var(--accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
 /* Embeds */
