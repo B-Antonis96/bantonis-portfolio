@@ -49,21 +49,7 @@ export const projectsBrowserContent = {
   mediaLabel: 'Media',
   noMediaLabel: 'No media',
   eyebrow: 'Selected technical work',
-  cardCommandTemplate: 'projects / {slug}',
-  focusAreas: [
-    {
-      label: 'Goal & Planning',
-      description: 'What the project needed to achieve and how the work was structured.'
-    },
-    {
-      label: 'Role & Timeline',
-      description: 'My responsibility and the period in which the work was carried out.'
-    },
-    {
-      label: 'Results & Media',
-      description: 'The visible outcomes, overview notes, and supporting project visuals.'
-    }
-  ]
+  cardCommandTemplate: 'projects / {slug}'
 };
 
 export const documentListContent = {
@@ -87,21 +73,7 @@ export const pageContent = {
       focus: 'Focus',
       competencies: 'Relevant competencies',
       stack: 'Technology stack'
-    },
-    focusAreas: [
-      {
-        label: 'Software Development',
-        description: 'Structured solutions, maintainable implementation, and bachelor-level engineering practice.'
-      },
-      {
-        label: 'DevOps Engineering',
-        description: 'Automation, observability, repeatable infrastructure, and operational reliability.'
-      },
-      {
-        label: 'Delivery & Documentation',
-        description: 'Clear handover material, validation steps, and evidence-focused technical communication.'
-      }
-    ]
+    }
   },
   projects: {
     metadataTitle: 'Projects — Bryan Antonis',
@@ -113,11 +85,6 @@ export const pageContent = {
   projectDetail: {
     backToProjectsLabel: 'Back to projects',
     eyebrow: 'Project detail',
-    focusCardLabels: {
-      role: 'Role',
-      timeline: 'Timeline',
-      media: 'Media'
-    },
     sidebarLabel: 'Project supporting details',
     sectionLabels: {
       context: 'Goal',

@@ -1,5 +1,6 @@
 'use client';
 
+import { useEffect, useRef, useState } from 'react';
 import Container from 'react-bootstrap/Container';
 import Nav from 'react-bootstrap/Nav';
 import Navbar from 'react-bootstrap/Navbar';
@@ -7,8 +8,38 @@ import ThemeToggle from '@/components/ThemeToggle';
 import { navigationContent } from '@/data/site';
 
 export default function SiteNavbar() {
+  const [isExpanded, setIsExpanded] = useState(false);
+  const navbarRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!isExpanded) {
+      return undefined;
+    }
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        event.target instanceof Node &&
+        !navbarRef.current?.contains(event.target)
+      ) {
+        setIsExpanded(false);
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [isExpanded]);
+
   return (
-    <Navbar expand="lg" className="py-3">
+    <Navbar
+      ref={navbarRef}
+      expand="lg"
+      expanded={isExpanded}
+      onToggle={setIsExpanded}
+      className="py-3"
+    >
       <Container>
         <Navbar.Brand href="/" className="fw-semibold">
           {navigationContent.brandLabel}
@@ -17,7 +48,13 @@ export default function SiteNavbar() {
         <Navbar.Collapse id="nav" className="navbar-collapse-custom">
           <Nav className="ms-auto gap-2 align-items-center">
             {navigationContent.links.map((link) => (
-              <Nav.Link key={link.href} href={link.href}>{link.label}</Nav.Link>
+              <Nav.Link
+                key={link.href}
+                href={link.href}
+                onClick={() => setIsExpanded(false)}
+              >
+                {link.label}
+              </Nav.Link>
             ))}
             <ThemeToggle />
           </Nav>

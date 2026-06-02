@@ -53,7 +53,7 @@
   --select-option-text: #d8e1ea;
   --select-option-bg: #0f1620;
 
-  --radius: 8px;
+  --radius: 0.5rem;
   --radius-pill: 999px;
 
   --font-sans: "Segoe UI", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
@@ -164,7 +164,7 @@ body::before {
 
 /* Page shell */
 .site-page-shell {
-  --navbar-offset: 73px;
+  --navbar-offset: 4.5625rem;
 
   min-height: 100svh;
   display: flex;
@@ -179,7 +179,7 @@ body::before {
 
 /* Footer */
 .site-footer {
-  margin-top: 36px;
+  margin-top: 2.25rem;
 }
 
 /* Links */
@@ -202,17 +202,17 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Sections */
 .section {
-  padding: 56px 0;
+  padding: 3.5rem 0;
 }
 
 .section-with-back-link {
-  padding-top: 28px;
+  padding-top: 1.75rem;
 }
 
 /* Hero */
 .hero-terminal-stage {
   position: sticky;
-  top: 24px;
+  top: 1.5rem;
   z-index: 2;
 }
 
@@ -240,8 +240,8 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .glass[data-title]::after {
   content: attr(data-title);
   position: absolute;
-  top: 6px;
-  left: 12px;
+  top: 0.375rem;
+  left: 0.75rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   color: var(--muted);
@@ -256,7 +256,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 /* Section headings */
 .section-head-wrap {
   margin-bottom: 1rem;
-  padding-inline: 8px;
+  padding-inline: 0.5rem;
 }
 
 .section-head-wrap h2,
@@ -272,9 +272,9 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 32px;
-  padding: 6px 11px;
+  gap: 0.375rem;
+  min-height: 2rem;
+  padding: 0.375rem 0.6875rem;
   border-radius: var(--radius-pill);
   font-size: 0.82rem;
   font-family: var(--font-mono);
@@ -302,48 +302,15 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .portfolio-eyebrow,
 .portfolio-kicker,
 .portfolio-stack-label,
-.portfolio-focus-index,
 .experience-eyebrow,
 .experience-role-label,
-.experience-stack-label,
-.experience-focus-index {
+.experience-stack-label {
   color: var(--mono-muted);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-}
-
-.portfolio-focus-card,
-.experience-focus-card {
-  overflow: hidden;
-  padding: 1.15rem;
-}
-
-.portfolio-focus-index,
-.experience-focus-index {
-  display: inline-flex;
-  margin-bottom: 0.8rem;
-  color: var(--accent);
-}
-
-.portfolio-focus-title,
-.experience-focus-title {
-  margin-bottom: 0.55rem;
-  color: var(--heading);
-  font-family: var(--font-mono);
-  font-size: 1rem;
-  font-weight: 650;
-  letter-spacing: 0;
-}
-
-.portfolio-focus-copy,
-.experience-focus-copy {
-  color: var(--copy-soft);
-  font-size: 0.95rem;
-  line-height: 1.62;
-  text-wrap: pretty;
 }
 
 .portfolio-list,
@@ -368,7 +335,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .portfolio-command-bar,
 .experience-command-bar {
   display: flex;
-  min-height: 40px;
+  min-height: 2.5rem;
   align-items: center;
   gap: 0.85rem;
   padding: 0.62rem 1rem;
@@ -419,7 +386,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.5rem;
-  min-width: min(100%, 280px);
+  min-width: min(100%, 17.5rem);
 }
 
 .portfolio-summary,
@@ -750,7 +717,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   align-items: center;
   gap: 0.45rem;
   width: max-content;
-  padding: 0 0 4px;
+  padding: 0 0 0.25rem;
   border-bottom: 1px solid color-mix(in srgb, var(--accent) 35%, transparent);
   color: var(--mono-muted);
   font-family: var(--font-mono);
@@ -782,7 +749,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .btn.btn-outline-dark,
 .btn.btn-amber {
   border-radius: var(--radius);
-  padding: 10px 16px;
+  padding: 0.625rem 1rem;
   font-weight: 600;
   font-family: var(--font-mono);
   letter-spacing: 0.01em;
@@ -877,17 +844,17 @@ select option {
 .skip-link {
   position: absolute;
   left: -999px;
-  top: 12px;
+  top: 0.75rem;
   background: var(--heading);
   color: var(--bg);
-  padding: 8px 12px;
+  padding: 0.5rem 0.75rem;
   border-radius: var(--radius);
   z-index: 2000;
   font-family: var(--font-mono);
 }
 
 .skip-link:focus {
-  left: 12px;
+  left: 0.75rem;
 }
 
 /* Shared text */
@@ -993,11 +960,11 @@ select option {
 
   .navbar-collapse-custom {
     position: absolute;
-    top: 64px;
+    top: 4rem;
     left: 0;
     right: 0;
-    margin: 0 12px;
-    padding: 12px;
+    margin: 0 0.75rem;
+    padding: 0.75rem;
     border-radius: var(--radius);
     background: var(--bg-elevated);
     border: 1px solid var(--panel-border);
@@ -1043,8 +1010,8 @@ select option {
 /* Media grid */
 .media-grid {
   display: grid;
-  gap: 16px;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
   margin-top: 1rem;
 }
 
@@ -1063,7 +1030,7 @@ select option {
 }
 
 .project-image-carousel {
-  --project-media-height: clamp(220px, 32vw, 400px);
+  --project-media-height: clamp(13.75rem, 32vw, 25rem);
   overflow: hidden;
   width: 100%;
   margin-inline: 0;
@@ -1190,14 +1157,14 @@ select option {
 /* Cookie banner */
 .cookie-banner {
   position: fixed;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  left: 1rem;
+  right: 1rem;
+  bottom: 1rem;
   display: flex;
-  gap: 12px;
+  gap: 0.75rem;
   align-items: center;
   justify-content: space-between;
-  padding: 14px 16px;
+  padding: 0.875rem 1rem;
   z-index: 1100;
   background: color-mix(in srgb, var(--panel-strong) 92%, transparent);
   border: 1px solid var(--panel-border);
@@ -1213,7 +1180,7 @@ select option {
 
 .cookie-actions {
   display: flex;
-  gap: 8px;
+  gap: 0.5rem;
   align-items: center;
 }
 
@@ -1238,9 +1205,9 @@ select option {
 @media (min-width: 768px) {
   .cookie-banner {
     left: auto;
-    right: 24px;
-    bottom: 24px;
-    max-width: 520px;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    max-width: 32.5rem;
   }
 }
 
@@ -1251,12 +1218,12 @@ select option {
 
 /* Width helpers */
 .content-max-hero {
-  max-width: 860px;
+  max-width: 53.75rem;
 }
 
 /* Hero avatar */
 .hero-avatar-frame {
-  width: min(320px, 100%);
+  width: min(20rem, 100%);
   aspect-ratio: 1;
   border-radius: 50%;
   overflow: hidden;
@@ -1272,13 +1239,13 @@ select option {
 
 /* Detail width */
 .detail-summary-max {
-  max-width: 840px;
+  max-width: 52.5rem;
 }
 
 /* About avatar */
 .about-avatar-frame {
-  width: 220px;
-  height: 220px;
+  width: 13.75rem;
+  height: 13.75rem;
   border-radius: 50%;
   overflow: hidden;
   border-color: color-mix(in srgb, var(--accent) 18%, var(--panel-border));

@@ -2,7 +2,6 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
 import DetailPanel from '@/components/DetailPanel';
-import FocusCard from '@/components/FocusCard';
 import ProjectImageCarousel from '@/components/ProjectImageCarousel';
 import type { Project } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
@@ -28,16 +27,6 @@ function hasItems(items?: string[]) {
 
 function hasSectionContent(section: ProjectSection) {
   return hasText(section.body) || hasItems(section.items);
-}
-
-function formatMediaCount(project: Project) {
-  const count = project.media?.length ?? 0;
-
-  if (count === 0) {
-    return 'No media';
-  }
-
-  return count === 1 ? '1 item' : `${count} items`;
 }
 
 function ProjectMedia({ project }: { project: Project }) {
@@ -123,30 +112,6 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
 
   return (
     <>
-      <Row className="g-3 mb-4">
-        <Col md={4}>
-          <FocusCard
-            title={projectDetail.focusCardLabels.role}
-            description={project.role}
-            titleAs="h2"
-          />
-        </Col>
-        <Col md={4}>
-          <FocusCard
-            title={projectDetail.focusCardLabels.timeline}
-            description={project.timeline}
-            titleAs="h2"
-          />
-        </Col>
-        <Col md={4}>
-          <FocusCard
-            title={projectDetail.focusCardLabels.media}
-            description={formatMediaCount(project)}
-            titleAs="h2"
-          />
-        </Col>
-      </Row>
-
       <Row className="g-4 project-detail-layout">
         <Col lg={7}>
           <div className="project-detail-section-stack">

@@ -4,7 +4,6 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 
-import FocusCard from '@/components/FocusCard';
 import TagChip from '@/components/TagChip';
 import { projectsBrowserContent } from '@/data/site';
 import { projects, type MediaItem } from '@/data/portfolio';
@@ -79,14 +78,6 @@ export default function Projects({
             </Col>
           </Row>
         </div>
-
-        <Row className="g-3 mb-4">
-          {projectsBrowserContent.focusAreas.map((area) => (
-            <Col key={area.label} md={4}>
-              <FocusCard title={area.label} description={area.description} />
-            </Col>
-          ))}
-        </Row>
 
         <div className="portfolio-list">
           {projects.map((project) => (

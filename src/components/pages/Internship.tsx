@@ -5,27 +5,12 @@ import Col from 'react-bootstrap/Col';
 
 import DetailPanel from '@/components/DetailPanel';
 import DocumentList from '@/components/DocumentList';
-import FocusCard from '@/components/FocusCard';
 import TagChip from '@/components/TagChip';
 import { internshipCaseStudy } from '@/data/internship';
 
 export default function Internship() {
   const internship = internshipCaseStudy;
   const { navigation, sectionLabels } = internship;
-  const focusCards = [
-    {
-      label: internship.focusCardLabels.role,
-      value: internship.role,
-    },
-    {
-      label: internship.focusCardLabels.period,
-      value: internship.period,
-    },
-    {
-      label: internship.focusCardLabels.organization,
-      value: internship.company,
-    },
-  ];
 
   return (
     <section id="internship" className="section section-with-back-link">
@@ -44,14 +29,6 @@ export default function Internship() {
             </Col>
           </Row>
         </div>
-
-        <Row className="g-3 mb-4">
-          {focusCards.map((card) => (
-            <Col key={card.label} md={4}>
-              <FocusCard title={card.label} description={card.value} titleAs="h2" />
-            </Col>
-          ))}
-        </Row>
 
         <div className="glass portfolio-card mb-4">
           <div className="portfolio-command-bar">

@@ -2,7 +2,6 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
-import FocusCard from '@/components/FocusCard';
 import TagChip from '@/components/TagChip';
 import { education, experience, homeContent } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
@@ -94,14 +93,6 @@ export default function Experience({
             </Col>
           </Row>
         </div>
-
-        <Row className="g-3 mb-4">
-          {experienceContent.focusAreas.map((area) => (
-            <Col key={area.label} md={4}>
-              <FocusCard title={area.label} description={area.description} />
-            </Col>
-          ))}
-        </Row>
 
         <div className="portfolio-list">
           {visibleItems.map((item) => (

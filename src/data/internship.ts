@@ -19,11 +19,6 @@ export type InternshipCaseStudy = {
   focus: string[];
   eyebrow: string;
   focusKicker: string;
-  focusCardLabels: {
-    role: string;
-    period: string;
-    organization: string;
-  };
   commands: {
     overview: string;
     context: string;
@@ -66,11 +61,6 @@ export const internshipCaseStudy: InternshipCaseStudy = {
   focus: ['Assignment', 'Contribution', 'Approach', 'Documents'],
   eyebrow: 'Bachelor internship case study',
   focusKicker: 'Case study focus',
-  focusCardLabels: {
-    role: 'Role',
-    period: 'Period',
-    organization: 'Organization',
-  },
   commands: {
     overview: 'internship / focus',
     context: 'internship / technical context',
