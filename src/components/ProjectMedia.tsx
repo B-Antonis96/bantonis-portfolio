@@ -1,0 +1,165 @@
+'use client';
+
+import { useState } from 'react';
+import Image from 'next/image';
+import Modal from 'react-bootstrap/Modal';
+
+import ProjectImageCarousel from '@/components/ProjectImageCarousel';
+import type { MediaItem, Project } from '@/data/portfolio';
+import { pageContent } from '@/data/site';
+
+type ProjectMediaProps = {
+  project: Project;
+};
+
+function getMediaName(mediaItem: MediaItem, fallback: string) {
+  return mediaItem.caption ?? mediaItem.alt ?? fallback;
+}
+
+function MediaLightbox({
+  mediaItem,
+  fallbackAlt,
+  onClose,
+}: {
+  mediaItem: MediaItem | null;
+  fallbackAlt: string;
+  onClose: () => void;
+}) {
+  const mediaName = mediaItem ? getMediaName(mediaItem, fallbackAlt) : fallbackAlt;
+
+  return (
+    <Modal
+      show={Boolean(mediaItem)}
+      onHide={onClose}
+      fullscreen
+      centered
+      className="media-lightbox-modal"
+      aria-labelledby="media-lightbox-title"
+    >
+      <div className="media-lightbox-stage">
+        <div className="media-lightbox-toolbar">
+          <h2 id="media-lightbox-title" className="visually-hidden">
+            {mediaName}
+          </h2>
+          <button
+            type="button"
+            className="media-lightbox-close"
+            aria-label={pageContent.projectDetail.closeMediaLabel}
+            onClick={onClose}
+          />
+        </div>
+
+        <div className="media-lightbox-content">
+          {mediaItem?.type === 'image' ? (
+            <Image
+              src={mediaItem.src}
+              alt={mediaItem.alt ?? fallbackAlt}
+              width={1600}
+              height={1000}
+              className="media-lightbox-image"
+              priority
+            />
+          ) : null}
+
+          {mediaItem?.type === 'video' ? (
+            <video className="media-lightbox-video" controls autoPlay>
+              <source src={mediaItem.src} />
+            </video>
+          ) : null}
+
+          {mediaItem?.type === 'embed' ? (
+            <div className="media-lightbox-embed">
+              <iframe
+                src={mediaItem.src}
+                title={mediaName}
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+          ) : null}
+        </div>
+
+        {mediaItem?.caption ? (
+          <p className="media-lightbox-caption mb-0">{mediaItem.caption}</p>
+        ) : null}
+      </div>
+    </Modal>
+  );
+}
+
+export default function ProjectMedia({ project }: ProjectMediaProps) {
+  const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
+  const media = project.media ?? [];
+  const imageMedia = media.filter((mediaItem) => mediaItem.type === 'image');
+  const otherMedia = media.filter((mediaItem) => mediaItem.type !== 'image');
+
+  if (media.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="project-detail-media-section">
+      <h2 className="portfolio-panel-title panel-title project-detail-media-title">
+        {pageContent.projectDetail.sectionLabels.media}
+      </h2>
+      <ProjectImageCarousel
+        images={imageMedia}
+        fallbackAlt={project.title}
+        openMediaLabel={pageContent.projectDetail.openMediaLabel}
+        onOpenImage={setActiveMedia}
+      />
+
+      {otherMedia.length > 0 ? (
+        <div className="media-grid">
+          {otherMedia.map((mediaItem) => {
+            const mediaName = getMediaName(mediaItem, project.title);
+
+            if (mediaItem.type === 'video') {
+              return (
+                <figure key={mediaItem.src} className="media-card glass">
+                  <button
+                    type="button"
+                    className="media-card-trigger"
+                    aria-label={`${pageContent.projectDetail.openMediaLabel}: ${mediaName}`}
+                    onClick={() => setActiveMedia(mediaItem)}
+                  >
+                    <video className="media-video" muted playsInline preload="metadata">
+                      <source src={mediaItem.src} />
+                    </video>
+                    <span className="media-open-indicator" aria-hidden="true" />
+                  </button>
+                  {mediaItem.caption ? (
+                    <figcaption className="media-caption p-3">{mediaItem.caption}</figcaption>
+                  ) : null}
+                </figure>
+              );
+            }
+
+            return (
+              <figure key={mediaItem.src} className="media-card glass">
+                <button
+                  type="button"
+                  className="media-card-trigger media-embed-preview"
+                  aria-label={`${pageContent.projectDetail.openMediaLabel}: ${mediaName}`}
+                  onClick={() => setActiveMedia(mediaItem)}
+                >
+                  <span className="media-embed-preview-title">{mediaName}</span>
+                  <span className="media-open-indicator" aria-hidden="true" />
+                </button>
+                {mediaItem.caption ? (
+                  <figcaption className="media-caption p-3">{mediaItem.caption}</figcaption>
+                ) : null}
+              </figure>
+            );
+          })}
+        </div>
+      ) : null}
+
+      <MediaLightbox
+        mediaItem={activeMedia}
+        fallbackAlt={project.title}
+        onClose={() => setActiveMedia(null)}
+      />
+    </section>
+  );
+}

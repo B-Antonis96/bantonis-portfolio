@@ -4,6 +4,7 @@ type DetailPanelProps = {
   body?: string;
   items?: string[];
   children?: React.ReactNode;
+  className?: string;
 };
 
 export default function DetailPanel({
@@ -12,9 +13,10 @@ export default function DetailPanel({
   body,
   items,
   children,
+  className,
 }: DetailPanelProps) {
   return (
-    <section className="glass detail-panel mb-4">
+    <section className={`glass detail-panel mb-4${className ? ` ${className}` : ''}`}>
       {command ? (
         <div className="portfolio-command-bar">
           <p className="portfolio-command mb-0">{command}</p>

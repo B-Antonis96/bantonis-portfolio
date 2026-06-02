@@ -6,7 +6,7 @@ import Button from 'react-bootstrap/Button';
 
 import TagChip from '@/components/TagChip';
 import { projectsBrowserContent } from '@/data/site';
-import { projects, type MediaItem } from '@/data/portfolio';
+import { projects } from '@/data/portfolio';
 
 type ProjectsProps = {
   heading?: string;
@@ -19,20 +19,6 @@ type ProjectCardSectionProps = {
   title: string;
   items?: string[];
 };
-
-function formatMediaCount(media?: MediaItem[]) {
-  const count = media?.length ?? 0;
-
-  if (count === 0) {
-    return projectsBrowserContent.noMediaLabel;
-  }
-
-  return count === 1 ? '1 item' : `${count} items`;
-}
-
-function getMediaItems(media?: MediaItem[]) {
-  return media?.map((mediaItem) => mediaItem.caption ?? mediaItem.alt ?? mediaItem.type) ?? [];
-}
 
 function ProjectCardSection({ title, items }: ProjectCardSectionProps) {
   if (!items || items.length === 0) {
@@ -108,10 +94,6 @@ export default function Projects({
                       <dt>{projectsBrowserContent.timelineLabel}</dt>
                       <dd>{project.timeline}</dd>
                     </div>
-                    <div>
-                      <dt>{projectsBrowserContent.mediaLabel}</dt>
-                      <dd>{formatMediaCount(project.media)}</dd>
-                    </div>
                   </dl>
 
                   <p className="section-copy portfolio-summary">{project.summary}</p>
@@ -132,10 +114,6 @@ export default function Projects({
                     <ProjectCardSection
                       title={projectsBrowserContent.overviewLabel}
                       items={project.systemOverview}
-                    />
-                    <ProjectCardSection
-                      title={projectsBrowserContent.mediaLabel}
-                      items={getMediaItems(project.media)}
                     />
                   </div>
 

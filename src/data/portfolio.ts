@@ -89,10 +89,10 @@ export type EducationItem = {
 
 export const homeContent = {
   hero: {
-    eyebrow: 'Bachelor Portfolio',
-    title: 'Graduation portfolio for a DevOps-oriented IT profile.',
+    eyebrow: 'Bachelor Graduation Portfolio',
+    title: 'Software development portfolio with a DevOps engineering profile.',
     purpose:
-      'This site bundles my profile, work experience, internship case study, and selected projects in one structured portfolio for external reviewers.',
+      'This portfolio presents my profile, professional experience, internship case study, education, and selected technical projects for external reviewers.',
     primaryCtaLabel: 'View projects',
     secondaryCtaLabel: 'View internship',
     aboutCtaLabel: 'cat about.md',
@@ -101,16 +101,16 @@ export const homeContent = {
   experience: {
     heading: 'Experience',
     description:
-      'A concise overview of roles, responsibilities, and work deliveries without disclosing confidential details.',
+      'A concise overview of my professional experience, internship work, education, responsibilities, and technical delivery evidence.',
     allExperienceLabel: 'All experience',
   },
   about: {
     heading: 'About Me',
     intro:
-      'I am a DevOps-oriented student with a strong interest in automation, infrastructure, and operational reliability.',
+      'I am a bachelor student in Software Development with professional experience as a DevOps Engineer.',
     paragraphs: [
-      'I prefer practical systems that are easy to understand, maintain, and hand over. My work usually combines Linux, scripting, CI/CD, infrastructure tooling, and documentation.',
-      'This portfolio is structured as a graduation portfolio: a short introduction to who I am, a concise overview of my work experience, a dedicated internship section, and a selection of achievements and projects.',
+      'My technical profile combines application development, automation, infrastructure, CI/CD, Linux, observability, and clear technical documentation.',
+      'I prefer practical systems that are maintainable, repeatable, and easy to hand over. This portfolio brings together my internship case study, work experience, education, and selected technical projects as evidence of my bachelor-level IT competences.',
     ],
     photoAltSuffix: 'profile photo',
     cv: {
@@ -126,12 +126,13 @@ export const homeContent = {
 
 export const profile: Profile = {
   name: 'Bryan Antonis',
-  role: 'DevOps Engineer',
+  role: 'DevOps Engineer / Software Development Student',
   location: 'Belgium',
   email: 'bryan.antonis96@gmail.com',
   github: 'https://github.com/B-Antonis96',
   linkedin: 'https://linkedin.com/in/bryan-antonis',
-  tagline: 'Focused on automation, platform reliability, and clear technical delivery.',
+  tagline:
+    'Combining software development, automation, platform reliability, and clear technical delivery.',
 };
 
 export const aboutContacts: ContactItem[] = [
@@ -158,112 +159,132 @@ export const aboutSocials: SocialItem[] = [
 ].filter((item) => item.href);
 
 export const skills = [
+  'Java / Quarkus / Spring',
+  'REST APIs',
+  'Maven',
   'Kubernetes / OpenShift',
-  'CI/CD (GitLab, Tekton)',
+  'CI/CD',
   'Linux / Networking',
   'IaC (Ansible, Terraform)',
   'Observability (Prometheus, Grafana)',
-  'Java / Spring',
-  'Python',
+  'Python / Scripting',
 ];
 
 export const experience: ExperienceItem[] = [
   {
-    slug: 'internship-platform',
-    company: 'Stage / Internship',
-    title: 'DevOps / Platform Engineer',
-    period: '2023 — 2024',
-    employmentType: 'Internship',
+    slug: 'devops-engineer',
+    company: 'Professional Experience',
+    title: 'DevOps Engineer',
+    period: '2024 — Present',
+    employmentType: 'Work experience',
     summary:
-      'Supported platform reliability, automation, and delivery workflows in a professional internship context.',
+      'Worked on automation, platform reliability, CI/CD, observability, infrastructure support, and operational delivery in technical environments.',
     sections: [
       {
         label: 'Context',
         items: [
-          'Worked in a platform-oriented environment where reliability, repeatability, and clear handover were important.',
-          'Focused on operational support and automation without exposing confidential internal details.',
+          'Worked in technical environments where reliability, repeatability, and safe change management were important.',
+          'Combined infrastructure, automation, monitoring, documentation, and operational support responsibilities.',
         ],
       },
       {
         label: 'Responsibilities',
         items: [
-          'Support safe deployment and operational workflows for internal technical users.',
-          'Document technical procedures so work could be reviewed, repeated, and maintained.',
+          'Support reliable technical environments for internal users, developers, and delivery flows.',
+          'Improve recurring operational work through automation, scripting, validation, and documentation.',
         ],
       },
       {
         label: 'Key tasks',
         items: [
-          'Added health checks and validation steps around deployment and infrastructure changes.',
-          'Used scripting and infrastructure automation to reduce recurring manual work.',
+          'Worked with CI/CD, Linux, infrastructure tooling, monitoring, and deployment-related workflows.',
+          'Documented technical procedures so changes and operational checks could be reviewed and repeated.',
         ],
       },
       {
         label: 'Deliveries / results',
         items: [
-          'Reviewer-safe delivery evidence for automation and platform support work.',
-          'Improved structure around operational checks, documentation, and handover material.',
+          'More structured automation, monitoring, validation, and handover material.',
+          'Practical delivery evidence that connects DevOps work with maintainable technical implementation.',
         ],
       },
     ],
-    technologies: ['Linux', 'CI/CD', 'Scripting', 'Infrastructure automation', 'Platform operations'],
+    technologies: [
+      'Linux',
+      'CI/CD',
+      'Kubernetes',
+      'OpenShift',
+      'Ansible',
+      'Prometheus',
+      'Grafana',
+      'Scripting',
+    ],
   },
   {
-    slug: 'school-lab',
-    company: 'School Project / Lab',
-    title: 'DevOps Engineer',
-    period: '2024 — Present',
-    employmentType: 'Student project work',
+    slug: 'fenics-internship',
+    company: 'Imas NV / Van Genechten Packaging Group',
+    title: 'Software Development Intern',
+    period: '2025 — 2026',
+    employmentType: 'Bachelor internship',
     summary:
-      'Built and documented technical environments that focus on repeatability, reliability, and safe change management.',
+      'Contributed to the modernisation of the Fenics ERP system by helping connect existing RMI-based functionality to REST-based Quarkus services through a temporary WildFly transition layer.',
     sections: [
       {
-        label: 'Learning context',
+        label: 'Context',
         items: [
-          'Used school and lab work to connect Software Development practice with DevOps-oriented operations.',
-          'Built technical environments where implementation choices could be tested, documented, and explained.',
+          'Worked in a large, historically grown Java enterprise application with a Swing client, WildFly backend, and RMI-based communication.',
+          'Supported a phased migration towards REST-based Quarkus services while the existing Swing client remained operational.',
         ],
       },
       {
-        label: 'My contribution',
+        label: 'Responsibilities',
         items: [
-          'Designed repeatable workflows for infrastructure and service changes.',
-          'Structured documentation around setup, validation, and operational use.',
+          'Analyse existing RMI methods, management beans, object structures, and backend flows.',
+          'Adapt selected WildFly backend components so calls could be forwarded to corresponding Quarkus REST services.',
         ],
       },
       {
-        label: 'Technical work',
+        label: 'Key tasks',
         items: [
-          'Set up GitOps-oriented workflows for infrastructure and application changes.',
-          'Standardized monitoring dashboards and automated recurring validation steps.',
+          'Applied the migration approach within Masterdata and RawMaterials based on the existing HR reference.',
+          'Handled technical issues around Java compatibility, request structures, JSON serialisation, REST calls, and error handling.',
         ],
       },
       {
-        label: 'Result',
+        label: 'Deliveries / results',
         items: [
-          'Reusable CI/CD and automation workflows for portfolio evidence.',
-          'Monitoring baselines, validation procedures, and clearer technical handover material.',
+          'Reusable migration approach and technical guidelines for future Fenics migrations.',
+          'Supporting Podman setup for more consistent local Quarkus development and validation.',
         ],
       },
     ],
-    technologies: ['Kubernetes', 'GitOps', 'Prometheus', 'Grafana', 'Ansible'],
+    technologies: [
+      'Java',
+      'WildFly',
+      'Quarkus',
+      'REST',
+      'RMI',
+      'Maven',
+      'Podman',
+      'Swing',
+    ],
   },
 ];
 
 export const education: EducationItem[] = [
   {
     slug: 'bachelor-software-development',
-    programme: 'Bachelor IT - Software Development',
-    institution: 'Bachelor programme',
+    programme: 'Bachelor in Applied Computer Science - Software Development',
+    institution: 'Thomas More',
     period: 'In progress',
     focus:
-      'Software Development studies with a practical DevOps profile: implementation, automation, infrastructure, and technical delivery evidence.',
+      'Software Development studies with a practical focus on application development, maintainability, technical analysis, automation, and professional delivery evidence.',
     competencies: [
-      'Software design and implementation with maintainability in mind',
-      'CI/CD, Linux, infrastructure automation, and operational reliability',
-      'Technical documentation, validation, and evidence-based communication',
+      'Analyse and implement maintainable software solutions in complex technical contexts',
+      'Work with Java, REST-based communication, backend integration, and structured development workflows',
+      'Combine software development with CI/CD, Linux, automation, documentation, and validation',
     ],
-    technologies: ['Java / Spring', 'Python', 'CI/CD', 'Linux', 'DevOps'],
+    technologies: ['Java', 'REST APIs', 'Maven', 'Python', 'CI/CD', 'Linux', 'DevOps'],
   },
 ];
 

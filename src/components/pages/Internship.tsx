@@ -11,6 +11,46 @@ import { internshipCaseStudy } from '@/data/internship';
 export default function Internship() {
   const internship = internshipCaseStudy;
   const { navigation, sectionLabels } = internship;
+  const [assignmentSection, resultsSection] = internship.sections;
+  const leftPanels = [
+    {
+      title: assignmentSection.title,
+      command: assignmentSection.command,
+      body: assignmentSection.body,
+      items: assignmentSection.items,
+    },
+    {
+      title: resultsSection.title,
+      command: resultsSection.command,
+      body: resultsSection.body,
+      items: resultsSection.items,
+    },
+    {
+      title: sectionLabels.approach,
+      command: internship.commands.approach,
+      items: internship.approach,
+    },
+  ];
+  const rightPanels = [
+    {
+      title: sectionLabels.context,
+      command: internship.commands.context,
+      body: undefined,
+      items: internship.context,
+    },
+    {
+      title: sectionLabels.contribution,
+      command: internship.commands.contribution,
+      body: undefined,
+      items: internship.contribution,
+    },
+    {
+      title: sectionLabels.learning,
+      command: internship.commands.learning,
+      body: undefined,
+      items: internship.learning,
+    },
+  ];
 
   return (
     <section id="internship" className="section section-with-back-link">
@@ -30,7 +70,17 @@ export default function Internship() {
           </Row>
         </div>
 
-        <div className="glass portfolio-card mb-4">
+        <div>
+          <DetailPanel
+            title={sectionLabels.documents}
+            command={internship.commands.documents}
+            className="internship-documents-panel"
+          >
+            <DocumentList documents={internship.documents} />
+          </DetailPanel>
+        </div>
+
+        <div className="glass portfolio-card internship-overview-card mb-4">
           <div className="portfolio-command-bar">
             <p className="portfolio-command mb-0">{internship.commands.overview}</p>
           </div>
@@ -40,7 +90,7 @@ export default function Internship() {
                 <p className="portfolio-kicker mb-1">{internship.focusKicker}</p>
                 <h2 className="portfolio-title">{sectionLabels.overview}</h2>
               </div>
-              <div className="portfolio-meta-cluster">
+              <div className="portfolio-meta-cluster internship-focus-strip">
                 {internship.focus.map((focusItem) => (
                   <TagChip key={focusItem}>{focusItem}</TagChip>
                 ))}
@@ -50,45 +100,30 @@ export default function Internship() {
           </div>
         </div>
 
-        <Row className="g-4">
-          <Col lg={7}>
-            {internship.sections.map((section) => (
+        <div className="internship-detail-grid">
+          <div className="internship-detail-column">
+            {leftPanels.map((panel) => (
               <DetailPanel
-                key={section.title}
-                title={section.title}
-                command={section.command}
-                body={section.body}
-                items={section.items}
+                key={panel.title}
+                title={panel.title}
+                command={panel.command}
+                body={panel.body}
+                items={panel.items}
               />
             ))}
-          </Col>
-
-          <Col lg={5}>
-            <DetailPanel
-              title={sectionLabels.context}
-              command={internship.commands.context}
-              items={internship.context}
-            />
-            <DetailPanel
-              title={sectionLabels.contribution}
-              command={internship.commands.contribution}
-              items={internship.contribution}
-            />
-            <DetailPanel
-              title={sectionLabels.approach}
-              command={internship.commands.approach}
-              items={internship.approach}
-            />
-            <DetailPanel
-              title={sectionLabels.learning}
-              command={internship.commands.learning}
-              items={internship.learning}
-            />
-            <DetailPanel title={sectionLabels.documents} command={internship.commands.documents}>
-              <DocumentList documents={internship.documents} />
-            </DetailPanel>
-          </Col>
-        </Row>
+          </div>
+          <div className="internship-detail-column">
+            {rightPanels.map((panel) => (
+              <DetailPanel
+                key={panel.title}
+                title={panel.title}
+                command={panel.command}
+                body={panel.body}
+                items={panel.items}
+              />
+            ))}
+          </div>
+        </div>
       </Container>
     </section>
   );

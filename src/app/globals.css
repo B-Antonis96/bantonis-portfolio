@@ -633,6 +633,65 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   padding-top: 0.1rem;
 }
 
+.internship-overview-card .portfolio-card-body {
+  display: grid;
+  gap: 0.7rem;
+  padding: 1.1rem 1.2rem 1.2rem;
+}
+
+.internship-overview-card .portfolio-card-top {
+  display: grid;
+  align-items: start;
+  gap: 0.65rem;
+  margin-bottom: 0;
+}
+
+.internship-overview-card .portfolio-summary {
+  width: 100%;
+  max-width: 82ch;
+  font-size: 0.98rem;
+  line-height: 1.66;
+}
+
+.internship-focus-strip {
+  justify-content: flex-start;
+  min-width: 0;
+}
+
+.internship-detail-grid {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.internship-detail-column {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+}
+
+.internship-detail-grid .detail-panel {
+  margin-bottom: 0 !important;
+}
+
+.internship-detail-grid .detail-panel-body {
+  padding: 1rem;
+}
+
+.internship-detail-grid .code-list {
+  line-height: 1.62;
+}
+
+.internship-documents-panel {
+  grid-column: 1 / -1;
+}
+
+.internship-documents-panel .d-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem !important;
+}
+
 .project-detail-section-stack,
 .project-detail-sidebar {
   display: grid;
@@ -971,6 +1030,14 @@ select option {
     box-shadow: var(--shadow);
     z-index: 1000;
   }
+
+  .internship-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .internship-documents-panel .d-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Experience responsive */
@@ -1040,6 +1107,24 @@ select option {
   margin: 0;
 }
 
+.project-image-carousel-trigger,
+.media-card-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  color: inherit;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.project-image-carousel-trigger:focus-visible,
+.media-card-trigger:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
+  outline-offset: -3px;
+}
+
 .project-image-carousel-img {
   display: block;
   width: 100%;
@@ -1047,6 +1132,180 @@ select option {
   object-fit: contain;
   background: var(--panel-inner);
   border-bottom: 1px solid var(--panel-border);
+  transition: transform 180ms ease, filter 180ms ease;
+}
+
+.project-image-carousel-trigger:hover .project-image-carousel-img,
+.project-image-carousel-trigger:focus-visible .project-image-carousel-img,
+.media-card-trigger:hover .media-video,
+.media-card-trigger:focus-visible .media-video {
+  filter: saturate(1.08);
+  transform: scale(1.01);
+}
+
+.media-open-indicator {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  z-index: 3;
+  display: grid;
+  width: 2.45rem;
+  height: 2.45rem;
+  place-items: center;
+  color: var(--heading);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--panel-border));
+  border-radius: 999px;
+  box-shadow: 0 0.75rem 2rem color-mix(in srgb, black 16%, transparent);
+  opacity: 0;
+  transform: translateY(-0.25rem);
+  transition: opacity 180ms ease, transform 180ms ease, background 180ms ease;
+}
+
+.media-open-indicator::before {
+  content: "";
+  width: 0.82rem;
+  height: 0.82rem;
+  border: 2px solid currentColor;
+  border-radius: 0.12rem;
+}
+
+.project-image-carousel-trigger:hover .media-open-indicator,
+.project-image-carousel-trigger:focus-visible .media-open-indicator,
+.media-card-trigger:hover .media-open-indicator,
+.media-card-trigger:focus-visible .media-open-indicator {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.media-embed-preview {
+  display: flex;
+  min-height: 13.5rem;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--accent) 10%, transparent),
+      color-mix(in srgb, var(--panel-inner) 88%, transparent)
+    );
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.media-embed-preview-title {
+  max-width: 28rem;
+  color: var(--heading);
+  font-weight: 700;
+  text-align: center;
+}
+
+.media-lightbox-modal .modal-dialog {
+  margin: 0;
+}
+
+.media-lightbox-modal .modal-content {
+  min-height: 100vh;
+  color: var(--text);
+  background: color-mix(in srgb, var(--bg) 94%, black);
+  border: 0;
+  border-radius: 0;
+}
+
+.media-lightbox-stage {
+  display: grid;
+  min-height: 100vh;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 0.75rem;
+  padding: clamp(1rem, 2.5vw, 2rem);
+}
+
+.media-lightbox-toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.media-lightbox-close {
+  position: relative;
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--panel-border));
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+}
+
+.media-lightbox-close::before,
+.media-lightbox-close::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1rem;
+  height: 2px;
+  background: var(--heading);
+  transform-origin: center;
+}
+
+.media-lightbox-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.media-lightbox-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.media-lightbox-close:hover,
+.media-lightbox-close:focus-visible {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated));
+}
+
+.media-lightbox-close:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
+  outline-offset: 3px;
+}
+
+.media-lightbox-content {
+  display: flex;
+  min-height: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.media-lightbox-image,
+.media-lightbox-video {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(100vh - 8.5rem);
+  object-fit: contain;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: var(--panel-inner);
+}
+
+.media-lightbox-embed {
+  position: relative;
+  width: min(100%, 90rem);
+  max-height: calc(100vh - 8.5rem);
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: var(--panel-inner);
+}
+
+.media-lightbox-embed iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.media-lightbox-caption {
+  color: var(--muted);
+  text-align: center;
 }
 
 .project-image-carousel .carousel-control-prev,

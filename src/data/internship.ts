@@ -49,52 +49,78 @@ export type InternshipCaseStudy = {
 
 export const internshipCaseStudy: InternshipCaseStudy = {
   slug: 'internship',
-  title: 'Internship',
+
+  title: 'Modernisering Fenics ERP',
+
   summary:
-    'A structured overview of my internship assignment, my contribution, and the mandatory supporting documents.',
-  metadataTitle: 'Internship — Bryan Antonis',
+    'A concise case study of my internship at Imas NV, focused on connecting existing RMI-based Fenics functionality to REST-based Quarkus services through a temporary WildFly transition layer.',
+
+  metadataTitle: 'Internship — Modernisering Fenics ERP — Bryan Antonis',
+
   metadataDescription:
-    'Internship overview with summary, contribution, approach, reflection, and supporting documents.',
-  company: 'Stage / Internship',
-  role: 'DevOps / Platform Engineer Intern',
-  period: '2023 — 2024',
-  focus: ['Assignment', 'Contribution', 'Approach', 'Documents'],
+    'Internship case study about the Fenics ERP modernisation, RMI-to-REST migration, WildFly-to-Quarkus integration, validation and supporting documentation.',
+
+  company: 'Imas NV / Van Genechten Packaging Group',
+
+  role: 'Software Development Intern',
+
+  period: '2025 — 2026',
+
+  focus: [
+    'RMI to REST',
+    'WildFly to Quarkus',
+    'Legacy modernisation',
+    'Validation',
+  ],
+
   eyebrow: 'Bachelor internship case study',
-  focusKicker: 'Case study focus',
+
+  focusKicker: 'Technical focus',
+
   commands: {
-    overview: 'internship / focus',
-    context: 'internship / technical context',
+    overview: 'internship / overview',
+    context: 'internship / context',
     contribution: 'internship / contribution',
     approach: 'internship / approach',
     learning: 'internship / reflection',
     documents: 'internship / documents',
   },
+
   overview:
-    'This section is meant as a concise case study of the internship assignment. The emphasis is on what the assignment was, how I approached it, and what I delivered, without turning the page into a week-by-week logbook.',
+    'During my internship, I contributed to the phased modernisation of Fenics, an internally developed ERP system. The existing Swing client continued to communicate with the WildFly backend through RMI, while selected backend functionality was redirected to REST-based Quarkus services.',
+
   context: [
-    'Operational support in an existing technical environment',
-    'Automation and platform-related tasks with practical business impact',
-    'Documentation and validation work to make recurring tasks safer and clearer',
+    'Fenics is a long-standing Java EE ERP application with a Swing client, WildFly backend and RMI-based communication.',
+    'The organisation is moving towards REST-based Quarkus services and a more cloud-oriented architecture.',
+    'A phased transition was required because the existing Swing client still had to remain operational.',
   ],
+
   contribution: [
-    'Supported platform and automation work for internal users and delivery teams',
-    'Improved clarity around recurring operational procedures',
-    'Contributed to safer workflows by introducing checks and structure',
+    'Analysed existing RMI methods, management beans, object structures and backend flows.',
+    'Adapted WildFly management beans so selected calls could be forwarded to Quarkus REST services.',
+    'Applied the migration approach within Masterdata and RawMaterials based on the existing HR reference.',
+    'Documented recurring migration patterns, technical issues and practical guidelines for future developers.',
   ],
+
   approach: [
-    'Understood the current process before proposing automation',
-    'Documented recurring tasks so they could be reviewed and reused',
-    'Focused on practical improvements that reduced avoidable risk',
+    'Started from the already migrated HR module to understand the reusable migration pattern.',
+    'Mapped existing Swing/RMI functionality to matching Quarkus services or required REST adjustments.',
+    'Kept existing client-facing methods available while changing the internal backend handling.',
+    'Validated the full flow from Swing client to RMI, WildFly, REST, Quarkus and response handling.',
   ],
+
   learning: [
-    'How infrastructure work depends on both technical execution and communication',
-    'Why safe automation and clear documentation matter in real environments',
-    'How to contribute in an existing platform context without exposing sensitive details',
+    'I gained deeper experience in application development within a large, historically grown Java enterprise system.',
+    'I learned to analyse technical flows across multiple layers instead of focusing only on isolated errors.',
+    'I improved my understanding of phased modernisation, where legacy systems and new services temporarily coexist.',
+    'The Podman-related work allowed me to combine my DevOps background with the needs of application developers.',
   ],
+
   documents: [
     {
       title: 'Project Plan',
-      description: 'Mandatory internship planning document.',
+      description:
+        'Planning document describing the internship context, objectives, scope and project follow-up.',
       format: 'PDF',
       required: true,
       available: false,
@@ -102,7 +128,8 @@ export const internshipCaseStudy: InternshipCaseStudy = {
     },
     {
       title: 'Realization / Thesis',
-      description: 'Mandatory realization document using the full 5W1H approach.',
+      description:
+        'Realization document describing the migration pattern, implementation, validation and results.',
       format: 'PDF',
       required: true,
       available: false,
@@ -110,38 +137,43 @@ export const internshipCaseStudy: InternshipCaseStudy = {
     },
     {
       title: 'Reflection',
-      description: 'Mandatory reflection document.',
+      description:
+        'Reflection document describing the technical outcomes, personal growth and lessons learned.',
       format: 'PDF',
       required: true,
       available: false,
       openInNewTab: true,
     },
   ],
+
   navigation: {
     backHomeLabel: 'Back to home',
   },
+
   sectionLabels: {
     overview: 'Overview',
-    context: 'Context',
+    context: 'Technical Context',
     contribution: 'My Contribution',
     approach: 'Approach',
     learning: 'Reflection & Learning',
     documents: 'Documents',
   },
+
   sections: [
     {
-      title: 'Assignment Summary',
-      command: 'internship / assignment summary',
+      title: 'Assignment',
+      command: 'internship / assignment',
       body:
-        'Use this block for the abstract or synopsis of the internship assignment. This is the place to explain the assignment clearly in past tense and in a concise professional style.',
+        'The assignment focused on supporting the modernisation of Fenics by extending the temporary transition architecture between the existing Swing/RMI environment and the new REST-based Quarkus services.',
     },
     {
-      title: 'Supporting Notes',
-      command: 'internship / supporting notes',
+      title: 'Results',
+      command: 'internship / results',
       items: [
-        'Keep the focus on what the internship assignment was and how it was handled',
-        'Avoid a chronological week-by-week report structure',
-        'Keep confidential details abstract where necessary',
+        'Reusable migration pattern for forwarding RMI calls from WildFly management beans to Quarkus REST services.',
+        'Applied migration work within the Masterdata and RawMaterials modules.',
+        'Solutions and guidelines for Java 8 / Java 17 compatibility, request objects, JSON serialisation and error handling.',
+        'Supporting Podman setup for more consistent local Quarkus development and validation.',
       ],
     },
   ],

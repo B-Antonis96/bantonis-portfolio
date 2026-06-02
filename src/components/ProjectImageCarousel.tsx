@@ -8,11 +8,15 @@ import type { MediaItem } from '@/data/portfolio';
 type ProjectImageCarouselProps = {
   images: MediaItem[];
   fallbackAlt: string;
+  openMediaLabel?: string;
+  onOpenImage?: (image: MediaItem) => void;
 };
 
 export default function ProjectImageCarousel({
   images,
   fallbackAlt,
+  openMediaLabel = 'Open media fullscreen',
+  onOpenImage,
 }: ProjectImageCarouselProps) {
   if (images.length === 0) {
     return null;
@@ -33,13 +37,21 @@ export default function ProjectImageCarousel({
       {images.map((image) => (
         <Carousel.Item key={image.src}>
           <figure className="project-image-carousel-figure">
-            <Image
-              src={image.src}
-              alt={image.alt ?? fallbackAlt}
-              width={960}
-              height={560}
-              className="project-image-carousel-img"
-            />
+            <button
+              type="button"
+              className="project-image-carousel-trigger"
+              aria-label={`${openMediaLabel}: ${image.caption ?? image.alt ?? fallbackAlt}`}
+              onClick={() => onOpenImage?.(image)}
+            >
+              <Image
+                src={image.src}
+                alt={image.alt ?? fallbackAlt}
+                width={960}
+                height={560}
+                className="project-image-carousel-img"
+              />
+              <span className="media-open-indicator" aria-hidden="true" />
+            </button>
             {image.caption ? (
               <figcaption className="media-caption p-3">{image.caption}</figcaption>
             ) : null}

@@ -86,6 +86,8 @@ export const pageContent = {
     backToProjectsLabel: 'Back to projects',
     eyebrow: 'Project detail',
     sidebarLabel: 'Project supporting details',
+    openMediaLabel: 'Open media fullscreen',
+    closeMediaLabel: 'Close media preview',
     sectionLabels: {
       context: 'Goal',
       approach: 'Planning',

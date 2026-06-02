@@ -2,7 +2,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
 import DetailPanel from '@/components/DetailPanel';
-import ProjectImageCarousel from '@/components/ProjectImageCarousel';
+import ProjectMedia from '@/components/ProjectMedia';
 import type { Project } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
 
@@ -27,60 +27,6 @@ function hasItems(items?: string[]) {
 
 function hasSectionContent(section: ProjectSection) {
   return hasText(section.body) || hasItems(section.items);
-}
-
-function ProjectMedia({ project }: { project: Project }) {
-  const media = project.media ?? [];
-  const imageMedia = media.filter((mediaItem) => mediaItem.type === 'image');
-  const otherMedia = media.filter((mediaItem) => mediaItem.type !== 'image');
-
-  if (media.length === 0) {
-    return null;
-  }
-
-  return (
-    <section className="project-detail-media-section">
-      <h2 className="portfolio-panel-title panel-title project-detail-media-title">
-        {pageContent.projectDetail.sectionLabels.media}
-      </h2>
-      <ProjectImageCarousel images={imageMedia} fallbackAlt={project.title} />
-
-      {otherMedia.length > 0 ? (
-        <div className="media-grid">
-          {otherMedia.map((mediaItem) => {
-            if (mediaItem.type === 'video') {
-              return (
-                <figure key={mediaItem.src} className="media-card glass">
-                  <video className="media-video" controls>
-                    <source src={mediaItem.src} />
-                  </video>
-                  {mediaItem.caption ? (
-                    <figcaption className="media-caption p-3">{mediaItem.caption}</figcaption>
-                  ) : null}
-                </figure>
-              );
-            }
-
-            return (
-              <figure key={mediaItem.src} className="media-card glass">
-                <div className="media-embed">
-                  <iframe
-                    src={mediaItem.src}
-                    title={mediaItem.caption ?? project.title}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                  />
-                </div>
-                {mediaItem.caption ? (
-                  <figcaption className="media-caption p-3">{mediaItem.caption}</figcaption>
-                ) : null}
-              </figure>
-            );
-          })}
-        </div>
-      ) : null}
-    </section>
-  );
 }
 
 export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
