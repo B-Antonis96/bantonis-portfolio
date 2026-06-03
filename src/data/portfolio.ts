@@ -181,104 +181,71 @@ export const skills = [
 ];
 
 export const experience: ExperienceItem[] = [
-  {
-    slug: 'devops-engineer',
-    company: 'Professional Experience',
-    title: 'DevOps Engineer',
-    period: '2024 — Present',
-    employmentType: 'Work experience',
-    summary:
-      'Worked on automation, platform reliability, CI/CD, observability, infrastructure support, and operational delivery in technical environments.',
-    sections: [
-      {
-        label: 'Context',
-        items: [
-          'Worked in technical environments where reliability, repeatability, and safe change management were important.',
-          'Combined infrastructure, automation, monitoring, documentation, and operational support responsibilities.',
-        ],
-      },
-      {
-        label: 'Responsibilities',
-        items: [
-          'Support reliable technical environments for internal users, developers, and delivery flows.',
-          'Improve recurring operational work through automation, scripting, validation, and documentation.',
-        ],
-      },
-      {
-        label: 'Key tasks',
-        items: [
-          'Worked with CI/CD, Linux, infrastructure tooling, monitoring, and deployment-related workflows.',
-          'Documented technical procedures so changes and operational checks could be reviewed and repeated.',
-        ],
-      },
-      {
-        label: 'Deliveries / results',
-        items: [
-          'More structured automation, monitoring, validation, and handover material.',
-          'Practical delivery evidence that connects DevOps work with maintainable technical implementation.',
-        ],
-      },
-    ],
-    technologies: [
-      'Linux',
-      'CI/CD',
-      'Kubernetes',
-      'OpenShift',
-      'Ansible',
-      'Prometheus',
-      'Grafana',
-      'Scripting',
-    ],
-  },
-  {
-    slug: 'fenics-internship',
-    company: 'Imas NV / Van Genechten Packaging Group',
-    title: 'Software Development Intern',
-    period: '2025 — 2026',
-    employmentType: 'Bachelor internship',
-    summary:
-      'Contributed to the modernisation of the Fenics ERP system by helping connect existing RMI-based functionality to REST-based Quarkus services through a temporary WildFly transition layer.',
-    sections: [
-      {
-        label: 'Context',
-        items: [
-          'Worked in a large, historically grown Java enterprise application with a Swing client, WildFly backend, and RMI-based communication.',
-          'Supported a phased migration towards REST-based Quarkus services while the existing Swing client remained operational.',
-        ],
-      },
-      {
-        label: 'Responsibilities',
-        items: [
-          'Analyse existing RMI methods, management beans, object structures, and backend flows.',
-          'Adapt selected WildFly backend components so calls could be forwarded to corresponding Quarkus REST services.',
-        ],
-      },
-      {
-        label: 'Key tasks',
-        items: [
-          'Applied the migration approach within Masterdata and RawMaterials based on the existing HR reference.',
-          'Handled technical issues around Java compatibility, request structures, JSON serialisation, REST calls, and error handling.',
-        ],
-      },
-      {
-        label: 'Deliveries / results',
-        items: [
-          'Reusable migration approach and technical guidelines for future Fenics migrations.',
-          'Supporting Podman setup for more consistent local Quarkus development and validation.',
-        ],
-      },
-    ],
-    technologies: [
-      'Java',
-      'WildFly',
-      'Quarkus',
-      'REST',
-      'RMI',
-      'Maven',
-      'Podman',
-      'Swing',
-    ],
-  },
+{
+  slug: 'devops-engineer-imas',
+  company: 'Imas NV / Van Genechten Packaging Group',
+  title: 'DevOps Engineer',
+  period: '2021 — Present',
+  employmentType: 'Work experience',
+  summary:
+    'Started at Imas NV after my Graduate Programming internship and grew into a DevOps role at the intersection of infrastructure, automation, application platforms, and operational support for the Van Genechten Packaging Group IT environment.',
+  sections: [
+    {
+      label: 'Context',
+      items: [
+        'Joined Imas NV after completing my Graduate Programming internship in 2021.',
+        'Grew into a DevOps role because of my ability to work between software development and infrastructure.',
+        'Worked in the internal IT organisation that supports Van Genechten Packaging Group across private cloud, application platforms, and factory-related technical environments.',
+      ],
+    },
+    {
+      label: 'Responsibilities',
+      items: [
+        'Support and automate private cloud and application platform environments, including virtual machines, host servers, SSL certificates, deployment support, and environment configuration.',
+        'Maintain operational tooling using Ansible, Bash, Python, Jenkins pipelines, and systemd-based services.',
+        'Support platform and container-related environments involving OpenShift, Kubernetes, Podman, Tekton-based workflows, and Linux systems.',
+        'Contribute to GitLab administration, technical documentation, monitoring automation, and handover material.',
+      ],
+    },
+    {
+      label: 'Key tasks',
+      items: [
+        'Automated recurring operational tasks such as service setup, backup-related services, recovery-support scripts, monitoring agents, and infrastructure checks.',
+        'Worked with Jenkins and Java/Groovy-based pipeline logic for CI/CD-related workflows.',
+        'Supported backend-oriented monitoring by helping automate SNMP and Elastic Agent setups through Ansible.',
+        'Assisted with IoT-related work, including support, debugging, and technical involvement with Smartbox devices used in factory environments.',
+      ],
+    },
+    {
+      label: 'Technical scope',
+      items: [
+        'Worked with Linux servers, OpenShift/Kubernetes hosts, iDRAC, physical server setup, cabling, virtual machines, and infrastructure automation.',
+        'Supported infrastructure and automation around business-critical application environments, including WildFly-based runtime environments.',
+        'Used scripting and configuration management to make operational work more repeatable, maintainable, and easier to hand over.',
+      ],
+    },
+  ],
+  technologies: [
+    'Linux',
+    'OpenShift',
+    'Kubernetes',
+    'Podman',
+    'Ansible',
+    'Jenkins',
+    'Tekton',
+    'GitLab',
+    'Python',
+    'Bash',
+    'Java / Groovy',
+    'WildFly',
+    'systemd',
+    'SNMP',
+    'Elastic Agent',
+    'Grafana',
+    'VMs',
+    'iDRAC',
+  ],
+},
 ];
 
 export const education: EducationItem[] = [
@@ -286,15 +253,39 @@ export const education: EducationItem[] = [
     slug: 'bachelor-software-development',
     programme: 'Bachelor in Applied Computer Science - Software Development',
     institution: 'Thomas More',
-    period: 'In progress',
+    period: '2022 — 2026',
     focus:
-      'Software Development studies with a practical focus on application development, maintainability, technical analysis, automation, and professional delivery evidence.',
+      'Bachelor programme followed through a work-study trajectory while working as a DevOps Engineer at Imas NV. The programme strengthened my software development background and connected it with my professional experience in automation, infrastructure, CI/CD, and technical delivery.',
     competencies: [
-      'Analyse and implement maintainable software solutions in complex technical contexts',
-      'Work with Java, REST-based communication, backend integration, and structured development workflows',
-      'Combine software development with CI/CD, Linux, automation, documentation, and validation',
+      'Analyse and implement software solutions in complex existing application environments.',
+      'Work with backend communication, REST integration, Java-based systems, Maven projects, and structured development workflows.',
+      'Combine software development with DevOps practices such as CI/CD, Linux, automation, infrastructure support, monitoring, and validation.',
+      'Balance professional work, long-term study, project documentation, and technical delivery in a work-study context.',
     ],
-    technologies: ['Java', 'REST APIs', 'Maven', 'Python', 'CI/CD', 'Linux', 'DevOps'],
+    technologies: [
+      'Java',
+      'REST APIs',
+      'Maven',
+      'Python',
+      'CI/CD',
+      'Linux',
+      'DevOps',
+      'Documentation',
+    ],
+  },
+  {
+    slug: 'graduate-programming',
+    programme: 'Graduate Programming',
+    institution: 'Thomas More',
+    period: 'Graduated in 2021',
+    focus:
+      'Initial higher-education programme in programming, completed before starting my professional DevOps role at Imas NV.',
+    competencies: [
+      'Programming fundamentals and practical software development.',
+      'Internship experience that led to a professional role at Imas NV.',
+      'Foundation for later growth into a profile combining software development and infrastructure.',
+    ],
+    technologies: ['Programming', 'Software development', 'Internship'],
   },
 ];
 
