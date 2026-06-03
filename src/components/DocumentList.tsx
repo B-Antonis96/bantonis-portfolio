@@ -1,15 +1,26 @@
 import type { DocumentLink } from '@/data/portfolio';
 import { documentListContent } from '@/data/site';
 
+/////////////////////////////
+//// DOCUMENT LIST TYPES ///
+/////////////////////////////
+
+// Type DocumentListProps: Defines which documents and empty-state message the list shows.
 type DocumentListProps = {
   documents: DocumentLink[];
   emptyState?: string;
 };
 
+////////////////////////////////
+//// DOCUMENT LIST COMPONENT ///
+////////////////////////////////
+
+// Component DocumentList: Renders document cards as links when the file is available.
 export default function DocumentList({
   documents,
   emptyState = 'No documents available.',
 }: DocumentListProps) {
+  // Block emptyState: Shows a compact message when no documents are available.
   if (documents.length === 0) {
     return <p className="section-copy section-copy-compact mb-0">{emptyState}</p>;
   }
@@ -17,6 +28,7 @@ export default function DocumentList({
   return (
     <div className="d-grid gap-3">
       {documents.map((document) => {
+        // Block suffix: Combines status, format, and availability into metadata below the title.
         const suffix = [
           document.required ? 'Required' : undefined,
           document.format,
@@ -25,6 +37,8 @@ export default function DocumentList({
           .filter(Boolean)
           .join(' • ');
         const isAvailable = Boolean(document.href && document.available !== false);
+
+        // Block content: Keeps card content identical for clickable and non-clickable documents.
         const content = (
           <>
             <div className="document-card-title">{document.title}</div>

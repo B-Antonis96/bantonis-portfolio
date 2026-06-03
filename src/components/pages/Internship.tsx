@@ -8,10 +8,20 @@ import DocumentList from '@/components/DocumentList';
 import TagChip from '@/components/TagChip';
 import { internshipCaseStudy } from '@/data/internship';
 
+////////////////////////////
+//// INTERNSHIP COMPONENT ///
+////////////////////////////
+
+// Component Internship: Builds the full internship case from overview, documents, and detail panels.
 export default function Internship() {
+  // Block internshipData: Keeps the central case study easy to reference in the render function.
   const internship = internshipCaseStudy;
   const { navigation, sectionLabels } = internship;
+
+  // Block splitSections: Places the first two content sections at the top left of the detail grid.
   const [assignmentSection, resultsSection] = internship.sections;
+
+  // Block leftPanels: Bundles assignment, results, and approach for the left column.
   const leftPanels = [
     {
       title: assignmentSection.title,
@@ -31,23 +41,22 @@ export default function Internship() {
       items: internship.approach,
     },
   ];
+
+  // Block rightPanels: Bundles context, contribution, and reflection for the right column.
   const rightPanels = [
     {
       title: sectionLabels.context,
       command: internship.commands.context,
-      body: undefined,
       items: internship.context,
     },
     {
       title: sectionLabels.contribution,
       command: internship.commands.contribution,
-      body: undefined,
       items: internship.contribution,
     },
     {
       title: sectionLabels.learning,
       command: internship.commands.learning,
-      body: undefined,
       items: internship.learning,
     },
   ];
@@ -116,7 +125,6 @@ export default function Internship() {
                 key={panel.title}
                 title={panel.title}
                 command={panel.command}
-                body={panel.body}
                 items={panel.items}
               />
             ))}

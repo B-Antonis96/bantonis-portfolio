@@ -6,7 +6,13 @@ import Col from 'react-bootstrap/Col';
 
 import { homeContent, profile } from '@/data/portfolio';
 
+//////////////////////
+//// HERO COMPONENT ///
+//////////////////////
+
+// Component Hero: Shows the first viewport with profile name, calls to action, and portrait.
 export default function Hero() {
+  // Block heroContent: Reads all hero text and image metadata from the portfolio data.
   const { hero } = homeContent;
 
   return (

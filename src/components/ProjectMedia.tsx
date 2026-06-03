@@ -8,14 +8,29 @@ import ProjectImageCarousel from '@/components/ProjectImageCarousel';
 import type { MediaItem, Project } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
 
+///////////////////////////
+//// PROJECT MEDIA TYPES ///
+///////////////////////////
+
+// Type ProjectMediaProps: Passes a project's media into the detail view.
 type ProjectMediaProps = {
   project: Project;
 };
 
+///////////////////////////////
+//// PROJECT MEDIA HELPERS ///
+///////////////////////////////
+
+// Method getMediaName: Chooses the best visible name for captions, labels, and iframe titles.
 function getMediaName(mediaItem: MediaItem, fallback: string) {
   return mediaItem.caption ?? mediaItem.alt ?? fallback;
 }
 
+////////////////////////////////////
+//// MEDIA LIGHTBOX COMPONENT ///
+////////////////////////////////////
+
+// Component MediaLightbox: Shows an image, video, or embed fullscreen inside a modal.
 function MediaLightbox({
   mediaItem,
   fallbackAlt,
@@ -87,12 +102,20 @@ function MediaLightbox({
   );
 }
 
+/////////////////////////////////
+//// PROJECT MEDIA COMPONENT ///
+/////////////////////////////////
+
+// Component ProjectMedia: Splits project media into an image carousel and other media cards.
 export default function ProjectMedia({ project }: ProjectMediaProps) {
   const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
   const media = project.media ?? [];
+
+  // Block mediaGroups: Keeps images in the carousel and other media in a separate grid.
   const imageMedia = media.filter((mediaItem) => mediaItem.type === 'image');
   const otherMedia = media.filter((mediaItem) => mediaItem.type !== 'image');
 
+  // Block emptyMedia: Hides the full media section when there is nothing to show.
   if (media.length === 0) {
     return null;
   }

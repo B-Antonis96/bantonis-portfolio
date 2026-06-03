@@ -1,3 +1,8 @@
+////////////////////////////
+//// DETAIL PANEL TYPES ///
+////////////////////////////
+
+// Type DetailPanelProps: Describes the content variants a detail panel can show.
 type DetailPanelProps = {
   title: string;
   command?: string;
@@ -7,6 +12,11 @@ type DetailPanelProps = {
   className?: string;
 };
 
+///////////////////////////////
+//// DETAIL PANEL COMPONENT ///
+///////////////////////////////
+
+// Component DetailPanel: Shows a title, optional command line, text, list items, and child content.
 export default function DetailPanel({
   title,
   command,
@@ -15,6 +25,7 @@ export default function DetailPanel({
   children,
   className,
 }: DetailPanelProps) {
+  // Block panelClassName: Adds optional layout classes without losing the default panel style.
   return (
     <section className={`glass detail-panel mb-4${className ? ` ${className}` : ''}`}>
       {command ? (

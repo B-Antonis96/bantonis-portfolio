@@ -14,7 +14,13 @@ import {
   skills,
 } from '@/data/portfolio';
 
+///////////////////////
+//// ABOUT COMPONENT ///
+///////////////////////
+
+// Component About: Shows the terminal-gated profile block with contact details, socials, and skills.
 export default function About() {
+  // Block aboutContent: Reads all about copy and image metadata from the central portfolio data.
   const { about } = homeContent;
 
   return (
@@ -64,7 +70,7 @@ export default function About() {
                   <h3 className="h5 fw-semibold mb-3 panel-title">{about.contactHeading}</h3>
                   <div className="d-grid gap-2">
                     {aboutContacts.map((item) => (
-                  <div key={item.label} className="profile-meta-item">
+                      <div key={item.label} className="profile-meta-item">
                         <div className="fw-semibold">{item.label}</div>
                         {item.href ? (
                           <a href={item.href}>{item.value}</a>

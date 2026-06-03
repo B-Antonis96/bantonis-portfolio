@@ -4,6 +4,11 @@ import { ReactNode, useEffect, useRef } from 'react';
 
 import styles from './TerminalReveal.module.css';
 
+///////////////////////////////
+//// TERMINAL REVEAL TYPES ///
+///////////////////////////////
+
+// Type TerminalRevealProps: Describes the terminal gate, reveal content, and optional document state.
 export type TerminalRevealProps = {
   children: ReactNode;
   sectionId: string;
@@ -19,8 +24,18 @@ export type TerminalRevealProps = {
   updateHashOnReveal?: boolean;
 };
 
+////////////////////////////////
+//// TERMINAL REVEAL MEMORY ///
+////////////////////////////////
+
+// Block revealedTerminalKeys: Remembers already opened sections during client-side navigation.
 const revealedTerminalKeys = new Set<string>();
 
+/////////////////////////////////
+//// TERMINAL REVEAL COMPONENT ///
+/////////////////////////////////
+
+// Component TerminalReveal: Hides a section behind a terminal-like enter action.
 export default function TerminalReveal({
   children,
   sectionId,
@@ -37,10 +52,13 @@ export default function TerminalReveal({
 }: TerminalRevealProps) {
   const rootRef = useRef<HTMLElement>(null);
   const revealRef = useRef<(shouldScroll?: boolean) => void>(() => {});
+
+  // Block terminalState: Determines unique reveal state and the hash that can open this section.
   const terminalKey = revealKey ?? sectionId;
   const hasAlreadyRevealed = revealedTerminalKeys.has(terminalKey);
   const sectionHash = `#${sectionId}`;
 
+  // Block revealLifecycle: Handles reveal, hash navigation, reduced motion, and listener cleanup.
   useEffect(() => {
     const root = rootRef.current;
 
@@ -51,6 +69,7 @@ export default function TerminalReveal({
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let hasRevealed = revealedTerminalKeys.has(terminalKey);
 
+    // Method markDocumentAsRevealed: Optionally writes a document data attribute for CSS hooks.
     const markDocumentAsRevealed = () => {
       if (documentDataAttribute) {
         document.documentElement.setAttribute(
@@ -60,12 +79,14 @@ export default function TerminalReveal({
       }
     };
 
+    // Method updateLocationHash: Sets the URL hash when this reveal explicitly needs to.
     const updateLocationHash = () => {
       if (updateHashOnReveal && window.location.hash !== sectionHash) {
         history.pushState(null, '', sectionHash);
       }
     };
 
+    // Method reveal: Shows output, stores state, and optionally scrolls to the section.
     const reveal = (shouldScroll = true) => {
       if (hasRevealed) {
         updateLocationHash();
@@ -118,6 +139,7 @@ export default function TerminalReveal({
     };
   }, [documentDataAttribute, documentDataValue, sectionHash, terminalKey, updateHashOnReveal]);
 
+  // Block rootClassName: Combines global section styling with CSS module reveal states.
   const rootClassName = [
     'section',
     className,
@@ -130,6 +152,7 @@ export default function TerminalReveal({
     .filter(Boolean)
     .join(' ');
 
+  // Method handleEnterClick: Starts the reveal flow from the enter button.
   const handleEnterClick = () => {
     revealRef.current(true);
   };

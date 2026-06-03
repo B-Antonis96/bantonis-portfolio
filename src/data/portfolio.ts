@@ -1,8 +1,14 @@
+////////////////////////////
+//// PORTFOLIO DATA TYPES ///
+////////////////////////////
+
+// Type ExternalLink: Describes external navigation buttons for projects and evidence.
 export type ExternalLink = {
   label: string;
   href: string;
 };
 
+// Type DocumentLink: Describes downloadable documents or documents that will be added later.
 export type DocumentLink = {
   title: string;
   description?: string;
@@ -13,6 +19,7 @@ export type DocumentLink = {
   openInNewTab?: boolean;
 };
 
+// Type MediaItem: Normalizes images, videos, and embeds for project media.
 export type MediaItem = {
   type: 'image' | 'video' | 'embed';
   src: string;
@@ -20,17 +27,20 @@ export type MediaItem = {
   caption?: string;
 };
 
+// Type ContactItem: Describes a contact row with an optional clickable link.
 export type ContactItem = {
   label: string;
   value: string;
   href?: string;
 };
 
+// Type SocialItem: Describes an external profile shown as a social link.
 export type SocialItem = {
   label: string;
   href: string;
 };
 
+// Type Project: Describes the full project case, including optional extension fields.
 export type Project = {
   slug: string;
   title: string;
@@ -39,6 +49,7 @@ export type Project = {
   timeline: string;
   tags: string[];
   context: string[];
+  // Block projectOptionalDetails: Keeps extra case-study fields available without mandatory rendering.
   contribution?: string[];
   teamContext?: string;
   approach?: string[];
@@ -51,6 +62,7 @@ export type Project = {
   media?: MediaItem[];
 };
 
+// Type Profile: Describes the core identity reused by the hero, footer, and metadata.
 export type Profile = {
   name: string;
   role: string;
@@ -61,6 +73,7 @@ export type Profile = {
   tagline: string;
 };
 
+// Type ExperienceItem: Describes work experience with sections and an optional technology list.
 export type ExperienceItem = {
   slug: string;
   company: string;
@@ -76,6 +89,7 @@ export type ExperienceItem = {
   technologies?: string[];
 };
 
+// Type EducationItem: Describes education entries with focus, competencies, and optional evidence.
 export type EducationItem = {
   slug: string;
   programme: string;
@@ -87,6 +101,11 @@ export type EducationItem = {
   technologies?: string[];
 };
 
+////////////////////////////
+//// HOME CONTENT DATA ///
+////////////////////////////
+
+// Block homeContent: Bundles copy and image metadata for the homepage hero, experience, and about sections.
 export const homeContent = {
   hero: {
     eyebrow: 'Bachelor Graduation Portfolio',
@@ -134,6 +153,11 @@ export const homeContent = {
   },
 };
 
+//////////////////////
+//// PROFILE DATA ///
+//////////////////////
+
+// Block profile: Central personal details reused by components.
 export const profile: Profile = {
   name: 'Bryan Antonis',
   role: 'DevOps Engineer / Software Development Student',
@@ -145,6 +169,11 @@ export const profile: Profile = {
     'Combining software development, automation, platform reliability, and clear technical delivery.',
 };
 
+////////////////////////
+//// CONTACT DATA ///
+////////////////////////
+
+// Block aboutContacts: Converts profile details into contact rows on the about section.
 export const aboutContacts: ContactItem[] = [
   {
     label: 'Location',
@@ -157,6 +186,7 @@ export const aboutContacts: ContactItem[] = [
   },
 ];
 
+// Block aboutSocials: Builds social links and filters out missing profile URLs.
 export const aboutSocials: SocialItem[] = [
   {
     label: 'LinkedIn',
@@ -168,6 +198,11 @@ export const aboutSocials: SocialItem[] = [
   },
 ].filter((item) => item.href);
 
+////////////////////
+//// SKILLS DATA ///
+////////////////////
+
+// Block skills: List of core skills shown as tag chips.
 export const skills = [
   'Java / Quarkus / Spring',
   'REST APIs',
@@ -180,74 +215,84 @@ export const skills = [
   'Python / Scripting',
 ];
 
+////////////////////////
+//// EXPERIENCE DATA ///
+////////////////////////
+
+// Block experience: Work experience entries for the experience page and optional previews.
 export const experience: ExperienceItem[] = [
-{
-  slug: 'devops-engineer-imas',
-  company: 'Imas NV / Van Genechten Packaging Group',
-  title: 'DevOps Engineer',
-  period: '2021 — Present',
-  employmentType: 'Work experience',
-  summary:
-    'Started at Imas NV after my Graduate Programming internship and grew into a DevOps role at the intersection of infrastructure, automation, application platforms, and operational support for the Van Genechten Packaging Group IT environment.',
-  sections: [
-    {
-      label: 'Context',
-      items: [
-        'Joined Imas NV after completing my Graduate Programming internship in 2021.',
-        'Grew into a DevOps role because of my ability to work between software development and infrastructure.',
-        'Worked in the internal IT organisation that supports Van Genechten Packaging Group across private cloud, application platforms, and factory-related technical environments.',
-      ],
-    },
-    {
-      label: 'Responsibilities',
-      items: [
-        'Support and automate private cloud and application platform environments, including virtual machines, host servers, SSL certificates, deployment support, and environment configuration.',
-        'Maintain operational tooling using Ansible, Bash, Python, Jenkins pipelines, and systemd-based services.',
-        'Support platform and container-related environments involving OpenShift, Kubernetes, Podman, Tekton-based workflows, and Linux systems.',
-        'Contribute to GitLab administration, technical documentation, monitoring automation, and handover material.',
-      ],
-    },
-    {
-      label: 'Key tasks',
-      items: [
-        'Automated recurring operational tasks such as service setup, backup-related services, recovery-support scripts, monitoring agents, and infrastructure checks.',
-        'Worked with Jenkins and Java/Groovy-based pipeline logic for CI/CD-related workflows.',
-        'Supported backend-oriented monitoring by helping automate SNMP and Elastic Agent setups through Ansible.',
-        'Assisted with IoT-related work, including support, debugging, and technical involvement with Smartbox devices used in factory environments.',
-      ],
-    },
-    {
-      label: 'Technical scope',
-      items: [
-        'Worked with Linux servers, OpenShift/Kubernetes hosts, iDRAC, physical server setup, cabling, virtual machines, and infrastructure automation.',
-        'Supported infrastructure and automation around business-critical application environments, including WildFly-based runtime environments.',
-        'Used scripting and configuration management to make operational work more repeatable, maintainable, and easier to hand over.',
-      ],
-    },
-  ],
-  technologies: [
-    'Linux',
-    'OpenShift',
-    'Kubernetes',
-    'Podman',
-    'Ansible',
-    'Jenkins',
-    'Tekton',
-    'GitLab',
-    'Python',
-    'Bash',
-    'Java / Groovy',
-    'WildFly',
-    'systemd',
-    'SNMP',
-    'Elastic Agent',
-    'Grafana',
-    'VMs',
-    'iDRAC',
-  ],
-},
+  {
+    slug: 'devops-engineer-imas',
+    company: 'Imas NV / Van Genechten Packaging Group',
+    title: 'DevOps Engineer',
+    period: '2021 — Present',
+    employmentType: 'Work experience',
+    summary:
+      'Started at Imas NV after my Graduate Programming internship and grew into a DevOps role at the intersection of infrastructure, automation, application platforms, and operational support for the Van Genechten Packaging Group IT environment.',
+    sections: [
+      {
+        label: 'Context',
+        items: [
+          'Joined Imas NV after completing my Graduate Programming internship in 2021.',
+          'Grew into a DevOps role because of my ability to work between software development and infrastructure.',
+          'Worked in the internal IT organisation that supports Van Genechten Packaging Group across private cloud, application platforms, and factory-related technical environments.',
+        ],
+      },
+      {
+        label: 'Responsibilities',
+        items: [
+          'Support and automate private cloud and application platform environments, including virtual machines, host servers, SSL certificates, deployment support, and environment configuration.',
+          'Maintain operational tooling using Ansible, Bash, Python, Jenkins pipelines, and systemd-based services.',
+          'Support platform and container-related environments involving OpenShift, Kubernetes, Podman, Tekton-based workflows, and Linux systems.',
+          'Contribute to GitLab administration, technical documentation, monitoring automation, and handover material.',
+        ],
+      },
+      {
+        label: 'Key tasks',
+        items: [
+          'Automated recurring operational tasks such as service setup, backup-related services, recovery-support scripts, monitoring agents, and infrastructure checks.',
+          'Worked with Jenkins and Java/Groovy-based pipeline logic for CI/CD-related workflows.',
+          'Supported backend-oriented monitoring by helping automate SNMP and Elastic Agent setups through Ansible.',
+          'Assisted with IoT-related work, including support, debugging, and technical involvement with Smartbox devices used in factory environments.',
+        ],
+      },
+      {
+        label: 'Technical scope',
+        items: [
+          'Worked with Linux servers, OpenShift/Kubernetes hosts, iDRAC, physical server setup, cabling, virtual machines, and infrastructure automation.',
+          'Supported infrastructure and automation around business-critical application environments, including WildFly-based runtime environments.',
+          'Used scripting and configuration management to make operational work more repeatable, maintainable, and easier to hand over.',
+        ],
+      },
+    ],
+    technologies: [
+      'Linux',
+      'OpenShift',
+      'Kubernetes',
+      'Podman',
+      'Ansible',
+      'Jenkins',
+      'Tekton',
+      'GitLab',
+      'Python',
+      'Bash',
+      'Java / Groovy',
+      'WildFly',
+      'systemd',
+      'SNMP',
+      'Elastic Agent',
+      'Grafana',
+      'VMs',
+      'iDRAC',
+    ],
+  },
 ];
 
+///////////////////////
+//// EDUCATION DATA ///
+///////////////////////
+
+// Block education: Education entries shown under the full experience page.
 export const education: EducationItem[] = [
   {
     slug: 'bachelor-software-development',
@@ -289,6 +334,11 @@ export const education: EducationItem[] = [
   },
 ];
 
+////////////////////
+//// PROJECT DATA ///
+////////////////////
+
+// Block projects: Project cases that feed the project browser and detail pages.
 export const projects: Project[] = [
   {
     slug: 'homelab-platform',

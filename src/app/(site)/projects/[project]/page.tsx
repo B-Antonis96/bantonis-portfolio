@@ -13,12 +13,17 @@ type PageProps = {
   params: Promise<{ project: string }>;
 };
 
+/////////////////////////////////
+//// PROJECT DETAIL PAGE HELPERS ///
+/////////////////////////////////
+
+// Method getProject: Finds a project by the slug from the route.
 function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
 }
 
+// Method getMetadataBase: Normalizes the deploy URL into an absolute base for social images.
 function getMetadataBase() {
-  // Social previews need absolute image URLs once deployed.
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
   if (!siteUrl) {
     return undefined;
@@ -35,11 +40,20 @@ function getMetadataBase() {
   }
 }
 
+/////////////////////////////////////
+//// PROJECT DETAIL STATIC ROUTES ///
+/////////////////////////////////////
+
+// Method generateStaticParams: Builds all known project detail routes statically.
 export function generateStaticParams() {
-  // Prebuild the known project routes so detail pages stay static and fast.
   return projects.map((p) => ({ project: p.slug }));
 }
 
+////////////////////////////////////
+//// PROJECT DETAIL PAGE METADATA ///
+////////////////////////////////////
+
+// Method generateMetadata: Creates project-specific SEO and Open Graph metadata.
 export async function generateMetadata({ params }: PageProps) {
   const { project: projectSlug } = await params;
   if (!projectSlug) return {};
@@ -63,13 +77,17 @@ export async function generateMetadata({ params }: PageProps) {
   };
 }
 
+/////////////////////////////////////
+//// PROJECT DETAIL PAGE COMPONENT ///
+/////////////////////////////////////
+
+// Component ProjectDetailPage: Renders the detail page or falls back to notFound for unknown slugs.
 export default async function ProjectDetailPage({ params }: PageProps) {
   const { project: projectSlug } = await params;
   const project = getProject(projectSlug);
   const { projectDetail } = pageContent;
 
   if (!project) {
-    // Guard against stale links or unknown slugs.
     notFound();
   }
 

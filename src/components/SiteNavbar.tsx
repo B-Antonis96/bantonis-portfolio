@@ -7,10 +7,16 @@ import Navbar from 'react-bootstrap/Navbar';
 import ThemeToggle from '@/components/ThemeToggle';
 import { navigationContent } from '@/data/site';
 
+/////////////////////////////
+//// SITE NAVBAR COMPONENT ///
+/////////////////////////////
+
+// Component SiteNavbar: Renders the fixed navigation and closes the mobile menu outside the navbar.
 export default function SiteNavbar() {
   const [isExpanded, setIsExpanded] = useState(false);
   const navbarRef = useRef<HTMLElement>(null);
 
+  // Block outsideClick: Closes the mobile navigation when the user clicks outside the navbar.
   useEffect(() => {
     if (!isExpanded) {
       return undefined;

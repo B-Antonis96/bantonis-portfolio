@@ -5,6 +5,11 @@ import Carousel from 'react-bootstrap/Carousel';
 
 import type { MediaItem } from '@/data/portfolio';
 
+////////////////////////////////////
+//// PROJECT IMAGE CAROUSEL TYPES ///
+////////////////////////////////////
+
+// Type ProjectImageCarouselProps: Describes the images and optional fullscreen open action.
 type ProjectImageCarouselProps = {
   images: MediaItem[];
   fallbackAlt: string;
@@ -12,16 +17,23 @@ type ProjectImageCarouselProps = {
   onOpenImage?: (image: MediaItem) => void;
 };
 
+////////////////////////////////////////
+//// PROJECT IMAGE CAROUSEL COMPONENT ///
+////////////////////////////////////////
+
+// Component ProjectImageCarousel: Shows project images as a carousel and media trigger.
 export default function ProjectImageCarousel({
   images,
   fallbackAlt,
   openMediaLabel = 'Open media fullscreen',
   onOpenImage,
 }: ProjectImageCarouselProps) {
+  // Block emptyCarousel: Renders nothing when a project has no images.
   if (images.length === 0) {
     return null;
   }
 
+  // Block carouselControls: Enables navigation only when multiple images are available.
   const hasMultipleImages = images.length > 1;
 
   return (

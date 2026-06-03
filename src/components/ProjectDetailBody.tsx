@@ -6,10 +6,16 @@ import ProjectMedia from '@/components/ProjectMedia';
 import type { Project } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
 
+/////////////////////////////
+//// PROJECT DETAIL TYPES ///
+/////////////////////////////
+
+// Type ProjectDetailBodyProps: Defines the project shown on the detail page.
 type ProjectDetailBodyProps = {
   project: Project;
 };
 
+// Type ProjectSection: Normalizes different project fields into the same panel format.
 type ProjectSection = {
   key: string;
   title: string;
@@ -17,20 +23,34 @@ type ProjectSection = {
   items?: string[];
 };
 
+///////////////////////////////
+//// PROJECT DETAIL HELPERS ///
+///////////////////////////////
+
+// Method hasText: Checks whether optional text contains visible content.
 function hasText(value?: string) {
   return Boolean(value?.trim());
 }
 
+// Method hasItems: Checks whether an optional list contains renderable items.
 function hasItems(items?: string[]) {
   return Boolean(items && items.length > 0);
 }
 
+// Method hasSectionContent: Keeps only sections with text or list content.
 function hasSectionContent(section: ProjectSection) {
   return hasText(section.body) || hasItems(section.items);
 }
 
+/////////////////////////////////////
+//// PROJECT DETAIL BODY COMPONENT ///
+/////////////////////////////////////
+
+// Component ProjectDetailBody: Builds the main and side sections of a project detail page.
 export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
   const { projectDetail } = pageContent;
+
+  // Block primarySections: Bundles the main project parts for the left column.
   const primarySections: ProjectSection[] = [
     {
       key: 'context',
@@ -48,6 +68,8 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
       items: project.results,
     },
   ].filter(hasSectionContent);
+
+  // Block overviewSections: Bundles supporting project information for the right column.
   const overviewSections: ProjectSection[] = [
     {
       key: 'systemOverview',

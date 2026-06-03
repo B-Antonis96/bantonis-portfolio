@@ -6,6 +6,11 @@ import TagChip from '@/components/TagChip';
 import { education, experience, homeContent } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
 
+///////////////////////////
+//// EXPERIENCE TYPES ///
+///////////////////////////
+
+// Type ExperienceProps: Makes the section reusable for homepage previews and the full page.
 type ExperienceProps = {
   limit?: number;
   heading?: string;
@@ -14,11 +19,17 @@ type ExperienceProps = {
   pageIntro?: boolean;
 };
 
+// Type PanelSection: Normalizes work and education details into the same panel format.
 type PanelSection = {
   label: string;
   items: string[];
 };
 
+////////////////////////////////
+//// EXPERIENCE PANEL COMPONENT ///
+////////////////////////////////
+
+// Component ExperiencePanel: Shows a labeled list and hides empty sections.
 function ExperiencePanel({ section }: { section: PanelSection }) {
   if (section.items.length === 0) {
     return null;
@@ -36,6 +47,11 @@ function ExperiencePanel({ section }: { section: PanelSection }) {
   );
 }
 
+///////////////////////////////
+//// STACK STRIP COMPONENT ///
+///////////////////////////////
+
+// Component StackStrip: Renders optional technologies as a chip strip under a card.
 function StackStrip({
   label,
   technologies,
@@ -61,6 +77,11 @@ function StackStrip({
   );
 }
 
+////////////////////////////
+//// EXPERIENCE COMPONENT ///
+////////////////////////////
+
+// Component Experience: Builds work experience and optional education into portfolio cards.
 export default function Experience({
   limit,
   heading = homeContent.experience.heading,
@@ -68,8 +89,11 @@ export default function Experience({
   headerBelow,
   pageIntro = false,
 }: ExperienceProps) {
+  // Block visibleItems: Limits the list for previews or shows everything on the detail page.
   const visibleItems = limit ? experience.slice(0, limit) : experience;
   const { experience: experienceContent } = pageContent;
+
+  // Block showEducation: Education appears only on the full experience page.
   const showEducation = !limit && education.length > 0;
 
   return (

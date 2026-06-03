@@ -1,5 +1,10 @@
 import type { DocumentLink } from '@/data/portfolio';
 
+//////////////////////////////
+//// INTERNSHIP DATA TYPES ///
+//////////////////////////////
+
+// Type InternshipSection: Describes an internship panel with a command line and optional content.
 export type InternshipSection = {
   title: string;
   command: string;
@@ -7,6 +12,7 @@ export type InternshipSection = {
   items?: string[];
 };
 
+// Type InternshipCaseStudy: Bundles all internship content, labels, and documents for the internship page.
 export type InternshipCaseStudy = {
   slug: string;
   title: string;
@@ -47,6 +53,11 @@ export type InternshipCaseStudy = {
   };
 };
 
+///////////////////////////////
+//// INTERNSHIP CASE STUDY ///
+///////////////////////////////
+
+// Block internshipCaseStudy: Central source for the internship case study and all related page copy.
 export const internshipCaseStudy: InternshipCaseStudy = {
   slug: 'internship',
 

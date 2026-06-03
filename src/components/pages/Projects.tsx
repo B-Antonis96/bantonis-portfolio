@@ -8,6 +8,11 @@ import TagChip from '@/components/TagChip';
 import { projectsBrowserContent } from '@/data/site';
 import { projects } from '@/data/portfolio';
 
+///////////////////////
+//// PROJECTS TYPES ///
+///////////////////////
+
+// Type ProjectsProps: Makes the project list usable as a homepage section and standalone page.
 type ProjectsProps = {
   heading?: string;
   subheading?: string;
@@ -15,11 +20,17 @@ type ProjectsProps = {
   pageIntro?: boolean;
 };
 
+// Type ProjectCardSectionProps: Describes the short detail sections inside a project card.
 type ProjectCardSectionProps = {
   title: string;
   items?: string[];
 };
 
+///////////////////////////////////
+//// PROJECT CARD SECTION COMPONENT ///
+///////////////////////////////////
+
+// Component ProjectCardSection: Shows at most two list items per card section.
 function ProjectCardSection({ title, items }: ProjectCardSectionProps) {
   if (!items || items.length === 0) {
     return null;
@@ -37,6 +48,11 @@ function ProjectCardSection({ title, items }: ProjectCardSectionProps) {
   );
 }
 
+///////////////////////////
+//// PROJECTS COMPONENT ///
+///////////////////////////
+
+// Component Projects: Renders all project cards with metadata, summary, and actions.
 export default function Projects({
   heading = projectsBrowserContent.defaultHeading,
   subheading = projectsBrowserContent.defaultSubheading,

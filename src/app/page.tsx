@@ -2,6 +2,11 @@ import Hero from '@/components/pages/Hero';
 import About from '@/components/pages/About';
 import SitePageShell from '@/components/SitePageShell';
 
+//////////////////////////////////
+//// HOME SCROLL RESET SCRIPT ///
+//////////////////////////////////
+
+// Block homeReloadScrollReset: Resets the hash and scroll position when the homepage is hard reloaded.
 const homeReloadScrollReset = `
   (function() {
     try {
@@ -40,6 +45,11 @@ const homeReloadScrollReset = `
   })();
 `;
 
+////////////////////////
+//// HOME PAGE COMPONENT ///
+////////////////////////
+
+// Component HomePage: Combines the hero, terminal-gated about section, and reload scroll fix.
 export default function HomePage() {
   return (
     <SitePageShell>

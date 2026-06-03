@@ -1,13 +1,28 @@
+////////////////////////
+//// SITE METADATA ///
+////////////////////////
+
+// Block siteMetadata: Base details for browser metadata and social previews.
 export const siteMetadata = {
   title: 'Bryan Antonis',
   description: 'DevOps Engineer Portfolio',
   socialImagePath: '/avatar.png'
 };
 
+////////////////////////
+//// LAYOUT CONTENT ///
+////////////////////////
+
+// Block layoutContent: Text for global layout elements such as the skip link.
 export const layoutContent = {
   skipToContentLabel: 'Skip to content'
 };
 
+////////////////////////////
+//// NAVIGATION CONTENT ///
+////////////////////////////
+
+// Block navigationContent: Defines the brand label and main links for site navigation.
 export const navigationContent = {
   brandLabel: 'Portfolio: <Bantonis/>',
   links: [
@@ -19,12 +34,22 @@ export const navigationContent = {
   ],
 };
 
+///////////////////////////////
+//// THEME TOGGLE CONTENT ///
+///////////////////////////////
+
+// Block themeToggleContent: Labels and accessible name for the theme button.
 export const themeToggleContent = {
   ariaLabel: 'Toggle theme',
   lightLabel: '☀️ Light',
   darkLabel: '🌙 Dark'
 };
 
+///////////////////////////////
+//// COOKIE NOTICE CONTENT ///
+///////////////////////////////
+
+// Block cookieNoticeContent: Copy for the privacy and cookie information at the bottom of the page.
 export const cookieNoticeContent = {
   title: 'Quick note:',
   body:
@@ -32,10 +57,20 @@ export const cookieNoticeContent = {
   dismissLabel: 'Dismiss'
 };
 
+//////////////////////
+//// FOOTER CONTENT ///
+//////////////////////
+
+// Block footerContent: Short footer copy shown next to the year.
 export const footerContent = {
   builtWithLabel: 'Built with Next.js + React-Bootstrap'
 };
 
+/////////////////////////////////
+//// PROJECT BROWSER CONTENT ///
+/////////////////////////////////
+
+// Block projectsBrowserContent: Labels and templates for project list cards.
 export const projectsBrowserContent = {
   defaultHeading: 'Achievements & Projects',
   defaultSubheading: 'A selection of work, achievements, and technical case studies.',
@@ -52,10 +87,20 @@ export const projectsBrowserContent = {
   cardCommandTemplate: 'projects / {slug}'
 };
 
+////////////////////////////
+//// DOCUMENT LIST CONTENT ///
+////////////////////////////
+
+// Block documentListContent: Labels for document actions in document cards.
 export const documentListContent = {
   openDocumentLabel: 'Open document'
 };
 
+//////////////////////
+//// PAGE CONTENT ///
+//////////////////////
+
+// Block pageContent: Page-specific metadata, labels, and section titles.
 export const pageContent = {
   experience: {
     metadataTitle: 'Experience — Bryan Antonis',

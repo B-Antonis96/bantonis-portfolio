@@ -1,4 +1,7 @@
-/* Tokens */
+/* /////////////////////////////
+//// TOKENS ///
+///////////////////////////// */
+/* Block tokens: Central design variables for theme, typography, Bootstrap, and component styles. */
 :root {
   --bg: #0a0f14;
   --bg-elevated: #0f1620;
@@ -60,7 +63,10 @@
   --font-mono: "Fira Code", "JetBrains Mono", "IBM Plex Mono", "SFMono-Regular", Consolas, monospace;
 }
 
-/* Light theme */
+/* /////////////////////////////
+//// LIGHT THEME ///
+///////////////////////////// */
+/* Block lightTheme: Overrides the tokens for light mode. */
 [data-theme="light"] {
   --bg: #eef3f7;
   --bg-elevated: #ffffff;
@@ -116,7 +122,10 @@
   --select-option-bg: #ffffff;
 }
 
-/* Dark Bootstrap */
+/* /////////////////////////////
+//// DARK BOOTSTRAP ///
+///////////////////////////// */
+/* Block darkBootstrap: Keeps Bootstrap primary values aligned with the dark accent. */
 [data-theme="dark"],
 [data-bs-theme="dark"] {
   --bs-primary: var(--accent);
@@ -129,7 +138,10 @@
   --bs-btn-active-border-color: var(--accent);
 }
 
-/* Base */
+/* /////////////////////////////
+//// BASE ///
+///////////////////////////// */
+/* Block base: Sets global document spacing, background layers, and base typography. */
 html,
 body {
   overflow-x: hidden;
@@ -148,7 +160,10 @@ body {
   line-height: 1.6;
 }
 
-/* Overlay */
+/* /////////////////////////////
+//// OVERLAY ///
+///////////////////////////// */
+/* Block overlay: Places a subtle fixed texture layer over the page. */
 body::before {
   content: "";
   position: fixed;
@@ -162,7 +177,10 @@ body::before {
   mix-blend-mode: soft-light;
 }
 
-/* Page shell */
+/* /////////////////////////////
+//// PAGE SHELL ///
+///////////////////////////// */
+/* Block pageShell: Creates room for the fixed navbar and pushes the footer down. */
 .site-page-shell {
   --navbar-offset: 4.5625rem;
 
@@ -172,17 +190,26 @@ body::before {
   padding-top: var(--navbar-offset);
 }
 
-/* Main */
+/* /////////////////////////////
+//// MAIN ///
+///////////////////////////// */
+/* Block main: Lets the main content fill the available vertical space. */
 .site-page-main {
   flex: 1 0 auto;
 }
 
-/* Footer */
+/* /////////////////////////////
+//// FOOTER ///
+///////////////////////////// */
+/* Block footer: Gives the footer spacing from the last content section. */
 .site-footer {
   margin-top: 2.25rem;
 }
 
-/* Links */
+/* /////////////////////////////
+//// LINKS ///
+///////////////////////////// */
+/* Block links: Defines the base link color and hover transition. */
 a {
   color: var(--accent);
   text-decoration: none;
@@ -194,13 +221,19 @@ a:hover {
   opacity: 1;
 }
 
-/* Headings */
+/* /////////////////////////////
+//// HEADINGS ///
+///////////////////////////// */
+/* Block headings: Gives all heading levels the same theme color. */
 h1, h2, h3, h4, h5, h6 {
   color: var(--heading);
   letter-spacing: -0.02em;
 }
 
-/* Sections */
+/* /////////////////////////////
+//// SECTIONS ///
+///////////////////////////// */
+/* Block sections: Sets vertical spacing for standard and detail sections. */
 .section {
   padding: 3.5rem 0;
 }
@@ -209,21 +242,30 @@ h1, h2, h3, h4, h5, h6 {
   padding-top: 1.75rem;
 }
 
-/* Hero */
+/* /////////////////////////////
+//// HERO ///
+///////////////////////////// */
+/* Block hero: Keeps the terminal stage temporarily sticky during the homepage intro. */
 .hero-terminal-stage {
   position: sticky;
   top: 1.5rem;
   z-index: 2;
 }
 
-/* Reveal state */
+/* /////////////////////////////
+//// REVEAL STATE ///
+///////////////////////////// */
+/* Block revealState: Returns the hero terminal to normal flow after reveal. */
 html[data-about-terminal="revealed"] .hero-terminal-stage {
   position: relative;
   top: auto;
   z-index: 0;
 }
 
-/* Glass panels */
+/* /////////////////////////////
+//// GLASS PANELS ///
+///////////////////////////// */
+/* Block glassPanels: Defines shared glass-like panels and title labels. */
 .glass {
   position: relative;
   background: linear-gradient(
@@ -253,7 +295,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   z-index: 1;
 }
 
-/* Section headings */
+/* /////////////////////////////
+//// SECTION HEADINGS ///
+///////////////////////////// */
+/* Block sectionHeadings: Aligns section headings and panel titles with the monospace style. */
 .section-head-wrap {
   margin-bottom: 1rem;
   padding-inline: 0.5rem;
@@ -267,7 +312,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   font-weight: 600;
 }
 
-/* Tags */
+/* /////////////////////////////
+//// TAGS ///
+///////////////////////////// */
+/* Block tags: Styles metadata chips and their terminal prefix. */
 .tag-chip {
   display: inline-flex;
   align-items: center;
@@ -293,18 +341,17 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   opacity: 0.85;
 }
 
-/* Portfolio sections */
-.portfolio-header,
-.experience-header {
+/* /////////////////////////////
+//// PORTFOLIO SECTIONS ///
+///////////////////////////// */
+/* Block portfolioSections: Controls cards, command bars, metadata, and stack strips for lists. */
+.portfolio-header {
   margin-bottom: 0.75rem;
 }
 
 .portfolio-eyebrow,
 .portfolio-kicker,
-.portfolio-stack-label,
-.experience-eyebrow,
-.experience-role-label,
-.experience-stack-label {
+.portfolio-stack-label {
   color: var(--mono-muted);
   font-family: var(--font-mono);
   font-size: 0.78rem;
@@ -313,27 +360,23 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   text-transform: uppercase;
 }
 
-.portfolio-list,
-.experience-timeline {
+.portfolio-list {
   position: relative;
   display: grid;
   gap: 1.25rem;
   margin-top: 0.25rem;
 }
 
-.portfolio-list-item,
-.experience-timeline-item {
+.portfolio-list-item {
   position: relative;
   display: grid;
 }
 
-.portfolio-card,
-.experience-card {
+.portfolio-card {
   overflow: hidden;
 }
 
-.portfolio-command-bar,
-.experience-command-bar {
+.portfolio-command-bar {
   display: flex;
   min-height: 2.5rem;
   align-items: center;
@@ -345,8 +388,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
     var(--command-surface);
 }
 
-.portfolio-command,
-.experience-command {
+.portfolio-command {
   overflow-wrap: anywhere;
   color: var(--mono-muted);
   font-family: var(--font-mono);
@@ -355,13 +397,11 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   letter-spacing: 0.02em;
 }
 
-.portfolio-card-body,
-.experience-card-body {
+.portfolio-card-body {
   padding: 1.35rem;
 }
 
-.portfolio-card-top,
-.experience-card-top {
+.portfolio-card-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -369,8 +409,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   margin-bottom: 1rem;
 }
 
-.portfolio-title,
-.experience-role-title {
+.portfolio-title {
   margin: 0;
   color: var(--heading);
   font-family: var(--font-mono);
@@ -379,8 +418,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   letter-spacing: 0;
 }
 
-.portfolio-meta-cluster,
-.experience-meta-cluster {
+.portfolio-meta-cluster {
   display: flex;
   flex: 0 1 auto;
   flex-wrap: wrap;
@@ -389,14 +427,12 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   min-width: min(100%, 17.5rem);
 }
 
-.portfolio-summary,
-.experience-summary {
+.portfolio-summary {
   max-width: 78ch;
   margin-bottom: 1.2rem;
 }
 
-.portfolio-inner-panel,
-.experience-inner-panel {
+.portfolio-inner-panel {
   position: relative;
   overflow: hidden;
   padding: 1.1rem;
@@ -408,8 +444,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   box-shadow: var(--panel-inner-shadow);
 }
 
-.portfolio-inner-panel::before,
-.experience-inner-panel::before {
+.portfolio-inner-panel::before {
   content: "";
   position: absolute;
   inset: 0 auto 0 0;
@@ -417,14 +452,12 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   background: var(--panel-inner-accent);
 }
 
-.portfolio-inner-panel > *,
-.experience-inner-panel > * {
+.portfolio-inner-panel > * {
   position: relative;
   z-index: 1;
 }
 
-.portfolio-panel-title,
-.experience-panel-title {
+.portfolio-panel-title {
   margin-bottom: 0.85rem;
   color: var(--heading);
   font-family: var(--font-mono);
@@ -433,8 +466,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   letter-spacing: 0;
 }
 
-.portfolio-stack-strip,
-.experience-stack-strip {
+.portfolio-stack-strip {
   display: flex;
   align-items: center;
   gap: 0.85rem;
@@ -443,21 +475,18 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   border-top: 1px solid color-mix(in srgb, var(--accent) 14%, var(--panel-border));
 }
 
-.portfolio-stack-label,
-.experience-stack-label {
+.portfolio-stack-label {
   flex: 0 0 auto;
   color: var(--accent);
 }
 
-.portfolio-stack-tags,
-.experience-stack-tags {
+.portfolio-stack-tags {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.portfolio-stack-chip,
-.experience-stack-chip {
+.portfolio-stack-chip {
   background: var(--stack-chip-surface);
   border-color: var(--stack-chip-border);
 }
@@ -516,7 +545,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   padding-top: 1rem;
 }
 
-/* Lists */
+/* /////////////////////////////
+//// LISTS ///
+///////////////////////////// */
+/* Block lists: Creates terminal-like lists without default bullets. */
 .project-highlights,
 .code-list {
   padding-left: 0;
@@ -553,7 +585,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   margin-top: 0.35rem;
 }
 
-/* Copy */
+/* /////////////////////////////
+//// COPY ///
+///////////////////////////// */
+/* Block copy: Sets readable text color, size, and line length. */
 .section-copy {
   color: var(--copy);
   font-size: 1rem;
@@ -566,7 +601,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   line-height: 1.66;
 }
 
-/* Hero text */
+/* /////////////////////////////
+//// HERO TEXT ///
+///////////////////////////// */
+/* Block heroText: Styles hero copy, profile card, and meta items. */
 .hero-summary {
   color: var(--copy-strong);
   font-size: 1.12rem;
@@ -605,7 +643,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   border-bottom: 0;
 }
 
-/* Small text */
+/* /////////////////////////////
+//// SMALL TEXT ///
+///////////////////////////// */
+/* Block smallText: Keeps captions and footer metadata in a compact monospace style. */
 .footer-meta,
 .media-caption {
   color: var(--mono-muted);
@@ -615,12 +656,18 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   letter-spacing: 0.02em;
 }
 
-/* Panel titles */
+/* /////////////////////////////
+//// PANEL TITLES ///
+///////////////////////////// */
+/* Block panelTitles: Ensures consistent heading color for reusable panels. */
 .panel-title {
   color: var(--heading);
 }
 
-/* Detail panels */
+/* /////////////////////////////
+//// DETAIL PANELS ///
+///////////////////////////// */
+/* Block detailPanels: Controls detail panel spacing and internship/project detail grids. */
 .detail-panel {
   overflow: hidden;
 }
@@ -713,7 +760,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   margin-bottom: 0.7rem;
 }
 
-/* Documents */
+/* /////////////////////////////
+//// DOCUMENTS ///
+///////////////////////////// */
+/* Block documents: Styles document cards, hover state, and availability states. */
 .document-card {
   display: block;
   padding: 1rem;
@@ -752,7 +802,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   font-weight: 650;
 }
 
-/* Detail pages */
+/* /////////////////////////////
+//// DETAIL PAGES ///
+///////////////////////////// */
+/* Block detailPages: Sets title and summary typography for detail pages. */
 .project-detail-title {
   font-family: var(--font-mono);
   color: var(--heading);
@@ -770,7 +823,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   line-height: 1.7;
 }
 
-/* Back link */
+/* /////////////////////////////
+//// BACK LINK ///
+///////////////////////////// */
+/* Block backLink: Styles the back link as compact terminal navigation. */
 .page-back-link {
   display: inline-flex;
   align-items: center;
@@ -802,7 +858,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   outline: none;
 }
 
-/* Buttons */
+/* /////////////////////////////
+//// BUTTONS ///
+///////////////////////////// */
+/* Block buttons: Harmonizes Bootstrap buttons with radius, font, and transitions. */
 .btn.btn-primary,
 .btn.btn-outline-light,
 .btn.btn-outline-dark,
@@ -820,7 +879,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
     box-shadow 0.18s ease;
 }
 
-/* Primary buttons */
+/* /////////////////////////////
+//// PRIMARY BUTTONS ///
+///////////////////////////// */
+/* Block primaryButtons: Defines filled call-to-action buttons and hover states. */
 .btn.btn-primary,
 .btn.btn-amber {
   background: var(--accent);
@@ -845,7 +907,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   box-shadow: 0 8px 18px color-mix(in srgb, var(--accent-2) 16%, transparent);
 }
 
-/* Outline buttons */
+/* /////////////////////////////
+//// OUTLINE BUTTONS ///
+///////////////////////////// */
+/* Block outlineButtons: Defines secondary buttons with a transparent background. */
 .btn.btn-outline-light,
 .btn.btn-outline-dark {
   background: transparent;
@@ -864,7 +929,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   color: var(--heading);
 }
 
-/* Focus */
+/* /////////////////////////////
+//// FOCUS ///
+///////////////////////////// */
+/* Block focus: Gives interactive Bootstrap elements a consistent focus ring. */
 .btn:focus-visible,
 .form-control:focus-visible,
 .form-select:focus-visible {
@@ -872,7 +940,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   outline: none;
 }
 
-/* Forms */
+/* /////////////////////////////
+//// FORMS ///
+///////////////////////////// */
+/* Block forms: Aligns form fields with panels and theme values. */
 .form-control,
 .form-select {
   background-color: color-mix(in srgb, var(--panel) 88%, transparent);
@@ -893,13 +964,19 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   color: var(--text);
 }
 
-/* Select options */
+/* /////////////////////////////
+//// SELECT OPTIONS ///
+///////////////////////////// */
+/* Block selectOptions: Keeps native select options readable in both themes. */
 select option {
   color: var(--select-option-text);
   background: var(--select-option-bg);
 }
 
-/* Skip link */
+/* /////////////////////////////
+//// SKIP LINK ///
+///////////////////////////// */
+/* Block skipLink: Hides the skip link until it receives keyboard focus. */
 .skip-link {
   position: absolute;
   left: -999px;
@@ -916,7 +993,10 @@ select option {
   left: 0.75rem;
 }
 
-/* Shared text */
+/* /////////////////////////////
+//// SHARED TEXT ///
+///////////////////////////// */
+/* Block sharedText: Ensures theme color for shared Bootstrap and panel text. */
 .navbar,
 .glass,
 .form-control,
@@ -924,7 +1004,10 @@ select option {
   color: var(--text);
 }
 
-/* Navbar links */
+/* /////////////////////////////
+//// NAVBAR LINKS ///
+///////////////////////////// */
+/* Block navbarLinks: Styles desktop and mobile navigation links with underline feedback. */
 .navbar .nav-link {
   position: relative;
   color: var(--text);
@@ -975,7 +1058,10 @@ select option {
   outline: none;
 }
 
-/* Navbar */
+/* /////////////////////////////
+//// NAVBAR ///
+///////////////////////////// */
+/* Block navbar: Makes navigation fixed, translucent, and blurred at the top of the viewport. */
 .navbar {
   position: fixed;
   top: 0;
@@ -997,7 +1083,10 @@ select option {
   color: var(--accent);
 }
 
-/* Mobile nav */
+/* /////////////////////////////
+//// MOBILE NAV ///
+///////////////////////////// */
+/* Block mobileNav: Converts the collapse menu and internship/detail grids for tablet width and below. */
 @media (max-width: 991.98px) {
   .navbar .container {
     position: relative;
@@ -1040,30 +1129,28 @@ select option {
   }
 }
 
-/* Experience responsive */
+/* /////////////////////////////
+//// CARD RESPONSIVE ///
+///////////////////////////// */
+/* Block cardResponsive: Stacks card headers, facts, and sections on mobile screens. */
 @media (max-width: 767.98px) {
-  .portfolio-command-bar,
-  .experience-command-bar {
+  .portfolio-command-bar {
     align-items: flex-start;
     gap: 0.7rem;
     padding: 0.8rem 0.9rem;
   }
 
-  .portfolio-card-body,
-  .experience-card-body {
+  .portfolio-card-body {
     padding: 1rem;
   }
 
   .portfolio-card-top,
-  .portfolio-stack-strip,
-  .experience-card-top,
-  .experience-stack-strip {
+  .portfolio-stack-strip {
     align-items: flex-start;
     flex-direction: column;
   }
 
-  .portfolio-meta-cluster,
-  .experience-meta-cluster {
+  .portfolio-meta-cluster {
     justify-content: flex-start;
     min-width: 0;
   }
@@ -1074,7 +1161,10 @@ select option {
   }
 }
 
-/* Media grid */
+/* /////////////////////////////
+//// MEDIA GRID ///
+///////////////////////////// */
+/* Block mediaGrid: Places non-image media in responsive cards. */
 .media-grid {
   display: grid;
   gap: 1rem;
@@ -1082,13 +1172,15 @@ select option {
   margin-top: 1rem;
 }
 
-/* Media cards */
+/* /////////////////////////////
+//// MEDIA CARDS ///
+///////////////////////////// */
+/* Block mediaCards: Styles media previews, carousel, indicators, and fullscreen lightbox. */
 .media-card {
   overflow: hidden;
   margin: 0;
 }
 
-.media-img,
 .media-video {
   width: 100%;
   height: auto;
@@ -1398,22 +1490,10 @@ select option {
   box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent);
 }
 
-/* Embeds */
-.media-embed {
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-}
-
-.media-embed iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-/* Cookie banner */
+/* /////////////////////////////
+//// COOKIE BANNER ///
+///////////////////////////// */
+/* Block cookieBanner: Positions the privacy banner at the bottom with flex actions. */
 .cookie-banner {
   position: fixed;
   left: 1rem;
@@ -1443,7 +1523,10 @@ select option {
   align-items: center;
 }
 
-/* Alerts */
+/* /////////////////////////////
+//// ALERTS ///
+///////////////////////////// */
+/* Block alerts: Adapts Bootstrap alert colors to the portfolio theme. */
 .alert {
   background: color-mix(in srgb, var(--panel-strong) 94%, transparent);
   border-color: var(--panel-border);
@@ -1460,7 +1543,10 @@ select option {
   background: color-mix(in srgb, #dc3545 10%, var(--panel-strong));
 }
 
-/* Cookie desktop */
+/* /////////////////////////////
+//// COOKIE DESKTOP ///
+///////////////////////////// */
+/* Block cookieDesktop: Limits the cookie banner width on desktop. */
 @media (min-width: 768px) {
   .cookie-banner {
     left: auto;
@@ -1470,17 +1556,26 @@ select option {
   }
 }
 
-/* Terminal text */
+/* /////////////////////////////
+//// TERMINAL TEXT ///
+///////////////////////////// */
+/* Block terminalText: Gives terminal headings the same heading color. */
 .terminal-title {
   color: var(--heading);
 }
 
-/* Width helpers */
+/* /////////////////////////////
+//// WIDTH HELPERS ///
+///////////////////////////// */
+/* Block widthHelpers: Limits the maximum width of specific content blocks. */
 .content-max-hero {
   max-width: 53.75rem;
 }
 
-/* Hero avatar */
+/* /////////////////////////////
+//// HERO AVATAR ///
+///////////////////////////// */
+/* Block heroAvatar: Makes the hero image round and responsive. */
 .hero-avatar-frame {
   width: min(20rem, 100%);
   aspect-ratio: 1;
@@ -1496,12 +1591,18 @@ select option {
   object-fit: cover;
 }
 
-/* Detail width */
+/* /////////////////////////////
+//// DETAIL WIDTH ///
+///////////////////////////// */
+/* Block detailWidth: Limits long detail intros to a readable width. */
 .detail-summary-max {
   max-width: 52.5rem;
 }
 
-/* About avatar */
+/* /////////////////////////////
+//// ABOUT AVATAR ///
+///////////////////////////// */
+/* Block aboutAvatar: Styles the profile photo in the about section. */
 .about-avatar-frame {
   width: 13.75rem;
   height: 13.75rem;
@@ -1517,7 +1618,10 @@ select option {
   object-fit: cover;
 }
 
-/* Cursor */
+/* /////////////////////////////
+//// CURSOR ///
+///////////////////////////// */
+/* Block cursor: Defines the global blink animation for terminal-like cursors. */
 @keyframes blink-cursor {
   0%, 49% {
     opacity: 1;
@@ -1527,7 +1631,10 @@ select option {
   }
 }
 
-/* Reduced motion */
+/* /////////////////////////////
+//// REDUCED MOTION ///
+///////////////////////////// */
+/* Block reducedMotion: Disables animations and transitions for reduced-motion preference. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

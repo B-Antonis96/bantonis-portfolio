@@ -5,8 +5,12 @@ import "./globals.css";
 import CookieNotice from "@/components/CookieNotice";
 import { layoutContent, siteMetadata } from "@/data/site";
 
+/////////////////////////////
+//// ROOT METADATA HELPERS ///
+/////////////////////////////
+
+// Method getMetadataBase: Normalizes the deploy URL into an absolute base for metadata assets.
 function getMetadataBase() {
-  // Next metadata expects absolute URLs for social images when available.
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
   if (!siteUrl) {
     return undefined;
@@ -23,11 +27,17 @@ function getMetadataBase() {
   }
 }
 
+// Block metadataUrls: Builds absolute preview images when a metadataBase is available.
 const metadataBase = getMetadataBase();
 const socialImage = metadataBase
   ? new URL(siteMetadata.socialImagePath, metadataBase).toString()
   : undefined;
 
+///////////////////////
+//// ROOT METADATA ///
+///////////////////////
+
+// Block metadata: Defines base SEO, social previews, and favicons for the full app.
 export const metadata: Metadata = {
   title: siteMetadata.title,
   description: siteMetadata.description,
@@ -62,12 +72,17 @@ export const metadata: Metadata = {
   },
 };
 
+///////////////////////////
+//// ROOT LAYOUT COMPONENT ///
+///////////////////////////
+
+// Component RootLayout: Places global HTML, the theme-init script, skip link, and cookie notice.
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  // Apply the saved theme before React hydrates to avoid a light/dark flash on first paint.
+  // Block themeInit: Sets the right theme before hydration to avoid a light/dark flash.
   const themeInit = `
     (function() {
       try {
@@ -88,7 +103,7 @@ export default function RootLayout({
         <Script id="theme-init" strategy="beforeInteractive">
           {themeInit}
         </Script>
-        {/* Skip link keeps keyboard navigation usable even with a sticky navbar. */}
+        {/* Block skipLink: Keeps keyboard navigation usable with the fixed navigation bar. */}
         <a className="skip-link" href="#main">
           {layoutContent.skipToContentLabel}
         </a>

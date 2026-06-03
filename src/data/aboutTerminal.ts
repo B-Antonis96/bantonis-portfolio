@@ -1,3 +1,8 @@
+////////////////////////////
+//// ABOUT TERMINAL DATA ///
+////////////////////////////
+
+// Block aboutTerminalContent: Configures the terminal prompt that reveals the about section.
 export const aboutTerminalContent = {
   sectionId: 'about',
   title: 'terminal',

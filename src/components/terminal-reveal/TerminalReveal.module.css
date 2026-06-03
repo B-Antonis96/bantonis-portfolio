@@ -1,4 +1,7 @@
-/* Shell */
+/* /////////////////////////////
+//// TERMINAL REVEAL SHELL ///
+///////////////////////////// */
+/* Block shell: Positions the full reveal section and sets the scroll offset. */
 .terminalReveal {
   position: relative;
   z-index: 3;
@@ -8,7 +11,10 @@
   scroll-margin-top: 3.625rem;
 }
 
-/* Rail */
+/* /////////////////////////////
+//// TERMINAL RAIL ///
+///////////////////////////// */
+/* Block rail: Aligns the terminal window with Bootstrap container widths. */
 .terminalRail {
   position: relative;
   z-index: 1;
@@ -18,7 +24,10 @@
   box-sizing: border-box;
 }
 
-/* Window */
+/* /////////////////////////////
+//// TERMINAL WINDOW ///
+///////////////////////////// */
+/* Block window: Styles the terminal window with border, background, and transitions. */
 .terminalWindow {
   width: fit-content;
   max-width: 100%;
@@ -40,7 +49,10 @@
     opacity 0.2s ease;
 }
 
-/* Breakpoints */
+/* /////////////////////////////
+//// TERMINAL BREAKPOINTS ///
+///////////////////////////// */
+/* Block breakpoints: Mirrors Bootstrap container widths for the terminal rail. */
 @media (min-width: 576px) {
   .terminalRail {
     max-width: 540px;
@@ -71,7 +83,10 @@
   }
 }
 
-/* Title bar */
+/* /////////////////////////////
+//// TERMINAL TITLE BAR ///
+///////////////////////////// */
+/* Block titleBar: Defines the top bar and title of the terminal window. */
 .windowBar {
   display: flex;
   align-items: center;
@@ -87,7 +102,10 @@
   line-height: 1;
 }
 
-/* Command line */
+/* /////////////////////////////
+//// TERMINAL COMMAND LINE ///
+///////////////////////////// */
+/* Block commandLine: Places prompt, command, and enter button on one line. */
 .commandLine {
   display: flex;
   align-items: center;
@@ -114,7 +132,10 @@
   color: var(--heading);
 }
 
-/* Cursor */
+/* /////////////////////////////
+//// TERMINAL CURSOR ///
+///////////////////////////// */
+/* Block cursor: Creates the blinking cursor next to the command. */
 .cursor {
   display: inline-block;
   width: 0.58em;
@@ -126,7 +147,10 @@
   animation: terminalCursor 1.05s steps(2, start) infinite;
 }
 
-/* Enter button */
+/* /////////////////////////////
+//// TERMINAL ENTER BUTTON ///
+///////////////////////////// */
+/* Block enterButton: Styles the button that reveals the hidden content. */
 .enterButton {
   flex: 0 0 auto;
   padding: 0.4em 0.8em;
@@ -157,7 +181,10 @@
   box-shadow: var(--focus);
 }
 
-/* Output */
+/* /////////////////////////////
+//// TERMINAL OUTPUT ///
+///////////////////////////// */
+/* Block output: Hides and animates the revealed section content. */
 .output {
   position: relative;
   max-height: 0;
@@ -200,7 +227,10 @@
   pointer-events: none;
 }
 
-/* Hidden state */
+/* /////////////////////////////
+//// TERMINAL HIDDEN STATE ///
+///////////////////////////// */
+/* Block hiddenState: Keeps enhanced output closed by default until the reveal starts. */
 .isEnhanced .terminalRail {
   opacity: 0.74;
 }
@@ -212,7 +242,10 @@
   transform-origin: top center;
 }
 
-/* Visible state */
+/* /////////////////////////////
+//// TERMINAL VISIBLE STATE ///
+///////////////////////////// */
+/* Block visibleState: Makes output visible and plays sweep/scanline animations. */
 .isVisible .terminalRail {
   margin: 0 auto 0.875rem;
   opacity: 1;
@@ -242,7 +275,10 @@
   animation: terminalScanlines 0.9s 0.08s ease-out both;
 }
 
-/* Settled state */
+/* /////////////////////////////
+//// TERMINAL SETTLED STATE ///
+///////////////////////////// */
+/* Block settledState: Disables transitions when a previously opened section mounts again. */
 .isSettled .output,
 .isSettled .output::before,
 .isSettled .output::after {
@@ -250,7 +286,10 @@
   transition: none;
 }
 
-/* Cursor animation */
+/* /////////////////////////////
+//// TERMINAL CURSOR ANIMATION ///
+///////////////////////////// */
+/* Block cursorAnimation: Makes the terminal cursor blink. */
 @keyframes terminalCursor {
   0%,
   46% {
@@ -263,7 +302,10 @@
   }
 }
 
-/* Reveal sweep */
+/* /////////////////////////////
+//// TERMINAL REVEAL SWEEP ///
+///////////////////////////// */
+/* Block revealSweep: Animates the light line while the content opens. */
 @keyframes terminalSweep {
   0% {
     opacity: 0;
@@ -280,7 +322,10 @@
   }
 }
 
-/* Scanlines */
+/* /////////////////////////////
+//// TERMINAL SCANLINES ///
+///////////////////////////// */
+/* Block scanlines: Shows brief scanlines during the reveal. */
 @keyframes terminalScanlines {
   0% {
     opacity: 0;
@@ -295,7 +340,10 @@
   }
 }
 
-/* Reduced motion */
+/* /////////////////////////////
+//// TERMINAL REDUCED MOTION ///
+///////////////////////////// */
+/* Block reducedMotion: Removes terminal animations for reduced-motion users. */
 @media (prefers-reduced-motion: reduce) {
   .terminalReveal {
     min-height: auto;

@@ -4,9 +4,19 @@ import { useEffect, useSyncExternalStore } from 'react';
 import Button from 'react-bootstrap/Button';
 import { themeToggleContent } from '@/data/site';
 
+//////////////////////////////
+//// THEME TOGGLE TYPES ///
+//////////////////////////////
+
+// Type Theme: Restricts the UI theme value to the two supported modes.
 type Theme = 'light' | 'dark';
 const THEME_EVENT = 'portfolio-theme-change';
 
+////////////////////////////////////
+//// THEME TOGGLE STORE HELPERS ///
+////////////////////////////////////
+
+// Method readTheme: Reads the saved preference or falls back to the system preference.
 function readTheme(): Theme {
   if (typeof window === 'undefined') return 'light';
   const saved = window.localStorage.getItem('theme') as Theme | null;
@@ -15,12 +25,12 @@ function readTheme(): Theme {
   return prefersDark ? 'dark' : 'light';
 }
 
+// Method subscribe: Keeps the theme button in sync with storage, custom events, and OS changes.
 function subscribe(onStoreChange: () => void) {
   if (typeof window === 'undefined') {
     return () => {};
   }
 
-  // Keep the toggle in sync across tabs, manual theme changes, and OS theme updates.
   const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
   const handleChange = () => onStoreChange();
 
@@ -35,19 +45,24 @@ function subscribe(onStoreChange: () => void) {
   };
 }
 
+////////////////////////////////
+//// THEME TOGGLE COMPONENT ///
+////////////////////////////////
+
+// Component ThemeToggle: Switches between light and dark theme without hydration drift.
 export default function ThemeToggle() {
-  // useSyncExternalStore avoids hydration drift for values that live outside React state.
   const theme = useSyncExternalStore(subscribe, readTheme, () => 'light');
 
+  // Block documentTheme: Writes the current theme value to the document.
   useEffect(() => {
     document.documentElement.setAttribute('data-theme', theme);
   }, [theme]);
 
+  // Method toggle: Saves the next theme and notifies active listeners immediately.
   function toggle() {
     const next: Theme = theme === 'dark' ? 'light' : 'dark';
     window.localStorage.setItem('theme', next);
     document.documentElement.setAttribute('data-theme', next);
-    // Notify any mounted listeners immediately without waiting for a reload.
     window.dispatchEvent(new Event(THEME_EVENT));
   }
 
