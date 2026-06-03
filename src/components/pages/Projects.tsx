@@ -86,12 +86,25 @@ export default function Projects({
             >
               <div className="glass portfolio-card project-card d-flex flex-column">
                 <div className="portfolio-card-body d-flex flex-column flex-grow-1">
-                  <div className="portfolio-card-top">
-                    <div>
-                      <p className="portfolio-kicker mb-1">
-                        {projectsBrowserContent.cardCommandTemplate.replace('{slug}', project.slug)}
-                      </p>
-                      <h3 className="portfolio-title">{project.title}</h3>
+                  <div className="portfolio-card-intro">
+                    <div className="portfolio-card-intro-copy">
+                      <div>
+                        <p className="portfolio-kicker mb-1">
+                          {projectsBrowserContent.cardCommandTemplate.replace('{slug}', project.slug)}
+                        </p>
+                        <h3 className="portfolio-title">{project.title}</h3>
+                      </div>
+                      <p className="section-copy portfolio-summary">{project.summary}</p>
+                      <dl className="project-card-facts">
+                        <div>
+                          <dt>{projectsBrowserContent.roleLabel}</dt>
+                          <dd>{project.role}</dd>
+                        </div>
+                        <div>
+                          <dt>{projectsBrowserContent.timelineLabel}</dt>
+                          <dd>{project.timeline}</dd>
+                        </div>
+                      </dl>
                     </div>
                     <div className="portfolio-meta-cluster">
                       {project.tags.map((tag) => (
@@ -99,19 +112,6 @@ export default function Projects({
                       ))}
                     </div>
                   </div>
-
-                  <dl className="project-card-facts">
-                    <div>
-                      <dt>{projectsBrowserContent.roleLabel}</dt>
-                      <dd>{project.role}</dd>
-                    </div>
-                    <div>
-                      <dt>{projectsBrowserContent.timelineLabel}</dt>
-                      <dd>{project.timeline}</dd>
-                    </div>
-                  </dl>
-
-                  <p className="section-copy portfolio-summary">{project.summary}</p>
 
                   <div className="project-card-section-grid">
                     <ProjectCardSection

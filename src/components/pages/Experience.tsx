@@ -119,10 +119,12 @@ export default function Experience({
             <article key={item.slug} className="portfolio-list-item">
               <div className="glass portfolio-card">
                 <div className="portfolio-card-body">
-                  <div className="portfolio-card-top">
-                    <div>
-                      <p className="portfolio-kicker mb-1">{item.company}</p>
-                      <h3 className="portfolio-title">{item.title}</h3>
+                  <div className="portfolio-card-intro">
+                    <div className="portfolio-card-intro-copy">
+                      <div>
+                        <p className="portfolio-kicker mb-1">{item.company}</p>
+                        <h3 className="portfolio-title">{item.title}</h3>
+                      </div>
                     </div>
                     <div className="portfolio-meta-cluster">
                       <TagChip>{item.period}</TagChip>
@@ -130,8 +132,6 @@ export default function Experience({
                       {item.location ? <TagChip>{item.location}</TagChip> : null}
                     </div>
                   </div>
-
-                  <p className="section-copy portfolio-summary">{item.summary}</p>
 
                   <Row className="g-3">
                     {item.sections.map((section) => (

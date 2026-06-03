@@ -1,19 +1,21 @@
+/* !! Lot of help from asisstance of ChatGPT.*/
+
 /* /////////////////////////////
 //// TOKENS ///
 ///////////////////////////// */
 /* Block tokens: Central design variables for theme, typography, Bootstrap, and component styles. */
 :root {
-  --bg: #0a0f14;
-  --bg-elevated: #0f1620;
-  --panel: rgba(18, 27, 38, 0.92);
-  --panel-strong: rgba(25, 36, 50, 0.96);
-  --panel-border: rgba(120, 145, 170, 0.24);
-  --panel-inner: color-mix(in srgb, var(--bg-elevated) 88%, var(--accent) 4%);
-  --panel-inner-border: color-mix(in srgb, var(--accent) 30%, var(--panel-border));
-  --chip-surface: color-mix(in srgb, var(--accent) 12%, transparent);
-  --chip-border: color-mix(in srgb, var(--accent) 24%, transparent);
-  --stack-chip-surface: color-mix(in srgb, var(--bg-elevated) 74%, transparent);
-  --stack-chip-border: color-mix(in srgb, var(--accent) 18%, var(--panel-border));
+  --bg: #12181d;
+  --bg-elevated: #182027;
+  --panel: rgba(24, 32, 39, 0.94);
+  --panel-strong: rgba(28, 37, 45, 0.96);
+  --panel-border: rgba(135, 151, 166, 0.17);
+  --panel-inner: color-mix(in srgb, var(--bg-elevated) 90%, var(--accent) 3%);
+  --panel-inner-border: color-mix(in srgb, var(--accent) 24%, var(--panel-border));
+  --chip-surface: color-mix(in srgb, var(--accent) 8%, transparent);
+  --chip-border: color-mix(in srgb, var(--accent) 20%, transparent);
+  --stack-chip-surface: color-mix(in srgb, var(--bg-elevated) 80%, transparent);
+  --stack-chip-border: color-mix(in srgb, var(--accent) 14%, var(--panel-border));
 
   --text: #d8e1ea;
   --muted: #8c9aae;
@@ -24,7 +26,7 @@
   --mono-muted: color-mix(in srgb, var(--muted) 88%, var(--panel-border));
 
   --accent: #58c4dd;
-  --accent-2: #7aa2f7;
+  --accent-2: #8aa6c2;
   --accent-soft: rgba(88, 196, 221, 0.14);
   --accent-contrast: #071018;
 
@@ -40,13 +42,13 @@
   --bs-btn-active-bg: var(--accent);
   --bs-btn-active-border-color: var(--accent);
 
-  --shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
-  --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.22);
+  --shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+  --shadow-soft: 0 10px 24px rgba(0, 0, 0, 0.18);
   --focus: 0 0 0 3px rgba(88, 196, 221, 0.28);
 
-  --grad1: rgba(88, 196, 221, 0.08);
-  --grad2: rgba(122, 162, 247, 0.10);
-  --grid: rgba(140, 154, 174, 0.08);
+  --grad1: rgba(88, 196, 221, 0.045);
+  --grad2: rgba(138, 166, 194, 0.045);
+  --grid: rgba(150, 158, 166, 0.05);
 
   --select-option-text: #d8e1ea;
   --select-option-bg: #0f1620;
@@ -63,17 +65,17 @@
 ///////////////////////////// */
 /* Block lightTheme: Overrides the tokens for light mode. */
 [data-theme="light"] {
-  --bg: #eef3f7;
-  --bg-elevated: #ffffff;
-  --panel: rgba(255, 255, 255, 0.95);
+  --bg: #dce7ef;
+  --bg-elevated: #fbfdff;
+  --panel: rgba(252, 254, 255, 0.96);
   --panel-strong: rgba(255, 255, 255, 0.98);
-  --panel-border: rgba(24, 35, 48, 0.18);
-  --panel-inner: rgba(255, 255, 255, 0.86);
-  --panel-inner-border: color-mix(in srgb, var(--accent) 22%, rgba(24, 35, 48, 0.18));
-  --chip-surface: #eef7fa;
-  --chip-border: rgba(7, 122, 151, 0.28);
-  --stack-chip-surface: #f4f8fb;
-  --stack-chip-border: rgba(24, 35, 48, 0.14);
+  --panel-border: rgba(24, 35, 48, 0.14);
+  --panel-inner: rgba(255, 255, 255, 0.82);
+  --panel-inner-border: color-mix(in srgb, var(--accent) 18%, rgba(24, 35, 48, 0.14));
+  --chip-surface: #f6fbfd;
+  --chip-border: rgba(7, 122, 151, 0.22);
+  --stack-chip-surface: #f8fbfd;
+  --stack-chip-border: rgba(24, 35, 48, 0.12);
 
   --text: #16202b;
   --muted: #526172;
@@ -100,13 +102,13 @@
   --bs-btn-active-bg: var(--accent);
   --bs-btn-active-border-color: var(--accent);
 
-  --shadow: 0 12px 28px rgba(15, 23, 42, 0.12);
-  --shadow-soft: 0 10px 22px rgba(15, 23, 42, 0.09);
+  --shadow: 0 12px 28px rgba(15, 23, 42, 0.10);
+  --shadow-soft: 0 10px 22px rgba(15, 23, 42, 0.07);
   --focus: 0 0 0 3px rgba(7, 122, 151, 0.22);
 
-  --grad1: rgba(49, 95, 212, 0.055);
-  --grad2: rgba(7, 122, 151, 0.075);
-  --grid: rgba(24, 35, 48, 0.032);
+  --grad1: rgba(49, 95, 212, 0.04);
+  --grad2: rgba(7, 122, 151, 0.052);
+  --grid: rgba(24, 35, 48, 0.028);
 
   --select-option-text: #16202b;
   --select-option-bg: #ffffff;
@@ -144,7 +146,7 @@ body {
     radial-gradient(1200px 900px at 15% 0%, var(--grad1), transparent 55%),
     radial-gradient(1000px 700px at 85% 10%, var(--grad2), transparent 55%),
     var(--bg);
-  background-size: 24px 24px, 24px 24px, auto, auto, auto;
+  background-size: 32px 32px, 32px 32px, auto, auto, auto;
   color: var(--text);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -385,6 +387,19 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   gap: 1rem;
 }
 
+.portfolio-card-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 68ch) minmax(14rem, auto);
+  gap: 1rem 2rem;
+  align-items: start;
+}
+
+.portfolio-card-intro-copy {
+  display: grid;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
 .portfolio-title {
   margin: 0;
   color: var(--heading);
@@ -403,9 +418,17 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   min-width: min(100%, 17.5rem);
 }
 
+.portfolio-card-intro .portfolio-meta-cluster {
+  justify-self: end;
+  padding-top: 0.1rem;
+}
+
 .portfolio-summary {
-  max-width: 78ch;
+  max-width: 68ch;
   margin-bottom: 0;
+  font-size: 0.98rem;
+  line-height: 1.68;
+  text-wrap: pretty;
 }
 
 .portfolio-inner-panel {
@@ -646,22 +669,12 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   gap: 0.85rem;
 }
 
-.internship-overview-card .portfolio-card-top {
-  display: grid;
-  align-items: start;
-  gap: 0.65rem;
-  margin-bottom: 0;
-}
-
 .internship-overview-card .portfolio-summary {
   width: 100%;
-  max-width: 82ch;
-  font-size: 0.98rem;
-  line-height: 1.66;
 }
 
 .internship-focus-strip {
-  justify-content: flex-start;
+  justify-content: flex-end;
   min-width: 0;
 }
 
@@ -1076,6 +1089,16 @@ select option {
     grid-template-columns: 1fr;
   }
 
+  .portfolio-card-intro {
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-card-intro .portfolio-meta-cluster,
+  .internship-focus-strip {
+    justify-self: start;
+    justify-content: flex-start;
+  }
+
   .internship-documents-panel .d-grid {
     grid-template-columns: 1fr;
   }
@@ -1094,6 +1117,10 @@ select option {
   .portfolio-stack-strip {
     align-items: flex-start;
     flex-direction: column;
+  }
+
+  .portfolio-card-intro {
+    align-items: flex-start;
   }
 
   .portfolio-meta-cluster {

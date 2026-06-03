@@ -40,12 +40,6 @@ export type SocialItem = {
   href: string;
 };
 
-// Type ProjectCallout: Describes an optional freeform text block for project detail sidebars.
-export type ProjectCallout = {
-  title: string;
-  body: string;
-};
-
 // Type Project: Describes the full project case, including optional extension fields.
 export type Project = {
   slug: string;
@@ -62,7 +56,6 @@ export type Project = {
   results?: string[];
   evidence?: string[];
   systemOverview?: string[];
-  callout?: ProjectCallout;
   stack: string[];
   links: ExternalLink[];
   documents?: DocumentLink[];
@@ -88,7 +81,6 @@ export type ExperienceItem = {
   period: string;
   location?: string;
   employmentType?: string;
-  summary: string;
   sections: {
     label: string;
     items: string[];
@@ -234,8 +226,6 @@ export const experience: ExperienceItem[] = [
     title: 'DevOps Engineer',
     period: '2021 — Present',
     employmentType: 'Work experience',
-    summary:
-      'Started at Imas NV after my Graduate Programming internship and grew into a DevOps role at the intersection of infrastructure, automation, application platforms, and operational support for the Van Genechten Packaging Group IT environment.',
     sections: [
       {
         label: 'Context',
@@ -250,14 +240,14 @@ export const experience: ExperienceItem[] = [
         items: [
           'Support and automate private cloud and application platform environments, including virtual machines, host servers, SSL certificates, deployment support, and environment configuration.',
           'Maintain operational tooling using Ansible, Bash, Python, Jenkins pipelines, and systemd-based services.',
-          'Support platform and container-related environments involving OpenShift, Kubernetes, Podman, Tekton-based workflows, and Linux systems.',
+          'Support platform and container-related environments involving OpenShift, Kubernetes, CEPH, and Linux systems.',
           'Contribute to GitLab administration, technical documentation, monitoring automation, and handover material.',
         ],
       },
       {
         label: 'Key tasks',
         items: [
-          'Automated recurring operational tasks such as service setup, backup-related services, recovery-support scripts, monitoring agents, and infrastructure checks.',
+          'Developed and automated recurring operational tasks, including OOP Python scripts, Bash scripts, backup-related services, recovery-support tooling, monitoring agents, and infrastructure checks.',
           'Worked with Jenkins and Java/Groovy-based pipeline logic for CI/CD-related workflows.',
           'Supported backend-oriented monitoring by helping automate SNMP and Elastic Agent setups through Ansible.',
           'Assisted with IoT-related work, including support, debugging, and technical involvement with Smartbox devices used in factory environments.',
@@ -267,6 +257,7 @@ export const experience: ExperienceItem[] = [
         label: 'Technical scope',
         items: [
           'Worked with Linux servers, OpenShift/Kubernetes hosts, iDRAC, physical server setup, cabling, virtual machines, and infrastructure automation.',
+          'Used Ansible extensively to automate configuration, deployment, monitoring setup, service management, and recurring operational work across multiple systems.',
           'Supported infrastructure and automation around business-critical application environments, including WildFly-based runtime environments.',
           'Used scripting and configuration management to make operational work more repeatable, maintainable, and easier to hand over.',
         ],
@@ -351,109 +342,72 @@ export const projects: Project[] = [
     slug: 'homelab-platform',
     title: 'Homelab Platform',
     summary:
-      'A modular Kubernetes homelab used to practice GitOps, monitoring, and operational consistency.',
+      'A self-hosted bare-metal platform used to run internal services, development workloads, AI experiments, backups, and network-integrated automation in a controlled home environment.',
     role: 'Platform / DevOps Engineer',
-    timeline: 'Q1 2024 — ongoing',
-    tags: ['Kubernetes', 'GitOps', 'Monitoring'],
+    timeline: 'Ongoing',
+    tags: ['Podman', 'Linux', 'Self-hosting', 'Automation'],
     context: [
-      'This project serves as a controlled environment for testing infrastructure changes, deployment workflows, and observability patterns.',
-    ],
-    contribution: [],
-    approach: [
-      'Codified infrastructure and deployment changes through version-controlled workflows',
-      'Used dashboards and alerting to make service health visible',
-      'Focused on repeatable operational procedures instead of one-off manual actions',
-    ],
-    results: [
-      'A more structured and reproducible environment for technical experimentation',
-      'Better visibility into service health and deployment impact',
-      'Clearer recovery procedures through backup validation',
-    ],
-    evidence: [
-      'GitOps deployment flow',
-      'Observability dashboard screenshots',
-      'Backup and restore validation setup',
-    ],
-    systemOverview: [
-      'K3s cluster with GitOps controller',
-      'Prometheus and Grafana for monitoring',
-      'Automated backup validation workflows',
-    ],
-    callout: {
-      title: 'Context',
-      body:
-        'The homelab is intentionally treated as a learning environment: changes can be tested, observed and repeated before similar patterns are used in more critical settings.',
-    },
-    stack: ['Kubernetes', 'Argo CD', 'Prometheus', 'Grafana', 'Ansible'],
-    links: [],
-    media: [
-      {
-        type: 'image',
-        src: '/globe.svg',
-        alt: 'Cluster topology diagram',
-      },
-      {
-        type: 'image',
-        src: '/window.svg',
-        alt: 'Observability dashboard',
-      },
-    ],
-  },
-  {
-    slug: 'ceph-migration',
-    title: 'Ceph Migration Toolkit',
-    summary:
-      'Automation support for storage migrations with pre-checks, reporting, and rollback-oriented preparation.',
-    role: 'DevOps Engineer (Automation & Storage)',
-    timeline: 'Q3 2023',
-    tags: ['Ceph', 'Ansible', 'Storage'],
-    context: [
-      'The goal was to make storage migration work more structured and less risky by adding repeatable checks and operational guidance.',
+      'The homelab runs at home on a dedicated Intel NUC and is used as a controlled environment for self-hosted services, development workloads, infrastructure experiments, and operational practice.',
+      'The setup is intentionally kept practical: Rocky Linux runs headless on bare metal, while services are containerized with Podman instead of introducing Kubernetes before it is needed.',
+      'The platform is integrated with a broader home network setup, including VLANs, internal DNS, NAS-based storage, and VPN-only remote access.',
     ],
     contribution: [
-      'Prepared validation logic before migration activities started',
-      'Structured the migration workflow so progress and results were easier to follow',
-      'Added rollback-oriented thinking and reporting to support safer execution',
+      'Designed and maintained the base platform on an Intel NUC 11 Extreme Kit with 64 GB RAM, local storage, and an RTX 2060 for AI-related workloads.',
+      'Containerized and operated internal services with Podman, including GitLab, a wiki, Nexus, Ollama with a web UI, test applications, databases, and temporary development workloads.',
+      'Set up backup flows from the homelab server to a Synology NAS using systemd timers and rsync.',
+      'Built Bash and Python scripts to support operational tasks such as backups, maintenance, service handling, and internal automation.',
     ],
-    teamContext:
-      'This was handled in a broader operational context, so the emphasis is on my contribution to the workflow and safeguards rather than on disclosing environment-specific details.',
     approach: [
-      'Started from pre-flight validation and clear stop conditions',
-      'Focused on reducing avoidable manual risk during migration work',
-      'Kept the process observable with logs and reporting outputs',
+      'Kept the platform simple and maintainable by using bare-metal Rocky Linux with Podman as the main runtime.',
+      'Used macvlan networking for selected containers so services can receive their own IP addresses on the local network.',
+      'Separated home network traffic through VLANs for main, guest, storage, IoT, and secure use cases.',
+      'Kept services internal-only and accessed remotely through VPN instead of exposing them publicly.',
     ],
     results: [
-      'More consistent preparation for migration work',
-      'Better visibility into execution and follow-up',
-      'A safer structure for teams working with storage changes',
+      'A practical self-hosted platform for running private development tools, internal services, AI experiments, and temporary test applications.',
+      'A repeatable backup routine to a Synology NAS, executed every three hours during the day through systemd and rsync within Python based software.',
+      'A controlled environment to test infrastructure ideas before applying similar concepts in professional or larger environments.',
+      'A clear growth path towards a future single-node OKD setup for deeper Kubernetes/OpenShift practice outside work.',
     ],
     evidence: [
-      'Validation checks and health gates',
-      'Migration workflow structure',
-      'Reporting and rollback preparation',
+      'Cockpit dashboard screenshots',
+      'Sanitized service overview',
+      'Sanitized Podman container setup',
+      'Backup timer/service configuration',
+      'Homelab topology diagram',
     ],
     systemOverview: [
-      'Ceph cluster checks',
-      'Ansible orchestration for migration runs',
-      'Structured logs and reporting output',
+      'Intel NUC 11 Extreme Kit NUC11BTMi7 with RTX 2060, 64 GB RAM, and approximately 3.5 TB local storage.',
+      'Rocky Linux headless bare-metal host running Podman containers.',
+      'Synology DS423+ NAS with 6 TB used as a separate backup target.',
+      'Internal services including GitLab, wiki, Nexus, Ollama web UI, test applications, databases, and temporary development workloads.',
+      'Network integration with VLANs, internal DNS, macvlan-based container networking, and VPN-only remote access.',
     ],
-    callout: {
-      title: 'Throwback',
-      body:
-        'This project reflects operational work where preparation, validation and clear fallback thinking mattered more than adding another one-off script.',
-    },
-    stack: ['Ceph', 'Ansible', 'Python', 'Linux'],
+    stack: [
+      'Rocky Linux',
+      'Podman',
+      'systemd',
+      'rsync',
+      'Bash',
+      'Python',
+      'GitLab',
+      'Nexus',
+      'Ollama',
+      'macvlan',
+      'Synology NAS',
+      'WireGuard',
+    ],
     links: [],
     media: [
       {
         type: 'image',
-        src: '/projects/ceph-migration.svg',
-        alt: 'Ceph migration toolkit preview',
+        src: '/projects/homelab-platform/topology.png',
+        alt: 'Homelab topology diagram',
       },
       {
         type: 'image',
-        src: '/window.svg',
-        alt: 'Playbook run summary',
+        src: '/projects/homelab-platform/cockpit-dashboard.png',
+        alt: 'Cockpit dashboard of the homelab server',
       },
     ],
   },

@@ -76,10 +76,12 @@ export default function Internship() {
         <div className="glass portfolio-card internship-case-card">
           <div className="portfolio-card-body">
             <section className="internship-overview-card">
-              <div className="portfolio-card-top">
-                <div>
-                  <p className="portfolio-kicker mb-1">{internship.focusKicker}</p>
-                  <h2 className="portfolio-title">{sectionLabels.overview}</h2>
+              <div className="portfolio-card-intro">
+                <div className="portfolio-card-intro-copy">
+                  <div>
+                    <p className="portfolio-kicker mb-1">{internship.focusKicker}</p>
+                    <h2 className="portfolio-title">{sectionLabels.overview}</h2>
+                  </div>
                 </div>
                 <div className="portfolio-meta-cluster internship-focus-strip">
                   {internship.focus.map((focusItem) => (
@@ -87,7 +89,6 @@ export default function Internship() {
                   ))}
                 </div>
               </div>
-              <p className="section-copy portfolio-summary mb-0">{internship.overview}</p>
             </section>
 
             <div className="internship-detail-grid">

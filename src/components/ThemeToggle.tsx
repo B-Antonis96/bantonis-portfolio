@@ -4,16 +4,16 @@ import { useEffect, useSyncExternalStore } from 'react';
 import Button from 'react-bootstrap/Button';
 import { themeToggleContent } from '@/data/site';
 
-//////////////////////////////
-//// THEME TOGGLE TYPES ///
-//////////////////////////////
+////////////////////////////
+//// THEME TOGGLE TYPES ////
+////////////////////////////
 
 // Type Theme: Restricts the UI theme value to the two supported modes.
 type Theme = 'light' | 'dark';
 const THEME_EVENT = 'portfolio-theme-change';
 
 ////////////////////////////////////
-//// THEME TOGGLE STORE HELPERS ///
+//// THEME TOGGLE STORE HELPERS ////
 ////////////////////////////////////
 
 // Method readTheme: Reads the saved preference or falls back to the system preference.
@@ -46,7 +46,7 @@ function subscribe(onStoreChange: () => void) {
 }
 
 ////////////////////////////////
-//// THEME TOGGLE COMPONENT ///
+//// THEME TOGGLE COMPONENT ////
 ////////////////////////////////
 
 // Component ThemeToggle: Switches between light and dark theme without hydration drift.
