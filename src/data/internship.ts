@@ -4,10 +4,9 @@ import type { DocumentLink } from '@/data/portfolio';
 //// INTERNSHIP DATA TYPES ///
 //////////////////////////////
 
-// Type InternshipSection: Describes an internship panel with a command line and optional content.
+// Type InternshipSection: Describes an internship panel with optional content.
 export type InternshipSection = {
   title: string;
-  command: string;
   body?: string;
   items?: string[];
 };
@@ -23,16 +22,7 @@ export type InternshipCaseStudy = {
   role: string;
   period: string;
   focus: string[];
-  eyebrow: string;
   focusKicker: string;
-  commands: {
-    overview: string;
-    context: string;
-    contribution: string;
-    approach: string;
-    learning: string;
-    documents: string;
-  };
   overview: string;
   context: string[];
   contribution: string[];
@@ -84,18 +74,7 @@ export const internshipCaseStudy: InternshipCaseStudy = {
     'Validation',
   ],
 
-  eyebrow: 'Bachelor internship case study',
-
   focusKicker: 'Technical focus',
-
-  commands: {
-    overview: 'internship / overview',
-    context: 'internship / context',
-    contribution: 'internship / contribution',
-    approach: 'internship / approach',
-    learning: 'internship / reflection',
-    documents: 'internship / documents',
-  },
 
   overview:
     'During my internship, I contributed to the phased modernisation of Fenics, an internally developed ERP system. The existing Swing client continued to communicate with the WildFly backend through RMI, while selected backend functionality was redirected to REST-based Quarkus services.',
@@ -173,13 +152,11 @@ export const internshipCaseStudy: InternshipCaseStudy = {
   sections: [
     {
       title: 'Assignment',
-      command: 'internship / assignment',
       body:
         'The assignment focused on supporting the modernisation of Fenics by extending the temporary transition architecture between the existing Swing/RMI environment and the new REST-based Quarkus services.',
     },
     {
       title: 'Results',
-      command: 'internship / results',
       items: [
         'Reusable migration pattern for forwarding RMI calls from WildFly management beans to Quarkus REST services.',
         'Applied migration work within the Masterdata and RawMaterials modules.',

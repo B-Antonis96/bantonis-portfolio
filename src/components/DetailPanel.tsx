@@ -2,10 +2,9 @@
 //// DETAIL PANEL TYPES ///
 ////////////////////////////
 
-// Type DetailPanelProps: Describes the content variants a detail panel can show.
+// Type DetailPanelProps: Describes the content variants a calm detail section can show.
 type DetailPanelProps = {
   title: string;
-  command?: string;
   body?: string;
   items?: string[];
   children?: React.ReactNode;
@@ -16,10 +15,9 @@ type DetailPanelProps = {
 //// DETAIL PANEL COMPONENT ///
 ///////////////////////////////
 
-// Component DetailPanel: Shows a title, optional command line, text, list items, and child content.
+// Component DetailPanel: Shows a title, text, list items, and child content in a calm section.
 export default function DetailPanel({
   title,
-  command,
   body,
   items,
   children,
@@ -27,13 +25,7 @@ export default function DetailPanel({
 }: DetailPanelProps) {
   // Block panelClassName: Adds optional layout classes without losing the default panel style.
   return (
-    <section className={`glass detail-panel mb-4${className ? ` ${className}` : ''}`}>
-      {command ? (
-        <div className="portfolio-command-bar">
-          <p className="portfolio-command mb-0">{command}</p>
-        </div>
-      ) : null}
-
+    <section className={`detail-panel mb-4${className ? ` ${className}` : ''}`}>
       <div className="detail-panel-body">
         <h2 className="portfolio-panel-title panel-title">{title}</h2>
         {body ? <p className="section-copy mb-0">{body}</p> : null}

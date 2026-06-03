@@ -10,11 +10,6 @@
   --panel-border: rgba(120, 145, 170, 0.24);
   --panel-inner: color-mix(in srgb, var(--bg-elevated) 88%, var(--accent) 4%);
   --panel-inner-border: color-mix(in srgb, var(--accent) 30%, var(--panel-border));
-  --panel-inner-shadow: 0 14px 30px rgba(0, 0, 0, 0.2);
-  --panel-inner-accent: color-mix(in srgb, var(--accent) 72%, transparent);
-  --command-surface: color-mix(in srgb, var(--panel-strong) 72%, transparent);
-  --command-accent: color-mix(in srgb, var(--accent) 5%, transparent);
-  --command-border: color-mix(in srgb, var(--accent) 10%, var(--panel-border));
   --chip-surface: color-mix(in srgb, var(--accent) 12%, transparent);
   --chip-border: color-mix(in srgb, var(--accent) 24%, transparent);
   --stack-chip-surface: color-mix(in srgb, var(--bg-elevated) 74%, transparent);
@@ -75,11 +70,6 @@
   --panel-border: rgba(24, 35, 48, 0.18);
   --panel-inner: rgba(255, 255, 255, 0.86);
   --panel-inner-border: color-mix(in srgb, var(--accent) 22%, rgba(24, 35, 48, 0.18));
-  --panel-inner-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
-  --panel-inner-accent: color-mix(in srgb, var(--accent) 62%, transparent);
-  --command-surface: #eef4f7;
-  --command-accent: rgba(7, 122, 151, 0.09);
-  --command-border: rgba(24, 35, 48, 0.16);
   --chip-surface: #eef7fa;
   --chip-border: rgba(7, 122, 151, 0.28);
   --stack-chip-surface: #f4f8fb;
@@ -344,9 +334,13 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 /* /////////////////////////////
 //// PORTFOLIO SECTIONS ///
 ///////////////////////////// */
-/* Block portfolioSections: Controls cards, command bars, metadata, and stack strips for lists. */
+/* Block portfolioSections: Controls calm cards, metadata, and stack strips for lists. */
 .portfolio-header {
   margin-bottom: 0.75rem;
+}
+
+.page-header-compact {
+  margin-bottom: 1.35rem;
 }
 
 .portfolio-eyebrow,
@@ -363,42 +357,25 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .portfolio-list {
   position: relative;
   display: grid;
-  gap: 1.25rem;
+  gap: 1.5rem;
   margin-top: 0.25rem;
 }
 
 .portfolio-list-item {
   position: relative;
   display: grid;
+  scroll-margin-top: 5.75rem;
 }
 
 .portfolio-card {
+  position: relative;
   overflow: hidden;
 }
 
-.portfolio-command-bar {
-  display: flex;
-  min-height: 2.5rem;
-  align-items: center;
-  gap: 0.85rem;
-  padding: 0.62rem 1rem;
-  border-bottom: 1px solid var(--command-border);
-  background:
-    linear-gradient(90deg, var(--command-accent), transparent 32%),
-    var(--command-surface);
-}
-
-.portfolio-command {
-  overflow-wrap: anywhere;
-  color: var(--mono-muted);
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  line-height: 1.45;
-  letter-spacing: 0.02em;
-}
-
 .portfolio-card-body {
-  padding: 1.35rem;
+  display: grid;
+  gap: 1.2rem;
+  padding: clamp(1.35rem, 3vw, 2rem);
 }
 
 .portfolio-card-top {
@@ -406,7 +383,6 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   align-items: flex-start;
   justify-content: space-between;
   gap: 1rem;
-  margin-bottom: 1rem;
 }
 
 .portfolio-title {
@@ -429,32 +405,14 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .portfolio-summary {
   max-width: 78ch;
-  margin-bottom: 1.2rem;
+  margin-bottom: 0;
 }
 
 .portfolio-inner-panel {
   position: relative;
-  overflow: hidden;
-  padding: 1.1rem;
-  border: 1px solid var(--panel-inner-border);
-  border-radius: var(--radius);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--panel-strong) 82%, transparent), transparent),
-    var(--panel-inner);
-  box-shadow: var(--panel-inner-shadow);
-}
-
-.portfolio-inner-panel::before {
-  content: "";
-  position: absolute;
-  inset: 0 auto 0 0;
-  width: 3px;
-  background: var(--panel-inner-accent);
-}
-
-.portfolio-inner-panel > * {
-  position: relative;
-  z-index: 1;
+  min-width: 0;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 12%, var(--panel-border));
 }
 
 .portfolio-panel-title {
@@ -470,9 +428,8 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  margin-top: 1.1rem;
   padding-top: 1rem;
-  border-top: 1px solid color-mix(in srgb, var(--accent) 14%, var(--panel-border));
+  border-top: 1px solid color-mix(in srgb, var(--accent) 12%, var(--panel-border));
 }
 
 .portfolio-stack-label {
@@ -497,9 +454,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .project-card-facts {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
-  margin: 1rem 0 1.1rem;
+  max-width: 46rem;
+  margin: 0;
 }
 
 .project-card-facts div {
@@ -523,13 +481,8 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .project-card-section-grid {
   display: grid;
-  gap: 1rem;
+  gap: 1.2rem 1.5rem;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  margin-bottom: 1rem;
-}
-
-.project-card-section {
-  min-width: 0;
 }
 
 .project-card-section .portfolio-panel-title {
@@ -542,7 +495,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   flex-wrap: wrap;
   gap: 0.5rem;
   margin-top: auto;
-  padding-top: 1rem;
+  padding-top: 0.25rem;
 }
 
 /* /////////////////////////////
@@ -613,12 +566,14 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 }
 
 .hero-card,
-.about-card {
+.about-card,
+.portfolio-card {
   overflow: hidden;
 }
 
 .hero-card::before,
-.about-card::before {
+.about-card::before,
+.portfolio-card::before {
   content: "";
   position: absolute;
   inset: 0;
@@ -669,21 +624,26 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 ///////////////////////////// */
 /* Block detailPanels: Controls detail panel spacing and internship/project detail grids. */
 .detail-panel {
-  overflow: hidden;
+  padding-top: 1rem;
+  border-top: 1px solid color-mix(in srgb, var(--accent) 12%, var(--panel-border));
 }
 
 .detail-panel-body {
-  padding: 1.1rem;
+  padding: 0;
 }
 
 .detail-panel .code-list {
   padding-top: 0.1rem;
 }
 
-.internship-overview-card .portfolio-card-body {
+.internship-case-card .portfolio-card-body {
   display: grid;
-  gap: 0.7rem;
-  padding: 1.1rem 1.2rem 1.2rem;
+  gap: 1.35rem;
+}
+
+.internship-overview-card {
+  display: grid;
+  gap: 0.85rem;
 }
 
 .internship-overview-card .portfolio-card-top {
@@ -708,22 +668,18 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .internship-detail-grid {
   display: grid;
   align-items: start;
-  gap: 1rem;
+  gap: 1.5rem;
   grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
 }
 
 .internship-detail-column {
   display: grid;
   align-content: start;
-  gap: 1rem;
+  gap: 1.15rem;
 }
 
 .internship-detail-grid .detail-panel {
   margin-bottom: 0 !important;
-}
-
-.internship-detail-grid .detail-panel-body {
-  padding: 1rem;
 }
 
 .internship-detail-grid .code-list {
@@ -731,7 +687,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 }
 
 .internship-documents-panel {
-  grid-column: 1 / -1;
+  margin-bottom: 0 !important;
 }
 
 .internship-documents-panel .d-grid {
@@ -751,13 +707,13 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 }
 
 .project-detail-media-section {
-  margin-top: 1.5rem;
-  width: 90%;
+  width: min(100%, 64rem);
+  margin-top: 2rem;
   margin-inline: auto;
 }
 
 .project-detail-media-title {
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.85rem;
 }
 
 /* /////////////////////////////
@@ -767,6 +723,9 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .document-card {
   display: block;
   padding: 1rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--panel-border));
+  border-radius: var(--radius);
+  background: color-mix(in srgb, var(--panel-inner) 72%, transparent);
   color: var(--text);
   text-decoration: none;
 }
@@ -809,13 +768,6 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 .project-detail-title {
   font-family: var(--font-mono);
   color: var(--heading);
-}
-
-.project-detail-summary {
-  color: var(--copy-strong);
-  font-size: 1.04rem;
-  line-height: 1.76;
-  text-wrap: pretty;
 }
 
 .code-list {
@@ -1134,12 +1086,6 @@ select option {
 ///////////////////////////// */
 /* Block cardResponsive: Stacks card headers, facts, and sections on mobile screens. */
 @media (max-width: 767.98px) {
-  .portfolio-command-bar {
-    align-items: flex-start;
-    gap: 0.7rem;
-    padding: 0.8rem 0.9rem;
-  }
-
   .portfolio-card-body {
     padding: 1rem;
   }
@@ -1188,8 +1134,8 @@ select option {
   border-bottom: 1px solid var(--panel-border);
 }
 
+/* Block projectMediaFrame: Keeps project evidence aligned and predictable for screenshots and video. */
 .project-image-carousel {
-  --project-media-height: clamp(13.75rem, 32vw, 25rem);
   overflow: hidden;
   width: 100%;
   margin-inline: 0;
@@ -1211,6 +1157,10 @@ select option {
   cursor: zoom-in;
 }
 
+.project-image-carousel-trigger {
+  aspect-ratio: 16 / 9;
+}
+
 .project-image-carousel-trigger:focus-visible,
 .media-card-trigger:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
@@ -1220,7 +1170,8 @@ select option {
 .project-image-carousel-img {
   display: block;
   width: 100%;
-  height: var(--project-media-height);
+  height: 100%;
+  aspect-ratio: 16 / 9;
   object-fit: contain;
   background: var(--panel-inner);
   border-bottom: 1px solid var(--panel-border);
@@ -1314,7 +1265,21 @@ select option {
 
 .media-lightbox-toolbar {
   display: flex;
+  align-items: center;
+  gap: 0.75rem;
   justify-content: flex-end;
+}
+
+.media-lightbox-stop {
+  min-height: 2.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, var(--panel-border));
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  color: var(--heading);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 650;
 }
 
 .media-lightbox-close {
@@ -1346,11 +1311,14 @@ select option {
   transform: translate(-50%, -50%) rotate(-45deg);
 }
 
+.media-lightbox-stop:hover,
+.media-lightbox-stop:focus-visible,
 .media-lightbox-close:hover,
 .media-lightbox-close:focus-visible {
   background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated));
 }
 
+.media-lightbox-stop:focus-visible,
 .media-lightbox-close:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
   outline-offset: 3px;
@@ -1403,7 +1371,7 @@ select option {
 .project-image-carousel .carousel-control-prev,
 .project-image-carousel .carousel-control-next {
   position: absolute;
-  top: calc(var(--project-media-height) / 2);
+  top: 50%;
   bottom: auto;
   z-index: 2;
   display: flex;
@@ -1595,10 +1563,6 @@ select option {
 //// DETAIL WIDTH ///
 ///////////////////////////// */
 /* Block detailWidth: Limits long detail intros to a readable width. */
-.detail-summary-max {
-  max-width: 52.5rem;
-}
-
 /* /////////////////////////////
 //// ABOUT AVATAR ///
 ///////////////////////////// */

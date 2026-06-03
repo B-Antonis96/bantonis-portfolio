@@ -1,5 +1,3 @@
-import Link from 'next/link';
-
 import Experience from '@/components/pages/Experience';
 import SitePageShell from '@/components/SitePageShell';
 import { pageContent } from '@/data/site';
@@ -25,12 +23,8 @@ export default function ExperiencePage() {
       <Experience
         pageIntro
         heading={pageContent.experience.heading}
-        subheading={pageContent.experience.subheading}
-        headerBelow={(
-          <Link href="/" className="page-back-link">
-            {pageContent.experience.backHomeLabel}
-          </Link>
-        )}
+        backHref="/"
+        backLabel={pageContent.experience.backHomeLabel}
       />
     </SitePageShell>
   );

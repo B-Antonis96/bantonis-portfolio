@@ -1,9 +1,7 @@
-import Link from 'next/link';
 import Container from 'react-bootstrap/Container';
-import Row from 'react-bootstrap/Row';
-import Col from 'react-bootstrap/Col';
 import { notFound } from 'next/navigation';
 
+import PageHeader from '@/components/PageHeader';
 import ProjectDetailBody from '@/components/ProjectDetailBody';
 import SitePageShell from '@/components/SitePageShell';
 import { profile, projects } from '@/data/portfolio';
@@ -94,22 +92,13 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   return (
     <SitePageShell>
       <section className="section section-with-back-link">
-        <Container>
-          <div className="section-head-wrap portfolio-header">
-            <Row className="align-items-end g-3 mb-4">
-              <Col lg={9}>
-                <Link href="/projects" className="page-back-link mb-3">
-                  {projectDetail.backToProjectsLabel}
-                </Link>
-                <p className="portfolio-eyebrow mb-2">{projectDetail.eyebrow}</p>
-                <h1 className="fw-bold mb-2 project-detail-title">{project.title}</h1>
-                <p className="project-detail-summary detail-summary-max mb-0">
-                  {project.summary}
-                </p>
-              </Col>
-            </Row>
-          </div>
+        <PageHeader
+          title={project.title}
+          backHref={`/projects#project-${project.slug}`}
+          backLabel={projectDetail.backToProjectsLabel}
+        />
 
+        <Container>
           <ProjectDetailBody project={project} />
         </Container>
       </section>

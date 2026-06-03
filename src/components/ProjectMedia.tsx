@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Modal from 'react-bootstrap/Modal';
 
@@ -40,12 +40,32 @@ function MediaLightbox({
   fallbackAlt: string;
   onClose: () => void;
 }) {
+  const videoRef = useRef<HTMLVideoElement>(null);
   const mediaName = mediaItem ? getMediaName(mediaItem, fallbackAlt) : fallbackAlt;
+  const isVideo = mediaItem?.type === 'video';
+
+  // Method stopVideo: Pauses active video playback and returns it to the first frame.
+  function stopVideo() {
+    const video = videoRef.current;
+
+    if (!video) {
+      return;
+    }
+
+    video.pause();
+    video.currentTime = 0;
+  }
+
+  // Method closeLightbox: Stops video playback before closing the fullscreen modal.
+  function closeLightbox() {
+    stopVideo();
+    onClose();
+  }
 
   return (
     <Modal
       show={Boolean(mediaItem)}
-      onHide={onClose}
+      onHide={closeLightbox}
       fullscreen
       centered
       className="media-lightbox-modal"
@@ -56,11 +76,21 @@ function MediaLightbox({
           <h2 id="media-lightbox-title" className="visually-hidden">
             {mediaName}
           </h2>
+          {isVideo ? (
+            <button
+              type="button"
+              className="media-lightbox-stop"
+              aria-label={pageContent.projectDetail.stopMediaLabel}
+              onClick={stopVideo}
+            >
+              {pageContent.projectDetail.stopMediaLabel}
+            </button>
+          ) : null}
           <button
             type="button"
             className="media-lightbox-close"
             aria-label={pageContent.projectDetail.closeMediaLabel}
-            onClick={onClose}
+            onClick={closeLightbox}
           />
         </div>
 
@@ -77,7 +107,7 @@ function MediaLightbox({
           ) : null}
 
           {mediaItem?.type === 'video' ? (
-            <video className="media-lightbox-video" controls autoPlay>
+            <video ref={videoRef} className="media-lightbox-video" controls autoPlay>
               <source src={mediaItem.src} />
             </video>
           ) : null}

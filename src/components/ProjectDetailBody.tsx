@@ -37,9 +37,9 @@ function hasItems(items?: string[]) {
   return Boolean(items && items.length > 0);
 }
 
-// Method hasSectionContent: Keeps only sections with text or list content.
+// Method hasSectionContent: Keeps only titled sections with text or list content.
 function hasSectionContent(section: ProjectSection) {
-  return hasText(section.body) || hasItems(section.items);
+  return hasText(section.title) && (hasText(section.body) || hasItems(section.items));
 }
 
 /////////////////////////////////////
@@ -75,6 +75,11 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
       key: 'systemOverview',
       title: projectDetail.sectionLabels.systemOverview,
       items: project.systemOverview,
+    },
+    {
+      key: 'callout',
+      title: project.callout?.title ?? '',
+      body: project.callout?.body,
     },
   ].filter(hasSectionContent);
 

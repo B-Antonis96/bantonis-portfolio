@@ -73,7 +73,6 @@ export const footerContent = {
 // Block projectsBrowserContent: Labels and templates for project list cards.
 export const projectsBrowserContent = {
   defaultHeading: 'Achievements & Projects',
-  defaultSubheading: 'A selection of work, achievements, and technical case studies.',
   viewDetailsLabel: 'View details',
   goalLabel: 'Goal',
   planningLabel: 'Planning',
@@ -83,7 +82,6 @@ export const projectsBrowserContent = {
   timelineLabel: 'Timeline',
   mediaLabel: 'Media',
   noMediaLabel: 'No media',
-  eyebrow: 'Selected technical work',
   cardCommandTemplate: 'projects / {slug}'
 };
 
@@ -106,14 +104,10 @@ export const pageContent = {
     metadataTitle: 'Experience — Bryan Antonis',
     metadataDescription: 'A concise overview of work experience, roles, and deliveries.',
     heading: 'Experience',
-    subheading: 'Roles, responsibilities, and work deliveries presented in a concise format.',
     backHomeLabel: 'Back to home',
-    eyebrow: 'Professional profile',
-    cardCommandTemplate: 'experience / {slug}',
     educationHeading: 'Education',
     educationSubheading:
       'Bachelor Software Development background connected to a DevOps-oriented technical profile.',
-    educationCommandTemplate: 'education / {slug}',
     sectionLabels: {
       focus: 'Focus',
       competencies: 'Relevant competencies',
@@ -124,14 +118,13 @@ export const pageContent = {
     metadataTitle: 'Projects — Bryan Antonis',
     metadataDescription: 'Project case studies, media, and outcomes.',
     heading: 'Achievements & Projects',
-    subheading: 'Browse project case studies and selected technical work.',
     backHomeLabel: 'Back to home'
   },
   projectDetail: {
     backToProjectsLabel: 'Back to projects',
-    eyebrow: 'Project detail',
     sidebarLabel: 'Project supporting details',
     openMediaLabel: 'Open media fullscreen',
+    stopMediaLabel: 'Stop video',
     closeMediaLabel: 'Close media preview',
     sectionLabels: {
       context: 'Goal',

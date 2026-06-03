@@ -1,4 +1,3 @@
-import Link from 'next/link';
 import Projects from '@/components/pages/Projects';
 import SitePageShell from '@/components/SitePageShell';
 import { pageContent } from '@/data/site';
@@ -24,12 +23,8 @@ export default function ProjectsPage() {
       <Projects
         pageIntro
         heading={pageContent.projects.heading}
-        subheading={pageContent.projects.subheading}
-        headerBelow={
-          <Link href="/" className="page-back-link">
-            {pageContent.projects.backHomeLabel}
-          </Link>
-        }
+        backHref="/"
+        backLabel={pageContent.projects.backHomeLabel}
       />
     </SitePageShell>
   );

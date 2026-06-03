@@ -40,6 +40,12 @@ export type SocialItem = {
   href: string;
 };
 
+// Type ProjectCallout: Describes an optional freeform text block for project detail sidebars.
+export type ProjectCallout = {
+  title: string;
+  body: string;
+};
+
 // Type Project: Describes the full project case, including optional extension fields.
 export type Project = {
   slug: string;
@@ -56,6 +62,7 @@ export type Project = {
   results?: string[];
   evidence?: string[];
   systemOverview?: string[];
+  callout?: ProjectCallout;
   stack: string[];
   links: ExternalLink[];
   documents?: DocumentLink[];
@@ -372,6 +379,11 @@ export const projects: Project[] = [
       'Prometheus and Grafana for monitoring',
       'Automated backup validation workflows',
     ],
+    callout: {
+      title: 'Context',
+      body:
+        'The homelab is intentionally treated as a learning environment: changes can be tested, observed and repeated before similar patterns are used in more critical settings.',
+    },
     stack: ['Kubernetes', 'Argo CD', 'Prometheus', 'Grafana', 'Ansible'],
     links: [],
     media: [
@@ -425,6 +437,11 @@ export const projects: Project[] = [
       'Ansible orchestration for migration runs',
       'Structured logs and reporting output',
     ],
+    callout: {
+      title: 'Throwback',
+      body:
+        'This project reflects operational work where preparation, validation and clear fallback thinking mattered more than adding another one-off script.',
+    },
     stack: ['Ceph', 'Ansible', 'Python', 'Linux'],
     links: [],
     media: [

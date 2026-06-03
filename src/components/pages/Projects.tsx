@@ -4,6 +4,7 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 
+import PageHeader from '@/components/PageHeader';
 import TagChip from '@/components/TagChip';
 import { projectsBrowserContent } from '@/data/site';
 import { projects } from '@/data/portfolio';
@@ -15,8 +16,8 @@ import { projects } from '@/data/portfolio';
 // Type ProjectsProps: Makes the project list usable as a homepage section and standalone page.
 type ProjectsProps = {
   heading?: string;
-  subheading?: string;
-  headerBelow?: React.ReactNode;
+  backHref?: string;
+  backLabel?: string;
   pageIntro?: boolean;
 };
 
@@ -55,45 +56,43 @@ function ProjectCardSection({ title, items }: ProjectCardSectionProps) {
 // Component Projects: Renders all project cards with metadata, summary, and actions.
 export default function Projects({
   heading = projectsBrowserContent.defaultHeading,
-  subheading = projectsBrowserContent.defaultSubheading,
-  headerBelow,
+  backHref,
+  backLabel,
   pageIntro = false,
 }: ProjectsProps) {
   return (
     <section id="projects" className={pageIntro ? 'section section-with-back-link' : 'section'}>
-      <Container>
-        <div className="section-head-wrap portfolio-header">
-          <Row className="align-items-end g-3 mb-4">
-            <Col lg={9}>
-              {headerBelow ? <div className="mb-3">{headerBelow}</div> : null}
-              <p className="portfolio-eyebrow mb-2">{projectsBrowserContent.eyebrow}</p>
-              <h2 className={pageIntro ? 'fw-bold mb-2 project-detail-title' : 'fw-bold mb-1'}>
-                {heading}
-              </h2>
-              <p
-                className={pageIntro
-                  ? 'project-detail-summary detail-summary-max mb-0'
-                  : 'section-copy section-copy-compact mb-0'}
-              >
-                {subheading}
-              </p>
-            </Col>
-          </Row>
-        </div>
+      {pageIntro ? (
+        <PageHeader title={heading} backHref={backHref} backLabel={backLabel} />
+      ) : (
+        <Container>
+          <div className="section-head-wrap portfolio-header">
+            <Row className="align-items-end g-3 mb-4">
+              <Col lg={9}>
+                <h2 className="fw-bold mb-1">{heading}</h2>
+              </Col>
+            </Row>
+          </div>
+        </Container>
+      )}
 
+      <Container>
         <div className="portfolio-list">
           {projects.map((project) => (
-            <article key={project.slug} className="portfolio-list-item">
+            <article
+              key={project.slug}
+              id={`project-${project.slug}`}
+              className="portfolio-list-item"
+            >
               <div className="glass portfolio-card project-card d-flex flex-column">
-                <div className="portfolio-command-bar">
-                  <p className="portfolio-command mb-0">
-                    {projectsBrowserContent.cardCommandTemplate.replace('{slug}', project.slug)}
-                  </p>
-                </div>
-
                 <div className="portfolio-card-body d-flex flex-column flex-grow-1">
                   <div className="portfolio-card-top">
-                    <h3 className="portfolio-title">{project.title}</h3>
+                    <div>
+                      <p className="portfolio-kicker mb-1">
+                        {projectsBrowserContent.cardCommandTemplate.replace('{slug}', project.slug)}
+                      </p>
+                      <h3 className="portfolio-title">{project.title}</h3>
+                    </div>
                     <div className="portfolio-meta-cluster">
                       {project.tags.map((tag) => (
                         <TagChip key={tag}>{tag}</TagChip>
