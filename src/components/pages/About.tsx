@@ -31,10 +31,10 @@ export default function About() {
                 className="glass about-avatar-frame d-inline-flex align-items-center justify-content-center"
               >
                 <Image
-                  src="/avatar.png"
+                  src={about.image.src}
                   alt={`${profile.name} ${about.photoAltSuffix}`}
-                  width={220}
-                  height={220}
+                  width={about.image.width}
+                  height={about.image.height}
                   className="about-avatar-image"
                 />
               </div>

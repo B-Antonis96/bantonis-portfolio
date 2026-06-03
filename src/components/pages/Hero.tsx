@@ -35,10 +35,10 @@ export default function Hero() {
             <Col lg={5} xl={4} className="d-flex justify-content-center justify-content-lg-end">
               <div className="hero-avatar-frame">
                 <Image
-                  src="/avatar.png"
+                  src={hero.image.src}
                   alt={`${profile.name} ${hero.photoAltSuffix}`}
-                  width={320}
-                  height={320}
+                  width={hero.image.width}
+                  height={hero.image.height}
                   priority
                   className="hero-avatar-image"
                 />

@@ -93,6 +93,11 @@ export const homeContent = {
     title: 'Software development portfolio with a DevOps engineering profile.',
     purpose:
       'This portfolio presents my profile, professional experience, internship case study, education, and selected technical projects for external reviewers.',
+    image: {
+      src: '/bryan.png',
+      width: 2116,
+      height: 2172,
+    },
     primaryCtaLabel: 'View projects',
     secondaryCtaLabel: 'View internship',
     aboutCtaLabel: 'cat about.md',
@@ -108,6 +113,11 @@ export const homeContent = {
     heading: 'About Me',
     intro:
       'I am a bachelor student in Software Development with professional experience as a DevOps Engineer.',
+    image: {
+      src: '/avatar.png',
+      width: 750,
+      height: 750,
+    },
     paragraphs: [
       'My technical profile combines application development, automation, infrastructure, CI/CD, Linux, observability, and clear technical documentation.',
       'I prefer practical systems that are maintainable, repeatable, and easy to hand over. This portfolio brings together my internship case study, work experience, education, and selected technical projects as evidence of my bachelor-level IT competences.',
