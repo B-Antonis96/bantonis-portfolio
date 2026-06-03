@@ -69,7 +69,6 @@ export default function Internship() {
             </Col>
           </Row>
         </div>
-
         <div>
           <DetailPanel
             title={sectionLabels.documents}
@@ -79,7 +78,6 @@ export default function Internship() {
             <DocumentList documents={internship.documents} />
           </DetailPanel>
         </div>
-
         <div className="glass portfolio-card internship-overview-card mb-4">
           <div className="portfolio-command-bar">
             <p className="portfolio-command mb-0">{internship.commands.overview}</p>
