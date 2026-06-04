@@ -5,6 +5,7 @@ import DocumentList from '@/components/DocumentList';
 import PageHeader from '@/components/PageHeader';
 import TagChip from '@/components/TagChip';
 import { internshipCaseStudy } from '@/data/internship';
+import type { ContentListVariant } from '@/types/content';
 
 ///////////////////////////
 //// INTERNSHIP TYPES ///
@@ -15,6 +16,7 @@ type InternshipPanel = {
   title: string;
   body?: string;
   items?: string[];
+  listVariant?: ContentListVariant;
 };
 
 ////////////////////////////
@@ -36,6 +38,7 @@ export default function Internship() {
       title: assignmentSection.title,
       body: assignmentSection.body,
       items: assignmentSection.items,
+      listVariant: 'plain',
     },
     {
       title: resultsSection.title,
@@ -53,6 +56,7 @@ export default function Internship() {
     {
       title: sectionLabels.context,
       items: internship.context,
+      listVariant: 'plain',
     },
     {
       title: sectionLabels.contribution,
@@ -61,6 +65,7 @@ export default function Internship() {
     {
       title: sectionLabels.learning,
       items: internship.learning,
+      listVariant: 'plain',
     },
   ];
 
@@ -99,6 +104,7 @@ export default function Internship() {
                     title={panel.title}
                     body={panel.body}
                     items={panel.items}
+                    listVariant={panel.listVariant}
                   />
                 ))}
               </div>
@@ -108,6 +114,7 @@ export default function Internship() {
                     key={panel.title}
                     title={panel.title}
                     items={panel.items}
+                    listVariant={panel.listVariant}
                   />
                 ))}
               </div>

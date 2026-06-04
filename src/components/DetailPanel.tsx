@@ -1,3 +1,6 @@
+import CodeList from '@/components/CodeList';
+import type { ContentListVariant } from '@/types/content';
+
 ////////////////////////////
 //// DETAIL PANEL TYPES ///
 ////////////////////////////
@@ -9,6 +12,7 @@ type DetailPanelProps = {
   items?: string[];
   children?: React.ReactNode;
   className?: string;
+  listVariant?: ContentListVariant;
 };
 
 ///////////////////////////////
@@ -22,6 +26,7 @@ export default function DetailPanel({
   items,
   children,
   className,
+  listVariant = 'terminal',
 }: DetailPanelProps) {
   // Block panelClassName: Adds optional layout classes without losing the default panel style.
   return (
@@ -30,11 +35,11 @@ export default function DetailPanel({
         <h2 className="portfolio-panel-title panel-title">{title}</h2>
         {body ? <p className="section-copy mb-0">{body}</p> : null}
         {items && items.length > 0 ? (
-          <ul className={`code-list mb-0${body ? ' mt-3' : ''}`}>
-            {items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
+          <CodeList
+            items={items}
+            variant={listVariant}
+            className={`mb-0${body ? ' mt-3' : ''}`}
+          />
         ) : null}
         {children ? <div className={body || items?.length ? 'mt-3' : undefined}>{children}</div> : null}
       </div>

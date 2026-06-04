@@ -28,9 +28,9 @@ export const navigationContent = {
   links: [
     { href: '/', label: 'Home' },
     { href: '/#about', label: 'About' },
-    { href: '/experience', label: 'Experience' },
-    { href: '/projects', label: 'Projects' },
-    { href: '/internship', label: 'Internship' }
+    { href: '/experience/', label: 'Experience' },
+    { href: '/projects/', label: 'Projects' },
+    { href: '/internship/', label: 'Internship' }
   ],
 };
 
@@ -124,14 +124,23 @@ export const pageContent = {
     backToProjectsLabel: 'Back to projects',
     sidebarLabel: 'Project supporting details',
     openMediaLabel: 'Open media fullscreen',
+    previousMediaLabel: 'Previous image',
+    nextMediaLabel: 'Next image',
     stopMediaLabel: 'Stop video',
     closeMediaLabel: 'Close media preview',
     sectionLabels: {
-      context: 'Goal',
-      approach: 'Planning',
+      summary: 'Summary',
+      goal: 'Goal',
+      planning: 'Planning',
       results: 'Results',
-      media: 'Media',
-      systemOverview: 'Overview'
+      overview: 'Overview',
+      contribution: 'Contribution',
+      teamContext: 'Team context',
+      evidence: 'Evidence',
+      stack: 'Technology stack',
+      tags: 'Tags',
+      documents: 'Documents',
+      media: 'Media'
     },
   },
 };

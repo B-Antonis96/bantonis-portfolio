@@ -33,16 +33,23 @@ function getMediaName(mediaItem: MediaItem, fallback: string) {
 // Component MediaLightbox: Shows an image, video, or embed fullscreen inside a modal.
 function MediaLightbox({
   mediaItem,
+  imageMedia,
   fallbackAlt,
+  onPreviousImage,
+  onNextImage,
   onClose,
 }: {
   mediaItem: MediaItem | null;
+  imageMedia: MediaItem[];
   fallbackAlt: string;
+  onPreviousImage: () => void;
+  onNextImage: () => void;
   onClose: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const mediaName = mediaItem ? getMediaName(mediaItem, fallbackAlt) : fallbackAlt;
   const isVideo = mediaItem?.type === 'video';
+  const showImageControls = mediaItem?.type === 'image' && imageMedia.length > 1;
 
   // Method stopVideo: Pauses active video playback and returns it to the first frame.
   function stopVideo() {
@@ -95,6 +102,17 @@ function MediaLightbox({
         </div>
 
         <div className="media-lightbox-content">
+          {showImageControls ? (
+            <button
+              type="button"
+              className="media-lightbox-nav media-lightbox-nav-prev"
+              aria-label={pageContent.projectDetail.previousMediaLabel}
+              onClick={onPreviousImage}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ) : null}
+
           {mediaItem?.type === 'image' ? (
             <Image
               src={mediaItem.src}
@@ -122,6 +140,17 @@ function MediaLightbox({
               />
             </div>
           ) : null}
+
+          {showImageControls ? (
+            <button
+              type="button"
+              className="media-lightbox-nav media-lightbox-nav-next"
+              aria-label={pageContent.projectDetail.nextMediaLabel}
+              onClick={onNextImage}
+            >
+              <span aria-hidden="true" />
+            </button>
+          ) : null}
         </div>
 
         {mediaItem?.caption ? (
@@ -148,6 +177,19 @@ export default function ProjectMedia({ project }: ProjectMediaProps) {
   // Block emptyMedia: Hides the full media section when there is nothing to show.
   if (media.length === 0) {
     return null;
+  }
+
+  // Method openAdjacentImage: Moves fullscreen image navigation through the carousel image set.
+  function openAdjacentImage(direction: -1 | 1) {
+    if (!activeMedia || activeMedia.type !== 'image' || imageMedia.length < 2) {
+      return;
+    }
+
+    const currentIndex = imageMedia.findIndex((mediaItem) => mediaItem.src === activeMedia.src);
+    const normalizedIndex = currentIndex >= 0 ? currentIndex : 0;
+    const nextIndex = (normalizedIndex + direction + imageMedia.length) % imageMedia.length;
+
+    setActiveMedia(imageMedia[nextIndex]);
   }
 
   return (
@@ -210,7 +252,10 @@ export default function ProjectMedia({ project }: ProjectMediaProps) {
 
       <MediaLightbox
         mediaItem={activeMedia}
+        imageMedia={imageMedia}
         fallbackAlt={project.title}
+        onPreviousImage={() => openAdjacentImage(-1)}
+        onNextImage={() => openAdjacentImage(1)}
         onClose={() => setActiveMedia(null)}
       />
     </section>

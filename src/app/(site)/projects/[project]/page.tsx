@@ -94,7 +94,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <section className="section section-with-back-link">
         <PageHeader
           title={project.title}
-          backHref={`/projects#project-${project.slug}`}
+          backHref={`/projects/#project-${project.slug}`}
           backLabel={projectDetail.backToProjectsLabel}
         />
 

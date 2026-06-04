@@ -4,10 +4,12 @@ import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 import Button from 'react-bootstrap/Button';
 
+import CodeList from '@/components/CodeList';
 import PageHeader from '@/components/PageHeader';
 import TagChip from '@/components/TagChip';
 import { projectsBrowserContent } from '@/data/site';
 import { projects } from '@/data/portfolio';
+import type { ContentListVariant } from '@/types/content';
 
 ///////////////////////
 //// PROJECTS TYPES ///
@@ -25,6 +27,7 @@ type ProjectsProps = {
 type ProjectCardSectionProps = {
   title: string;
   items?: string[];
+  listVariant?: ContentListVariant;
 };
 
 ///////////////////////////////////
@@ -32,21 +35,37 @@ type ProjectCardSectionProps = {
 ///////////////////////////////////
 
 // Component ProjectCardSection: Shows at most two list items per card section.
-function ProjectCardSection({ title, items }: ProjectCardSectionProps) {
-  if (!items || items.length === 0) {
+function ProjectCardSection({
+  title,
+  items,
+  listVariant = 'terminal',
+}: ProjectCardSectionProps) {
+  const visibleItems = items?.filter((item) => hasText(item)) ?? [];
+
+  if (visibleItems.length === 0) {
     return null;
   }
 
   return (
     <section className="portfolio-inner-panel project-card-section h-100">
       <h4 className="portfolio-panel-title panel-title">{title}</h4>
-      <ul className="code-list mb-0">
-        {items.slice(0, 2).map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <CodeList items={visibleItems} variant={listVariant} limit={2} className="mb-0" />
     </section>
   );
+}
+
+///////////////////////
+//// PROJECT HELPERS ///
+///////////////////////
+
+// Method hasText: Checks whether optional text contains visible content.
+function hasText(value?: string) {
+  return Boolean(value?.trim());
+}
+
+// Method hasItems: Checks whether an optional list contains visible content.
+function hasItems(items?: string[]) {
+  return Boolean(items?.some((item) => hasText(item)));
 }
 
 ///////////////////////////
@@ -95,32 +114,41 @@ export default function Projects({
                         <h3 className="portfolio-title">{project.title}</h3>
                       </div>
                       <p className="section-copy portfolio-summary">{project.summary}</p>
-                      <dl className="project-card-facts">
-                        <div>
-                          <dt>{projectsBrowserContent.roleLabel}</dt>
-                          <dd>{project.role}</dd>
-                        </div>
-                        <div>
-                          <dt>{projectsBrowserContent.timelineLabel}</dt>
-                          <dd>{project.timeline}</dd>
-                        </div>
-                      </dl>
+                      {hasText(project.role) || hasText(project.timeline) ? (
+                        <dl className="project-card-facts">
+                          {hasText(project.role) ? (
+                            <div>
+                              <dt>{projectsBrowserContent.roleLabel}</dt>
+                              <dd>{project.role}</dd>
+                            </div>
+                          ) : null}
+                          {hasText(project.timeline) ? (
+                            <div>
+                              <dt>{projectsBrowserContent.timelineLabel}</dt>
+                              <dd>{project.timeline}</dd>
+                            </div>
+                          ) : null}
+                        </dl>
+                      ) : null}
                     </div>
-                    <div className="portfolio-meta-cluster">
-                      {project.tags.map((tag) => (
-                        <TagChip key={tag}>{tag}</TagChip>
-                      ))}
-                    </div>
+                    {hasItems(project.tags) ? (
+                      <div className="portfolio-meta-cluster">
+                        {project.tags?.filter((tag) => hasText(tag)).map((tag) => (
+                          <TagChip key={tag}>{tag}</TagChip>
+                        ))}
+                      </div>
+                    ) : null}
                   </div>
 
                   <div className="project-card-section-grid">
                     <ProjectCardSection
                       title={projectsBrowserContent.goalLabel}
-                      items={project.context}
+                      items={project.goal}
+                      listVariant="plain"
                     />
                     <ProjectCardSection
                       title={projectsBrowserContent.planningLabel}
-                      items={project.approach}
+                      items={project.planning}
                     />
                     <ProjectCardSection
                       title={projectsBrowserContent.resultsLabel}
@@ -128,26 +156,29 @@ export default function Projects({
                     />
                     <ProjectCardSection
                       title={projectsBrowserContent.overviewLabel}
-                      items={project.systemOverview}
+                      items={project.overview}
+                      listVariant="plain"
                     />
                   </div>
 
                   <div className="project-card-actions">
-                    <Link href={`/projects/${project.slug}`} className="btn btn-primary btn-sm">
+                    <Link href={`/projects/${project.slug}/`} className="btn btn-primary btn-sm">
                       {projectsBrowserContent.viewDetailsLabel}
                     </Link>
-                    {project.links.map((link) => (
-                      <Button
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        size="sm"
-                        variant="outline-light"
-                      >
-                        {link.label}
-                      </Button>
-                    ))}
+                    {project.links
+                      ?.filter((link) => hasText(link.label) && hasText(link.href))
+                      .map((link) => (
+                        <Button
+                          key={link.href}
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          size="sm"
+                          variant="outline-light"
+                        >
+                          {link.label}
+                        </Button>
+                      ))}
                   </div>
                 </div>
               </div>

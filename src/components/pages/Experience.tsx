@@ -2,10 +2,12 @@ import Container from 'react-bootstrap/Container';
 import Row from 'react-bootstrap/Row';
 import Col from 'react-bootstrap/Col';
 
+import CodeList from '@/components/CodeList';
 import PageHeader from '@/components/PageHeader';
 import TagChip from '@/components/TagChip';
 import { education, experience, homeContent } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
+import type { ContentListVariant } from '@/types/content';
 
 ///////////////////////////
 //// EXPERIENCE TYPES ///
@@ -24,6 +26,7 @@ type ExperienceProps = {
 type PanelSection = {
   label: string;
   items: string[];
+  listVariant?: ContentListVariant;
 };
 
 ////////////////////////////////
@@ -39,11 +42,7 @@ function ExperiencePanel({ section }: { section: PanelSection }) {
   return (
     <div className="portfolio-inner-panel h-100">
       <h4 className="portfolio-panel-title panel-title">{section.label}</h4>
-      <ul className="code-list mb-0">
-        {section.items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
+      <CodeList items={section.items} variant={section.listVariant} className="mb-0" />
     </div>
   );
 }
@@ -186,6 +185,7 @@ export default function Experience({
                           section={{
                             label: experienceContent.sectionLabels.focus,
                             items: [item.focus],
+                            listVariant: 'plain',
                           }}
                         />
                       </Col>

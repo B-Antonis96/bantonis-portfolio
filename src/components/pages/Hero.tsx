@@ -28,10 +28,10 @@ export default function Hero() {
                 <p className="section-copy mb-4">{hero.purpose}</p>
 
                 <div className="d-flex flex-wrap gap-2">
-                  <Link href="/projects" className="btn btn-primary">
+                  <Link href="/projects/" className="btn btn-primary">
                     {hero.primaryCtaLabel}
                   </Link>
-                  <Link href="/internship" className="btn btn-outline-light">
+                  <Link href="/internship/" className="btn btn-outline-light">
                     {hero.secondaryCtaLabel}
                   </Link>
                 </div>
