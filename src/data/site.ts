@@ -63,7 +63,7 @@ export const cookieNoticeContent = {
 
 // Block footerContent: Short footer copy shown next to the year.
 export const footerContent = {
-  builtWithLabel: 'Built with Next.js + React-Bootstrap'
+  builtWithLabel: 'Built with Next.js + React-Bootstrap + AI assistance for styling and insight'
 };
 
 /////////////////////////////////

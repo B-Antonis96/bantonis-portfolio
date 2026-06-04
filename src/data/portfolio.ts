@@ -156,7 +156,7 @@ export const homeContent = {
     },
     paragraphs: [
       'My technical profile combines application development, automation, infrastructure, CI/CD, Linux, observability, and clear technical documentation.',
-      'I prefer practical systems that are maintainable, repeatable, and easy to hand over. This portfolio brings together my internship case study, work experience, education, and selected technical projects as evidence of my bachelor-level IT competences.',
+      'I prefer practical systems that are maintainable, repeatable, and easy to hand over. This portfolio brings together my internship case study, work experience, education and selected technical projects.',
     ],
     photoAltSuffix: 'profile photo',
     cv: {
@@ -179,7 +179,7 @@ export const profile: Profile = {
   name: 'Bryan Antonis',
   role: 'DevOps Engineer / Software Development Student',
   location: 'Belgium',
-  email: 'bryan.antonis96@gmail.com',
+  email: 'bryan-antonis@hotmail.com',
   github: 'https://github.com/B-Antonis96',
   linkedin: 'https://linkedin.com/in/bryan-antonis',
   tagline:
@@ -227,8 +227,8 @@ export const skills = [
   'Kubernetes / OpenShift',
   'CI/CD',
   'Linux / Networking',
-  'IaC (Ansible, Terraform)',
-  'Observability (Prometheus, Grafana)',
+  'IaC (Ansible)',
+  'Observability (Grafana)',
   'Python / Scripting',
 ];
 
@@ -428,8 +428,8 @@ export const projects: Project[] = [
     tags: ['IoT', 'CircuitPython', 'Raspberry Pi Pico', 'Sensors'],
     goal: [
       'Build a working breadboard setup around a Raspberry Pi Pico using sensors, LEDs, analog input, and digital output.',
-      'Read a potentiometer through an MCP3008 analog-to-digital converter and use the value to control LED intensity.',
-      'Measure distance with an HC-SR04 sonar module and visualize distance ranges through an RGB LED.',
+      'Read a potentiometer through analog-to-digital converter and use the value to control LED intensity.',
+      'Measure distance with a sonar module and visualize distance ranges through an LED.',
     ],
     contribution: [
       'Designed and wired the breadboard setup with the Raspberry Pi Pico, MCP3008, potentiometer, LEDs, resistors, RGB LED, and HC-SR04 sonar sensor.',
