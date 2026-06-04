@@ -389,7 +389,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .portfolio-card-intro {
   display: grid;
-  grid-template-columns: minmax(0, 68ch) minmax(14rem, auto);
+  grid-template-columns: minmax(0, 1fr) minmax(12rem, max-content);
   gap: 1rem 2rem;
   align-items: start;
 }
@@ -410,12 +410,12 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 }
 
 .portfolio-meta-cluster {
-  display: flex;
-  flex: 0 1 auto;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  display: grid;
+  grid-template-columns: repeat(2, max-content);
+  align-items: start;
+  justify-content: end;
   gap: 0.5rem;
-  min-width: min(100%, 17.5rem);
+  max-width: 100%;
 }
 
 .portfolio-card-intro .portfolio-meta-cluster {
@@ -424,7 +424,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 }
 
 .portfolio-summary {
-  max-width: 68ch;
+  max-width: 92ch;
   margin-bottom: 0;
   font-size: 0.98rem;
   line-height: 1.68;
@@ -674,7 +674,6 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 }
 
 .internship-focus-strip {
-  justify-content: flex-end;
   min-width: 0;
 }
 
@@ -727,6 +726,37 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 
 .project-detail-media-title {
   margin-bottom: 0.85rem;
+}
+
+.project-detail-layout {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.35rem, 3vw, 2rem);
+  border: 1px solid var(--panel-border);
+  border-radius: var(--radius);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--panel-strong) 92%, transparent),
+    color-mix(in srgb, var(--panel) 96%, transparent)
+  );
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+.project-detail-layout::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, transparent), transparent 34%),
+    linear-gradient(180deg, color-mix(in srgb, var(--panel-strong) 34%, transparent), transparent);
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.project-detail-layout > * {
+  position: relative;
+  z-index: 1;
 }
 
 /* /////////////////////////////
@@ -1096,7 +1126,7 @@ select option {
   .portfolio-card-intro .portfolio-meta-cluster,
   .internship-focus-strip {
     justify-self: start;
-    justify-content: flex-start;
+    justify-content: start;
   }
 
   .internship-documents-panel .d-grid {
@@ -1124,13 +1154,28 @@ select option {
   }
 
   .portfolio-meta-cluster {
-    justify-content: flex-start;
+    justify-content: start;
     min-width: 0;
+  }
+
+  .project-detail-layout {
+    padding: 1rem;
   }
 
   .project-card-facts,
   .project-card-section-grid {
     grid-template-columns: 1fr;
+  }
+}
+
+/* /////////////////////////////
+//// CARD RESPONSIVE ///
+///////////////////////////// */
+/* Block cardResponsive: Stacks card headers, facts, and sections on mobile screens. */
+@media (max-width: 575.98px) {
+  .portfolio-meta-cluster {
+    grid-template-columns: 1fr;
+    justify-items: start;
   }
 }
 

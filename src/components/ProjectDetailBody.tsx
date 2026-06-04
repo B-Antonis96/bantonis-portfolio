@@ -76,11 +76,6 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
       title: projectDetail.sectionLabels.systemOverview,
       items: project.systemOverview,
     },
-    {
-      key: 'callout',
-      title: project.callout?.title ?? '',
-      body: project.callout?.body,
-    },
   ].filter(hasSectionContent);
 
   return (

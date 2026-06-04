@@ -1,16 +1,26 @@
 node -v
 v24.13.0
 
-Project media video specs
-- Use MP4/H.264 as the default format for local project videos; WebM can be added as an optional secondary source if needed.
-- Keep project videos short: preferred 15-45 seconds, hard maximum 90 seconds.
-- Keep resolution at 1080p or lower; use 720p for UI walkthroughs when text remains readable.
-- Target bitrate: 2-5 Mbps for 1080p, 1-3 Mbps for 720p.
-- Keep individual video files under 25 MB where possible; hard maximum 50 MB for portfolio use.
-- Use muted preview thumbnails in cards and load video metadata only before the fullscreen/lightbox view opens.
-- Fullscreen playback should start within about 1 second on a normal broadband connection after metadata is available.
-- Avoid noticeable UI lag: opening or closing the media modal should stay under 100 ms of main-thread blocking.
-- Avoid autoplay with sound; videos may autoplay only in fullscreen when user action opened the media.
-- Provide native controls at minimum: play, pause, seek, volume/mute, fullscreen, and download only if the browser exposes it.
-- A separate stop button can be implemented as pause plus seek-to-start.
-- Prefer constant frame rate 30 fps; 60 fps only when motion clarity is necessary and file size remains within limits.
+
+Images
+- Format: WebP preferred, PNG/JPG allowed.
+- Max resolution: 1920px wide.
+- Preferred resolution: 1280–1600px wide.
+- Max file size: 2 MB per image.
+- Preferred file size: < 1 MB.
+- Aspect ratio: 16:9 preferred.
+- Use alt text for every image.
+- Use sanitized screenshots only.
+
+Videos
+- Format: MP4/H.264 preferred, WebM optional.
+- Duration: 15–45 seconds preferred, 90 seconds max.
+- Resolution: 1080p max, 720p preferred for UI walkthroughs.
+- Bitrate: 1080p 2–5 Mbps, 720p 1–3 Mbps.
+- File size: < 25 MB preferred, 50 MB max.
+- Frame rate: 30 fps preferred, 60 fps only if needed.
+- Audio: muted/no audio preferred.
+- Autoplay: only after user action.
+- Controls: play, pause, seek, mute/volume, fullscreen.
+- Loading: metadata only before fullscreen/lightbox.
+- Modal performance: open/close without noticeable UI lag.
