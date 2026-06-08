@@ -149,9 +149,9 @@ export const homeContent = {
     purpose:
       'This portfolio brings together my internship, work experience, education and selected projects. I followed my Bachelor Software Development through a work-study trajectory while working as a DevOps Engineer at Imas NV.',
     image: {
-      src: '/bryan.png',
-      width: 2116,
-      height: 2172,
+      src: '/bryan.webp',
+      width: 1169,
+      height: 1200,
     },
     primaryCtaLabel: 'View internship',
     primaryCtaHref: '/internship/',
@@ -171,8 +171,8 @@ export const homeContent = {
     intro:
       'I am a Software Development bachelor student and DevOps Engineer at Imas NV.',
     image: {
-      src: '/avatar.png',
-      width: 750,
+      src: '/avatar.webp',
+      width: 630,
       height: 750,
     },
     paragraphs: [
@@ -432,7 +432,7 @@ export const projects: Project[] = [
     results: [
       'Desktop utility for extracting true attachments from single .MSG files or folders.',
       'Predictable output folders under a user-selected base directory.',
-      'More portable than the earlier PowerShell script on the newer Windows setup.',
+      'Working Windows version now used on my friend\'s laptop, where the earlier PowerShell script was no longer reliable.',
     ],
     overview: [
       'JavaFX app with drag-and-drop and file chooser input.',
@@ -456,18 +456,25 @@ export const projects: Project[] = [
     media: [
       {
         type: 'image',
-        src: '/projects/email-extractor/app-icon.png',
+        src: '/projects/email-extractor/app-icon.webp',
         alt: 'Icon of the Email MSG Attachment Extractor JavaFX application',
         caption:
-          'Icon for the Email MSG Attachment Extractor on macOS.',
+          'Application icon for the Email MSG Attachment Extractor.',
       },
       {
         type: 'image',
-        src: '/projects/email-extractor/app-window-mac.png',
+        src: '/projects/email-extractor/app-window-mac.webp',
         alt: 'Email MSG extractor app window on macOS',
         caption:
           'Screenshot of the Email MSG Attachment Extractor application on macOS, showing the JavaFX interface with drag-and-drop functionality.',
-      }
+      },
+      {
+        type: 'image',
+        src: '/projects/email-extractor/app-window-windows.webp',
+        alt: 'Email MSG extractor app window on Windows',
+        caption:
+          'Windows version running on my friend\'s laptop, with drag-and-drop input and a selected work folder.',
+      },
     ],
     codeExamples: [
       {
@@ -554,14 +561,14 @@ export const projects: Project[] = [
     media: [
       {
         type: 'image',
-        src: '/projects/ar-game/app-in-action.png',
+        src: '/projects/ar-game/app-in-action.webp',
         alt: 'AR bowling game app in action',
         caption:
           'Screenshot of the AR bowling application in use, showing the Flutter wrapper with the Unity-based AR gameplay.',
       },
       {
         type: 'image',
-        src: '/projects/ar-game/app-in-development.png',
+        src: '/projects/ar-game/app-in-development.webp',
         alt: 'AR bowling game app in development',
         caption:
           'Screenshot of the AR bowling application in development, showing Unity game studio with the bowling game scene and C# scripts for game logic.',
@@ -575,46 +582,54 @@ export const projects: Project[] = [
       },
     ],
   },
-    {
+  {
     slug: 'pico-door-alarm',
     title: 'Pico Door Alarm',
     summary:
-      'A working Pico 2 W door alarm with a magnetic switch, LED states, buzzer modes and Telegram notifications.',
+      'A Pico W/H door alarm prototype that evolved into a soldered, 3D-printed MicroPython build with Telegram alerts through the Home Telegram Bot REST API endpoint.',
     role: 'Embedded / Home Automation Developer',
-    timeline: 'Personal project',
-    tags: ['MicroPython', 'Pico 2 W', 'REST', 'IoT'],
+    timeline: 'September 2024 - May 2025',
+    tags: ['MicroPython', 'Pico W/H', 'REST', 'IoT'],
     goal: [
-      'Detect front door activity with a magnetic switch.',
-      'Give local feedback through LEDs and a buzzer.',
-      'Send alarm and safety messages through the Home Telegram Bot.',
+      'Detect door activity with a small embedded setup.',
+      'Give local visual and audio feedback for alarm and safety states.',
+      'Send selected alarm and safety messages through the Home Telegram Bot REST API endpoint.',
     ],
     contribution: [
-      'Built the Pico 2 W control logic for door detection, buttons, LEDs and buzzer behavior.',
-      'Implemented sleep, silent, safety and alarm modes.',
-      'Connected the alarm to my internal notification API over WiFi.',
+      'Built the Pico W/H control logic for sensor input, local indicators, buzzer behavior and mode handling.',
+      'Implemented alarm, muted and safety-oriented states without exposing the full operational sequence publicly.',
+      'Connected the device to the Home Telegram Bot REST API endpoint over WiFi.',
     ],
     planning: [
-      'Used a safety button for a 20-second no-detection window.',
-      'Kept silent mode separate from sleep mode so alerts can continue without buzzer sound.',
-      'Used LED states to show whether the alarm is active, safe, sleeping or triggered.',
+      'Built v1 around September 2024 as a rough breadboard proof of concept with distance-based detection and Telegram alerts.',
+      'Reworked v2 around November 2024 with a magnetic contact sensor and a soldered prototype board.',
+      'Moved from CircuitPython to MicroPython because the first version did not stay reliably connected on my Omada WiFi setup.',
+      'Designed a FreeCAD 3D-printed enclosure around December 2024 and refined the case and firmware by May 2025.',
     ],
     results: [
-      'Working front door alarm with stable WiFi notifications.',
-      'Safety mode can silence or temporarily disable active detection.',
+      'Working door alarm prototype with stable WiFi notifications through the Home Telegram Bot REST API endpoint.',
+      'Separate alarm and safety demonstrations can show the behaviour without revealing the full setup.',
       'Clear physical status feedback without needing to open an app.',
     ],
     overview: [
-      'Pico 2 W with WiFi and REST calls.',
-      'Magnetic switch, four buttons, three LEDs and buzzer.',
-      'Green for status, blue for safety and red for alarm.',
+      'Pico W/H firmware with WiFi and REST calls.',
+      'Magnetic contact input with local LED and buzzer feedback.',
+      'Home Telegram Bot integration for selected alert and safety messages.',
     ],
     evidence: [
-      'Implemented main control loop for door detection, modes, LEDs, buzzer and notifications.',
-      'Connected the device to the Home Telegram Bot through an internal REST notification flow.',
+      'Public code snippets show mode timing, feedback patterns and rate-limited REST notifications.',
+      'Photos show the evolution from breadboard prototype to soldered board, power board and 3D-printed enclosure.',
+      'Connected the device to the Home Telegram Bot REST API endpoint for selected alert delivery.',
     ],
+    customTextSection: {
+      title: 'Public demo scope',
+      body:
+        'The public portfolio omits source code, exact timing, wiring details and the complete operating sequence. It shows the concept through architecture-level notes and isolated media fragments, while deeper technical context is reserved for a private jury moment.',
+    },
     stack: [
-      'Raspberry Pi Pico 2 W',
+      'Raspberry Pi Pico W/H',
       'MicroPython',
+      'CircuitPython',
       'WiFi',
       'REST',
       'Magnetic Switch',
@@ -622,12 +637,96 @@ export const projects: Project[] = [
       'Buzzer',
       'Home Telegram Bot',
     ],
+    media: [
+      {
+        type: 'image',
+        src: '/projects/home-alarm/board_v1.webp',
+        alt: 'First Pico door alarm breadboard prototype',
+        caption:
+          'First breadboard prototype with Raspberry Pi Pico W/H, buzzer, LEDs and an early distance-sensor setup.',
+      },
+      {
+        type: 'image',
+        src: '/projects/home-alarm/board_v2.webp',
+        alt: 'Soldered Pico door alarm board with magnetic contact sensor',
+        caption:
+          'Second prototype on a soldered board, next to the magnetic contact sensor used for door state detection.',
+      },
+      {
+        type: 'image',
+        src: '/projects/home-alarm/board_v3_working_prototype_usb.webp',
+        alt: 'Working Pico door alarm prototype mounted near a door',
+        caption:
+          'Working USB-powered prototype mounted near the door, with local buttons, buzzer and LED feedback.',
+      },
+      {
+        type: 'image',
+        src: '/projects/home-alarm/board_v3_finalstate_power_tranformator.webp',
+        alt: 'Pico door alarm board with separate power supply board',
+        caption:
+          'Final electronics layout with a separate power board and the Pico control board before enclosure assembly.',
+      },
+      {
+        type: 'image',
+        src: '/projects/home-alarm/case_prototype_v3.webp',
+        alt: 'FreeCAD model of the Pico door alarm enclosure',
+        caption:
+          'FreeCAD enclosure design with space for the electronics, ventilation, cable routing and mounting points.',
+      },
+      {
+        type: 'image',
+        src: '/projects/home-alarm/v3_case_3dprinting.webp',
+        alt: '3D-printed Pico door alarm enclosure on a printer',
+        caption:
+          '3D-printed enclosure parts during production on a Creality printer.',
+      },
+      {
+        type: 'image',
+        src: '/projects/home-alarm/v3_finalstate_working.webp',
+        alt: 'Final mounted Pico door alarm with enclosure',
+        caption:
+          'Final mounted prototype with 3D-printed housing and visible control board beside the magnetic contact sensor.',
+      },
+      {
+        type: 'image',
+        src: '/projects/home-alarm/message_telegram_bot.webp',
+        alt: 'Telegram messages from the Pico door alarm',
+        caption:
+          'Telegram alert flow from the Home Telegram Bot, showing the door alarm message and the safety-mode acknowledgement.',
+      },
+    ],
+    codeExamples: [
+      {
+        title: 'Mode orchestration excerpt',
+        description:
+          'Public firmware excerpt showing how the alarm, safety and feedback modes are coordinated without exposing the complete operating sequence.',
+        fileName: 'main.py',
+        language: 'py',
+        sourcePath: 'home-alarm/main.py',
+      },
+      {
+        title: 'Timed mode helper',
+        description:
+          'Reusable MicroPython state helper for active and pending modes with tick-based timers.',
+        fileName: 'mode.py',
+        language: 'py',
+        sourcePath: 'home-alarm/mode.py',
+      },
+      {
+        title: 'WiFi and REST client',
+        description:
+          'Sanitized client code for WiFi connection, reconnect checks and rate-limited alert posts.',
+        fileName: 'connection.py',
+        language: 'py',
+        sourcePath: 'home-alarm/connection.py',
+      },
+    ],
   },
   {
     slug: 'home-telegram-bot',
     title: 'Home Telegram Bot',
     summary:
-      'A FastAPI and Telegram bot service on a Raspberry Pi 5 for internal home alerts and simple remote commands.',
+      'A FastAPI and Telegram bot service running in my homelab on a Raspberry Pi 5 for internal home alerts and simple remote commands.',
     role: 'Python / Home Automation Developer',
     timeline: 'Personal project',
     tags: ['Python', 'FastAPI', 'Telegram', 'Podman'],
@@ -640,12 +739,12 @@ export const projects: Project[] = [
       'Built FastAPI endpoints for messages, system messages and media uploads.',
       'Integrated Telegram bot commands and message forwarding.',
       'Added user and chat validation based on configured Telegram users.',
-      'Deployed the service on a Raspberry Pi 5 with Podman and systemd Quadlet.',
+      'Deployed the service on a Raspberry Pi 5 (NetBox) with Podman and systemd Quadlet.',
     ],
     planning: [
       'Started with the door alarm notification use case.',
       'Separated internal REST calls from public Telegram bot interaction.',
-      'Kept the service small so other scripts and devices can call it easily.',
+      'Kept the service small so other homelab scripts and devices can call it easily.',
     ],
     results: [
       'Working notification API used by the door alarm project.',
@@ -655,7 +754,7 @@ export const projects: Project[] = [
     overview: [
       'FastAPI service for internal message and media endpoints.',
       'Telegram bot polling for validated commands.',
-      'Runs as a Podman/systemd Quadlet service on a Raspberry Pi 5.',
+      'Runs as a Podman/systemd Quadlet service on a Raspberry Pi 5 inside the homelab.',
     ],
     evidence: [
       'FastAPI message and media endpoint code example.',
@@ -675,7 +774,7 @@ export const projects: Project[] = [
     media: [
       {
         type: 'image',
-        src: '/projects/home-telegram-bot/telegram-alert.png',
+        src: '/projects/home-telegram-bot/telegram-alert.webp',
         alt: 'Telegram alert sent by the Home Telegram Bot',
         caption:
           'Telegram alert generated from the /hi command.',
@@ -773,13 +872,13 @@ export const projects: Project[] = [
     media: [
       {
         type: 'image',
-        src: '/projects/iot-essentials/pico-breadboard.png',
+        src: '/projects/iot-essentials/pico-breadboard.webp',
         alt: 'Raspberry Pi Pico breadboard setup',
         caption: 'Breadboard setup with Raspberry Pi Pico, MCP3008, LEDs, RGB LED, potentiometer, and sonar sensor.',
       },
       {
         type: 'image',
-        src: '/projects/iot-essentials/circuit-diagram.png',
+        src: '/projects/iot-essentials/circuit-diagram.webp',
         alt: 'IoT Essentials circuit diagram',
         caption: 'Circuit and component diagram used to document the hardware setup.',
       },
@@ -835,35 +934,35 @@ export const projects: Project[] = [
     media: [
       {
         type: "image",
-        src: "/projects/actiemin/stock-management-dashboard.png",
+        src: "/projects/actiemin/stock-management-dashboard.webp",
         alt: "Power Apps stock management dashboard for the ActieMin project",
         caption:
           "Main stock management screen with product search, stock values, action selection, upload support and notes."
       },
       {
         type: "image",
-        src: "/projects/actiemin/reservation-screen-editor.png",
+        src: "/projects/actiemin/reservation-screen-editor.webp",
         alt: "Power Apps editor view of the ActieMin reservation screen",
         caption:
           "Reservation screen in the Power Apps editor with product lookup, reservation controls and the component tree."
       },
       {
         type: "image",
-        src: "/projects/actiemin/product-create-form.png",
+        src: "/projects/actiemin/product-create-form.webp",
         alt: "Power Apps form for creating a new ActieMin product",
         caption:
           "New product form for product name, promised stock and a supporting note."
       },
       {
         type: "image",
-        src: "/projects/actiemin/product-edit-form.png",
+        src: "/projects/actiemin/product-edit-form.webp",
         alt: "Power Apps form for editing an existing ActieMin product",
         caption:
           "Product edit form with product name, promised stock and active status."
       },
       {
         type: "image",
-        src: "/projects/actiemin/stock-action-selector.png",
+        src: "/projects/actiemin/stock-action-selector.webp",
         alt: "Power Apps dropdown with ActieMin stock action choices",
         caption:
           "Stock action selector with delivery, transfer and correction options."
@@ -898,6 +997,16 @@ export const projects: Project[] = [
       'Scheduled backups to a Synology DS423+ NAS during the day.',
       'Clear next step toward a single-node OKD setup when the added complexity becomes useful.',
     ],
+    overview: [
+      'Intel NUC 11 Extreme as the main bare-metal Linux host.',
+      'Synology DS423+ as a separate storage and backup target.',
+      'TP-Link Omada router and switching layer for the internal network setup.',
+    ],
+    evidence: [
+      'Photos of the physical server, NAS and network shelf.',
+      'Python backup scheduler with JSON configs, retention cleanup, NFS mount checks and dynamic schedule reloads.',
+      'Internal-only service approach with VPN access instead of public exposure.',
+    ],
     stack: [
       'Rocky Linux',
       'Podman',
@@ -910,25 +1019,43 @@ export const projects: Project[] = [
       'Ollama',
       'macvlan',
       'Synology NAS',
+      'TP-Link Omada',
     ],
     media: [
       {
         type: 'image',
-        src: '/projects/homelab/homelab_setup.png',
+        src: '/projects/homelab/homelab_setup.webp',
         alt: 'Physical homelab setup with Intel NUC and Synology NAS',
         caption: 'Physical homelab setup used for local services, experiments, and backups.',
       },
       {
         type: 'image',
-        src: '/projects/homelab/intel_nuc.png',
+        src: '/projects/homelab/intel_nuc.webp',
         alt: 'Intel NUC homelab server',
         caption: 'Intel NUC bare-metal server running Rocky Linux and Podman workloads.',
       },
       {
         type: 'image',
-        src: '/projects/homelab/synology_nas.png',
+        src: '/projects/homelab/network_setup.webp',
+        alt: 'TP-Link Omada router and switching setup for the homelab network',
+        caption:
+          'Network shelf with TP-Link Omada routing and switching, labelled cabling and uplinks for the local services.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/synology_nas.webp',
         alt: 'Synology NAS backup target',
         caption: 'Synology NAS used as a separate backup target for the homelab platform.',
+      },
+    ],
+    codeExamples: [
+      {
+        title: 'Backup scheduler service',
+        description:
+          'Python backup service using JSON configs, NFS mount validation, tar.gz archives, retention cleanup and dynamic schedule reloads.',
+        fileName: 'backupsystem.py',
+        language: 'py',
+        sourcePath: 'homelab/backupsystem.py',
       },
     ],
   },
