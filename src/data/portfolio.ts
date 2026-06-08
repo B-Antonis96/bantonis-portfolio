@@ -407,133 +407,47 @@ export const education: EducationItem[] = [
 // Block projects: Project cases that feed the project browser and detail pages.
 export const projects: Project[] = [
   {
-    slug: 'homelab-platform',
-    title: 'Homelab Platform',
-    summary:
-      'A personal homelab on an Intel NUC for self-hosted tools, backups, local services and infrastructure experiments.',
-    role: 'Owner / DevOps',
-    timeline: 'Personal project: 2023 — Ongoing',
-    tags: ['Podman', 'Linux', 'Self-hosting', 'Automation'],
-    goal: [
-      'Run self-hosted development tools and test workloads in a local environment.',
-      'Keep the setup maintainable with Rocky Linux on bare metal and Podman containers.',
-      'Integrate storage, DNS, VLANs and VPN access without exposing services publicly.',
-    ],
-    contribution: [
-      'Set up and maintained an Intel NUC 11 Extreme with Rocky Linux, 64 GB RAM, local storage and an RTX 2060.',
-      'Ran services such as GitLab, a wiki, Nexus, Ollama, databases and temporary test apps with Podman.',
-      'Automated backups and maintenance with systemd timers, rsync, Bash and Python.',
-    ],
-    planning: [
-      'Used Podman before adding orchestration, because Kubernetes/OKD is not needed for the current workload.',
-      'Used macvlan networking for services that need their own local IP.',
-      'Kept services internal-only and accessed remotely through VPN.',
-    ],
-    results: [
-      'Usable local environment for private tools, AI tests, backups and learning.',
-      'Scheduled backups to a Synology DS423+ NAS during the day.',
-      'Clear next step toward a single-node OKD setup when the added complexity becomes useful.',
-    ],
-    overview: [
-      'Intel NUC 11 Extreme as the main bare-metal Linux host.',
-      'Synology DS423+ as a separate storage and backup target.',
-      'TP-Link Omada router and switching layer for the internal network setup.',
-    ],
-    evidence: [
-      'Photos of the physical server, NAS and network shelf.',
-      'Python backup scheduler with JSON configs, retention cleanup, NFS mount checks and dynamic schedule reloads.',
-      'Internal-only service approach with VPN access instead of public exposure.',
-    ],
-    stack: [
-      'Rocky Linux',
-      'Podman',
-      'systemd',
-      'rsync',
-      'Bash',
-      'Python',
-      'GitLab',
-      'Nexus',
-      'Ollama',
-      'macvlan',
-      'Synology NAS',
-      'TP-Link Omada',
-    ],
-    media: [
-      {
-        type: 'image',
-        src: '/projects/homelab/homelab_setup.webp',
-        alt: 'Physical homelab setup with Intel NUC and Synology NAS',
-        caption: 'Physical homelab setup used for local services, experiments, and backups.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/intel_nuc.webp',
-        alt: 'Intel NUC homelab server',
-        caption: 'Intel NUC bare-metal server running Rocky Linux and Podman workloads.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/network_setup.webp',
-        alt: 'TP-Link Omada router and switching setup for the homelab network',
-        caption:
-          'Network shelf with TP-Link Omada routing and switching, labelled cabling and uplinks for the local services.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/synology_nas.webp',
-        alt: 'Synology NAS backup target',
-        caption: 'Synology NAS used as a separate backup target for the homelab platform.',
-      },
-    ],
-    codeExamples: [
-      {
-        title: 'Backup scheduler service',
-        description:
-          'Python backup service using JSON configs, NFS mount validation, tar.gz archives, retention cleanup and dynamic schedule reloads.',
-        fileName: 'backupsystem.py',
-        language: 'py',
-        sourcePath: 'homelab/backupsystem.py',
-      },
-    ],
-  },
-  {
     slug: "esf-plus-actiemin-realisation-phase",
     title: "ESF+ ActieMIN Power Apps",
     summary:
-      "A team realisation project for an ESF+ context, building Power Apps support for stock management, reservations and related workflows.",
-    role: "Team Member",
+      "A team realisation project for an ESF+ context, building Power Apps support for stock management, reservations, product handling and related SharePoint-based workflows.",
+    role: "Power Platform / Team Member",
     timeline: "Academic project: 2025 — 2026",
-    tags: ["ESF+", "Power Apps", "Power Platform", "SharePoint", "Team Project"],
+    tags: ["ESF+", "Power Apps", "Power Platform", "SharePoint", "Power Automate", "Team Project"],
     goal: [
-      "Translate process needs into simple digital support for stock and reservations.",
-      "Support volunteers and administrators with a low-code tool.",
-      "Keep the app understandable for non-technical users."
+      "Translate stock, product and reservation processes into simple digital support for volunteers and administrators.",
+      "Build a low-code solution that uses Power Apps, SharePoint and Power Platform components instead of a custom application.",
+      "Keep the application understandable for non-technical users while still supporting structured data handling, access control and handover."
     ],
     planning: [
-      "Split work across Power Apps screens, data handling, access and documentation.",
-      "Built and tested screens iteratively based on project needs.",
-      "Prepared app packages, flow exports and documentation for delivery."
+      "Split the work across Power Apps screens, SharePoint list structure, data handling, access setup and documentation.",
+      "Built and tested the screens iteratively based on the required stock, product and reservation workflows.",
+      "Prepared app packages, flow exports, SharePoint deliverables and user documentation for handover."
     ],
     results: [
-      "Delivered Power Apps screens for stock management, product lookup, stock updates and reservations.",
-      "Configured shared access for project roles and users.",
-      "Delivered supporting material through SharePoint."
+      "Delivered Power Apps screens for stock management, product lookup, product creation, stock updates and reservations.",
+      "Configured shared access for project roles and users through the Microsoft 365 and SharePoint environment.",
+      "Delivered supporting SharePoint material, including application packages, flow exports and administrator/user documentation."
     ],
     overview: [
       "The project supported an ESF+ initiative linked to food distribution and assistance for people in need.",
-      "Power Apps was used to support workflows without building a custom app from scratch.",
-      "The realisation phase translated the process design into usable screens and handover material."
+      "Power Apps was used to support the workflows without building a full custom application from scratch.",
+      "SharePoint lists and Power Platform components were used as the basis for storing, updating and sharing project data.",
+      "The realisation phase translated the process design into usable screens, structured data handling and handover material."
     ],
     contribution: [
-      "Helped build and validate Power Apps screens for stock and reservation flows.",
-      "Supported access setup and sharing of the applications with the correct groups.",
-      "Helped prepare SharePoint deliverables such as app packages, flow exports and documentation."
+      "Built and validated Power Apps screens for stock, product and reservation workflows.",
+      "Worked with SharePoint-based data structures used by the app for product, stock and reservation information.",
+      "Supported access setup and sharing of the applications with the correct project roles and user groups.",
+      "Helped verify input flows, screen behaviour and user-facing validations during testing.",
+      "Prepared delivery material such as app packages, flow exports and administrator/user documentation."
     ],
     teamContext:
-      "Team project during the ESF+ realisation phase. The team translated the process design into working Power Apps components and handover material.",
+      "Team project during the ESF+ realisation phase. The team translated the process design into working Power Apps components, SharePoint-backed data flows and handover material.",
     evidence: [
       "Screenshots of stock management, product management and reservation screens.",
-      "Power Apps editor screenshot showing the reservation screen structure.",
+      "Power Apps editor screenshot showing the reservation screen structure and component tree.",
+      "SharePoint-based delivery material including app packages, flow exports and documentation.",
       "Delivered administrator and user documentation."
     ],
     stack: [
@@ -541,7 +455,9 @@ export const projects: Project[] = [
       "Microsoft Power Platform",
       "Power Automate",
       "SharePoint",
-      "Microsoft 365"
+      "Microsoft 365",
+      "SharePoint Lists",
+      "Access Management"
     ],
     media: [
       {
@@ -902,37 +818,42 @@ export const projects: Project[] = [
       'A school team project: an AR bowling game in Unity, wrapped in Flutter, with a Spring backend for users, game sessions, scores and notifications.',
     role: 'Backend / Integration Developer',
     timeline: 'Academic project: 2024',
-    tags: ['Unity', 'Flutter', 'Spring Boot', 'AR'],
+    tags: ['Unity', 'Flutter', 'Spring Boot', 'AR', 'Integration'],
     goal: [
       'Build a playable AR bowling prototype for an arcade-style flow.',
-      'Connect Unity gameplay to a Flutter wrapper for login and app navigation.',
+      'Connect Unity gameplay to a Flutter wrapper for login, navigation and game flow.',
       'Store user, session and score data through Spring backend services.',
+      'Integrate the mobile frontend, Unity layer and backend APIs into one working prototype.',
     ],
     contribution: [
-      'Fixed backend integration and configuration issues around gateway routing, user/game endpoints, MongoDB configuration and Docker setup.',
-      'Worked on Flutter-Unity communication, including data passed back from Unity to the Flutter wrapper.',
-      'Helped stabilize the app during final testing by connecting the frontend, game layer and backend APIs.',
+      'Took responsibility for backend integration and configuration work across gateway routing, user/game endpoints, MongoDB configuration and Docker setup.',
+      'Worked on the Flutter-Unity communication layer, including data passed from Unity gameplay back to the Flutter wrapper.',
+      'Connected and tested the frontend, Unity gameplay and backend APIs during final integration.',
+      'Stabilized the app during final testing by resolving configuration, routing and communication issues between the different layers.',
     ],
     teamContext:
-      'Team project with one fellow student. My focus was integration work: backend fixes, deployment/configuration support and the Flutter-Unity connection.',
+      'Team project with one fellow student. My focus was integration work: backend connectivity, gateway and service configuration, Docker setup and the Flutter-Unity communication flow.',
     planning: [
       'Split the work into a Flutter/Unity frontend and Spring backend services.',
       'Used Unity and C# for gameplay, with Flutter handling the arcade-style app flow.',
       'Placed user, game data and notification services behind a Spring Cloud Gateway.',
+      'Validated the integration path between the Flutter wrapper, Unity gameplay and backend services during final testing.',
     ],
     results: [
       'Working AR bowling prototype running Unity gameplay through the Flutter app.',
       'Backend services for users, sessions, scores and notifications.',
+      'Configured gateway routing and service connectivity for the backend APIs.',
       'Practical experience integrating mobile, game and backend parts in a small team.',
     ],
     overview: [
       'Unity AR gameplay with C# scripts.',
-      'Flutter wrapper for user flow.',
+      'Flutter wrapper for login, navigation and app flow.',
       'Spring backend with API gateway, MySQL and MongoDB.',
+      'Docker-based setup for backend service configuration and local testing.',
     ],
     evidence: [
       'Frontend and backend repositories.',
-      'Commit history for integration, configuration and Flutter-Unity work.',
+      'Commit history for backend integration, configuration, Docker setup and Flutter-Unity communication.',
       'Screenshot and demo video of the prototype.',
     ],
     stack: [
@@ -988,7 +909,7 @@ export const projects: Project[] = [
     summary:
       'A school IoT assignment using a Raspberry Pi Pico, CircuitPython, analog input, PWM output, sonar measurement and RGB LED feedback.',
     role: 'Software Development Student',
-    timeline: 'Academic year: 2023 — 2024',
+    timeline: 'Academic year: 2024',
     tags: ['IoT', 'CircuitPython', 'Raspberry Pi Pico', 'Sensors'],
     goal: [
       'Build a breadboard setup with a Raspberry Pi Pico, sensors and LEDs.',
@@ -1058,4 +979,95 @@ export const projects: Project[] = [
         caption: 'Circuit and component diagram used to document the hardware setup.',
       },
     ],
-  },];
+  },
+    {
+    slug: 'homelab-platform',
+    title: 'Homelab Platform',
+    summary:
+      'A personal homelab on an Intel NUC for self-hosted tools, backups, local services and infrastructure experiments.',
+    role: 'Owner / DevOps',
+    timeline: 'Personal project: 2023 — Ongoing',
+    tags: ['Podman', 'Linux', 'Self-hosting', 'Automation'],
+    goal: [
+      'Run self-hosted development tools and test workloads in a local environment.',
+      'Keep the setup maintainable with Rocky Linux on bare metal and Podman containers.',
+      'Integrate storage, DNS, VLANs and VPN access without exposing services publicly.',
+    ],
+    contribution: [
+      'Set up and maintained an Intel NUC 11 Extreme with Rocky Linux, 64 GB RAM, local storage and an RTX 2060.',
+      'Ran services such as GitLab, a wiki, Nexus, Ollama, databases and temporary test apps with Podman.',
+      'Automated backups and maintenance with systemd timers, rsync, Bash and Python.',
+    ],
+    planning: [
+      'Used Podman before adding orchestration, because Kubernetes/OKD is not needed for the current workload.',
+      'Used macvlan networking for services that need their own local IP.',
+      'Kept services internal-only and accessed remotely through VPN.',
+    ],
+    results: [
+      'Usable local environment for private tools, AI tests, backups and learning.',
+      'Scheduled backups to a Synology DS423+ NAS during the day.',
+      'Clear next step toward a single-node OKD setup when the added complexity becomes useful.',
+    ],
+    overview: [
+      'Intel NUC 11 Extreme as the main bare-metal Linux host.',
+      'Synology DS423+ as a separate storage and backup target.',
+      'TP-Link Omada router and switching layer for the internal network setup.',
+    ],
+    evidence: [
+      'Photos of the physical server, NAS and network shelf.',
+      'Python backup scheduler with JSON configs, retention cleanup, NFS mount checks and dynamic schedule reloads.',
+      'Internal-only service approach with VPN access instead of public exposure.',
+    ],
+    stack: [
+      'Rocky Linux',
+      'Podman',
+      'systemd',
+      'rsync',
+      'Bash',
+      'Python',
+      'GitLab',
+      'Nexus',
+      'Ollama',
+      'macvlan',
+      'Synology NAS',
+      'TP-Link Omada',
+    ],
+    media: [
+      {
+        type: 'image',
+        src: '/projects/homelab/homelab_setup.webp',
+        alt: 'Physical homelab setup with Intel NUC and Synology NAS',
+        caption: 'Physical homelab setup used for local services, experiments, and backups.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/intel_nuc.webp',
+        alt: 'Intel NUC homelab server',
+        caption: 'Intel NUC bare-metal server running Rocky Linux and Podman workloads.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/network_setup.webp',
+        alt: 'TP-Link Omada router and switching setup for the homelab network',
+        caption:
+          'Network shelf with TP-Link Omada routing and switching, labelled cabling and uplinks for the local services.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/synology_nas.webp',
+        alt: 'Synology NAS backup target',
+        caption: 'Synology NAS used as a separate backup target for the homelab platform.',
+      },
+    ],
+    codeExamples: [
+      {
+        title: 'Backup scheduler service',
+        description:
+          'Python backup service using JSON configs, NFS mount validation, tar.gz archives, retention cleanup and dynamic schedule reloads.',
+        fileName: 'backupsystem.py',
+        language: 'py',
+        sourcePath: 'homelab/backupsystem.py',
+      },
+    ],
+  },
+];
