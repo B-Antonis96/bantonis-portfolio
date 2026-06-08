@@ -32,6 +32,7 @@ export default function DocumentList({
         const suffix = [
           document.required ? 'Required' : undefined,
           document.format,
+          document.passwordProtected ? 'Password protected' : undefined,
           document.available === false ? 'To be added' : undefined,
         ]
           .filter(Boolean)

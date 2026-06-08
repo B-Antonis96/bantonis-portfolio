@@ -1,9 +1,9 @@
 import Container from 'react-bootstrap/Container';
 import { notFound } from 'next/navigation';
 
-import PageHeader from '@/components/PageHeader';
-import ProjectDetailBody from '@/components/ProjectDetailBody';
-import SitePageShell from '@/components/SitePageShell';
+import PageHeader from '@/components/layout/PageHeader';
+import SitePageShell from '@/components/layout/SitePageShell';
+import ProjectDetailBody from '@/components/project/ProjectDetailBody';
 import { profile, projects } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
 

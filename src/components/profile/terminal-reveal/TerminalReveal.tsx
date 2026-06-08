@@ -106,10 +106,13 @@ export default function TerminalReveal({
         updateLocationHash();
       }
 
-      if (shouldScroll && !reduceMotion) {
+      if (shouldScroll) {
         window.setTimeout(() => {
-          root.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }, 80);
+          root.scrollIntoView({
+            behavior: reduceMotion ? 'instant' : 'smooth',
+            block: 'start',
+          });
+        }, reduceMotion ? 0 : 80);
       }
     };
 
@@ -120,10 +123,25 @@ export default function TerminalReveal({
       root.classList.add(styles.isDismissed);
       root.classList.add(styles.isSettled);
       markDocumentAsRevealed();
+
+      if (window.location.hash === sectionHash) {
+        window.setTimeout(() => {
+          root.scrollIntoView({
+            behavior: reduceMotion ? 'instant' : 'smooth',
+            block: 'start',
+          });
+        }, 0);
+      }
+
       return undefined;
     }
 
-    if (reduceMotion || window.location.hash === sectionHash) {
+    if (window.location.hash === sectionHash) {
+      reveal();
+      return undefined;
+    }
+
+    if (reduceMotion) {
       reveal(false);
       return undefined;
     }

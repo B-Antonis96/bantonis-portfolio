@@ -1,4 +1,4 @@
-import CodeList from '@/components/CodeList';
+import CodeList from '@/components/ui/CodeList';
 import type { ContentListVariant } from '@/types/content';
 
 ////////////////////////////

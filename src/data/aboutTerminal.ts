@@ -1,13 +1,13 @@
-////////////////////////////
-//// ABOUT TERMINAL DATA ///
-////////////////////////////
+//////////////////////////////
+//// PROFILE TERMINAL DATA ///
+//////////////////////////////
 
-// Block aboutTerminalContent: Configures the terminal prompt that reveals the about section.
-export const aboutTerminalContent = {
-  sectionId: 'about',
+// Block profileTerminalContent: Configures the terminal prompt that reveals the profile section.
+export const profileTerminalContent = {
+  sectionId: 'profile',
   title: 'terminal',
   prompt: 'bryan@portfolio:~$',
-  command: 'cat about.md',
+  command: 'cat profile.md',
   enterLabel: 'Enter',
-  enterAriaLabel: 'Run cat about.md and open the about section',
+  enterAriaLabel: 'Run cat profile.md and open the profile section',
 };

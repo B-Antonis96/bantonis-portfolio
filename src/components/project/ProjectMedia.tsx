@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import Image from 'next/image';
 import Modal from 'react-bootstrap/Modal';
 
-import ProjectImageCarousel from '@/components/ProjectImageCarousel';
+import ProjectImageCarousel from '@/components/project/ProjectImageCarousel';
 import type { MediaItem, Project } from '@/data/portfolio';
 import { pageContent } from '@/data/site';
 
@@ -33,23 +33,22 @@ function getMediaName(mediaItem: MediaItem, fallback: string) {
 // Component MediaLightbox: Shows an image, video, or embed fullscreen inside a modal.
 function MediaLightbox({
   mediaItem,
-  imageMedia,
+  media,
   fallbackAlt,
-  onPreviousImage,
-  onNextImage,
+  onPreviousMedia,
+  onNextMedia,
   onClose,
 }: {
   mediaItem: MediaItem | null;
-  imageMedia: MediaItem[];
+  media: MediaItem[];
   fallbackAlt: string;
-  onPreviousImage: () => void;
-  onNextImage: () => void;
+  onPreviousMedia: () => void;
+  onNextMedia: () => void;
   onClose: () => void;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const mediaName = mediaItem ? getMediaName(mediaItem, fallbackAlt) : fallbackAlt;
-  const isVideo = mediaItem?.type === 'video';
-  const showImageControls = mediaItem?.type === 'image' && imageMedia.length > 1;
+  const showMediaControls = Boolean(mediaItem) && media.length > 1;
 
   // Method stopVideo: Pauses active video playback and returns it to the first frame.
   function stopVideo() {
@@ -83,16 +82,6 @@ function MediaLightbox({
           <h2 id="media-lightbox-title" className="visually-hidden">
             {mediaName}
           </h2>
-          {isVideo ? (
-            <button
-              type="button"
-              className="media-lightbox-stop"
-              aria-label={pageContent.projectDetail.stopMediaLabel}
-              onClick={stopVideo}
-            >
-              {pageContent.projectDetail.stopMediaLabel}
-            </button>
-          ) : null}
           <button
             type="button"
             className="media-lightbox-close"
@@ -102,12 +91,12 @@ function MediaLightbox({
         </div>
 
         <div className="media-lightbox-content">
-          {showImageControls ? (
+          {showMediaControls ? (
             <button
               type="button"
               className="media-lightbox-nav media-lightbox-nav-prev"
               aria-label={pageContent.projectDetail.previousMediaLabel}
-              onClick={onPreviousImage}
+              onClick={onPreviousMedia}
             >
               <span aria-hidden="true" />
             </button>
@@ -141,12 +130,12 @@ function MediaLightbox({
             </div>
           ) : null}
 
-          {showImageControls ? (
+          {showMediaControls ? (
             <button
               type="button"
               className="media-lightbox-nav media-lightbox-nav-next"
               aria-label={pageContent.projectDetail.nextMediaLabel}
-              onClick={onNextImage}
+              onClick={onNextMedia}
             >
               <span aria-hidden="true" />
             </button>
@@ -165,31 +154,27 @@ function MediaLightbox({
 //// PROJECT MEDIA COMPONENT ///
 /////////////////////////////////
 
-// Component ProjectMedia: Splits project media into an image carousel and other media cards.
+// Component ProjectMedia: Shows project media as one direct preview or one carousel.
 export default function ProjectMedia({ project }: ProjectMediaProps) {
   const [activeMedia, setActiveMedia] = useState<MediaItem | null>(null);
   const media = project.media ?? [];
-
-  // Block mediaGroups: Keeps images in the carousel and other media in a separate grid.
-  const imageMedia = media.filter((mediaItem) => mediaItem.type === 'image');
-  const otherMedia = media.filter((mediaItem) => mediaItem.type !== 'image');
 
   // Block emptyMedia: Hides the full media section when there is nothing to show.
   if (media.length === 0) {
     return null;
   }
 
-  // Method openAdjacentImage: Moves fullscreen image navigation through the carousel image set.
-  function openAdjacentImage(direction: -1 | 1) {
-    if (!activeMedia || activeMedia.type !== 'image' || imageMedia.length < 2) {
+  // Method openAdjacentMedia: Moves fullscreen navigation through the full media set.
+  function openAdjacentMedia(direction: -1 | 1) {
+    if (!activeMedia || media.length < 2) {
       return;
     }
 
-    const currentIndex = imageMedia.findIndex((mediaItem) => mediaItem.src === activeMedia.src);
+    const currentIndex = media.findIndex((mediaItem) => mediaItem.src === activeMedia.src);
     const normalizedIndex = currentIndex >= 0 ? currentIndex : 0;
-    const nextIndex = (normalizedIndex + direction + imageMedia.length) % imageMedia.length;
+    const nextIndex = (normalizedIndex + direction + media.length) % media.length;
 
-    setActiveMedia(imageMedia[nextIndex]);
+    setActiveMedia(media[nextIndex]);
   }
 
   return (
@@ -198,64 +183,18 @@ export default function ProjectMedia({ project }: ProjectMediaProps) {
         {pageContent.projectDetail.sectionLabels.media}
       </h2>
       <ProjectImageCarousel
-        images={imageMedia}
+        media={media}
         fallbackAlt={project.title}
         openMediaLabel={pageContent.projectDetail.openMediaLabel}
-        onOpenImage={setActiveMedia}
+        onOpenMedia={setActiveMedia}
       />
-
-      {otherMedia.length > 0 ? (
-        <div className="media-grid">
-          {otherMedia.map((mediaItem) => {
-            const mediaName = getMediaName(mediaItem, project.title);
-
-            if (mediaItem.type === 'video') {
-              return (
-                <figure key={mediaItem.src} className="media-card glass">
-                  <button
-                    type="button"
-                    className="media-card-trigger"
-                    aria-label={`${pageContent.projectDetail.openMediaLabel}: ${mediaName}`}
-                    onClick={() => setActiveMedia(mediaItem)}
-                  >
-                    <video className="media-video" muted playsInline preload="metadata">
-                      <source src={mediaItem.src} />
-                    </video>
-                    <span className="media-open-indicator" aria-hidden="true" />
-                  </button>
-                  {mediaItem.caption ? (
-                    <figcaption className="media-caption p-3">{mediaItem.caption}</figcaption>
-                  ) : null}
-                </figure>
-              );
-            }
-
-            return (
-              <figure key={mediaItem.src} className="media-card glass">
-                <button
-                  type="button"
-                  className="media-card-trigger media-embed-preview"
-                  aria-label={`${pageContent.projectDetail.openMediaLabel}: ${mediaName}`}
-                  onClick={() => setActiveMedia(mediaItem)}
-                >
-                  <span className="media-embed-preview-title">{mediaName}</span>
-                  <span className="media-open-indicator" aria-hidden="true" />
-                </button>
-                {mediaItem.caption ? (
-                  <figcaption className="media-caption p-3">{mediaItem.caption}</figcaption>
-                ) : null}
-              </figure>
-            );
-          })}
-        </div>
-      ) : null}
 
       <MediaLightbox
         mediaItem={activeMedia}
-        imageMedia={imageMedia}
+        media={media}
         fallbackAlt={project.title}
-        onPreviousImage={() => openAdjacentImage(-1)}
-        onNextImage={() => openAdjacentImage(1)}
+        onPreviousMedia={() => openAdjacentMedia(-1)}
+        onNextMedia={() => openAdjacentMedia(1)}
         onClose={() => setActiveMedia(null)}
       />
     </section>

@@ -1,5 +1,5 @@
-import Footer from '@/components/Footer';
-import SiteNavbar from '@/components/SiteNavbar';
+import Footer from '@/components/layout/Footer';
+import SiteNavbar from '@/components/layout/SiteNavbar';
 
 /////////////////////////////
 //// SITE PAGE SHELL TYPES ///

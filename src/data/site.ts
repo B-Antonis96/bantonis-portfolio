@@ -5,7 +5,7 @@
 // Block siteMetadata: Base details for browser metadata and social previews.
 export const siteMetadata = {
   title: 'Bryan Antonis',
-  description: 'DevOps Engineer Portfolio',
+  description: 'Bachelor Portfolio',
   socialImagePath: '/avatar.png'
 };
 
@@ -27,10 +27,9 @@ export const navigationContent = {
   brandLabel: 'Portfolio: <Bantonis/>',
   links: [
     { href: '/', label: 'Home' },
-    { href: '/#about', label: 'About' },
-    { href: '/experience/', label: 'Experience' },
-    { href: '/projects/', label: 'Projects' },
-    { href: '/internship/', label: 'Internship' }
+    { href: '/#profile', label: 'Profile' },
+    { href: '/internship/', label: 'Internship' },
+    { href: '/projects/', label: 'Projects' }
   ],
 };
 
@@ -72,12 +71,12 @@ export const footerContent = {
 
 // Block projectsBrowserContent: Labels and templates for project list cards.
 export const projectsBrowserContent = {
-  defaultHeading: 'Achievements & Projects',
+  defaultHeading: 'Selected Projects',
   viewDetailsLabel: 'View details',
   goalLabel: 'Goal',
-  planningLabel: 'Planning',
-  resultsLabel: 'Results',
-  overviewLabel: 'Overview',
+  planningLabel: 'Approach',
+  resultsLabel: 'Outcome',
+  overviewLabel: 'What it includes',
   roleLabel: 'Role',
   timelineLabel: 'Timeline',
   mediaLabel: 'Media',
@@ -104,7 +103,7 @@ export const pageContent = {
     metadataTitle: 'Experience — Bryan Antonis',
     metadataDescription: 'A concise overview of work experience, roles, and deliveries.',
     heading: 'Experience',
-    backHomeLabel: 'Back to home',
+    backHomeLabel: 'Back to profile',
     educationHeading: 'Education',
     educationSubheading:
       'Bachelor Software Development background connected to a DevOps-oriented technical profile.',
@@ -116,31 +115,33 @@ export const pageContent = {
   },
   projects: {
     metadataTitle: 'Projects — Bryan Antonis',
-    metadataDescription: 'Project case studies, media, and outcomes.',
-    heading: 'Achievements & Projects',
+    metadataDescription: 'Selected projects with context, media, and outcomes.',
+    heading: 'Selected Projects',
     backHomeLabel: 'Back to home'
   },
   projectDetail: {
     backToProjectsLabel: 'Back to projects',
     sidebarLabel: 'Project supporting details',
     openMediaLabel: 'Open media fullscreen',
-    previousMediaLabel: 'Previous image',
-    nextMediaLabel: 'Next image',
-    stopMediaLabel: 'Stop video',
+    previousMediaLabel: 'Previous media',
+    nextMediaLabel: 'Next media',
     closeMediaLabel: 'Close media preview',
+    copyCodeLabel: 'Copy code',
+    copiedCodeLabel: 'Copied',
     sectionLabels: {
       summary: 'Summary',
       goal: 'Goal',
-      planning: 'Planning',
-      results: 'Results',
-      overview: 'Overview',
-      contribution: 'Contribution',
+      planning: 'Approach',
+      results: 'Outcome',
+      overview: 'What it includes',
+      contribution: 'My contribution',
       teamContext: 'Team context',
-      evidence: 'Evidence',
+      evidence: 'Artifacts',
+      codeExamples: 'Code examples/ Source Code',
       stack: 'Technology stack',
       tags: 'Tags',
       documents: 'Documents',
-      media: 'Media'
+      media: 'Preview'
     },
   },
 };

@@ -1,5 +1,5 @@
-import Projects from '@/components/pages/Projects';
-import SitePageShell from '@/components/SitePageShell';
+import SitePageShell from '@/components/layout/SitePageShell';
+import Projects from '@/components/sections/Projects';
 import { pageContent } from '@/data/site';
 
 ////////////////////////////

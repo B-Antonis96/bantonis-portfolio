@@ -1,5 +1,5 @@
-import Experience from '@/components/pages/Experience';
-import SitePageShell from '@/components/SitePageShell';
+import SitePageShell from '@/components/layout/SitePageShell';
+import Experience from '@/components/sections/Experience';
 import { pageContent } from '@/data/site';
 
 //////////////////////////////
@@ -23,7 +23,7 @@ export default function ExperiencePage() {
       <Experience
         pageIntro
         heading={pageContent.experience.heading}
-        backHref="/"
+        backHref="/#profile"
         backLabel={pageContent.experience.backHomeLabel}
       />
     </SitePageShell>

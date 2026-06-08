@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Script from "next/script";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
-import CookieNotice from "@/components/CookieNotice";
+import CookieNotice from "@/components/layout/CookieNotice";
 import { layoutContent, siteMetadata } from "@/data/site";
 
 /////////////////////////////
@@ -87,10 +86,16 @@ export default function RootLayout({
     (function() {
       try {
         var saved = localStorage.getItem('theme');
+        var cookieTheme = document.cookie
+          .split('; ')
+          .find(function(row) { return row.indexOf('theme=') === 0; });
+        var cookieValue = cookieTheme ? cookieTheme.split('=')[1] : null;
         var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
         var theme =
           saved === 'light' || saved === 'dark'
             ? saved
+            : (cookieValue === 'light' || cookieValue === 'dark')
+              ? cookieValue
             : (prefersDark ? 'dark' : 'light');
         document.documentElement.setAttribute('data-theme', theme);
       } catch (e) {}
@@ -99,10 +104,10 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInit }} />
+      </head>
       <body className="antialiased">
-        <Script id="theme-init" strategy="beforeInteractive">
-          {themeInit}
-        </Script>
         {/* Block skipLink: Keeps keyboard navigation usable with the fixed navigation bar. */}
         <a className="skip-link" href="#main">
           {layoutContent.skipToContentLabel}

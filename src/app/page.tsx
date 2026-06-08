@@ -1,6 +1,6 @@
-import Hero from '@/components/pages/Hero';
-import About from '@/components/pages/About';
-import SitePageShell from '@/components/SitePageShell';
+import SitePageShell from '@/components/layout/SitePageShell';
+import Hero from '@/components/sections/Hero';
+import Profile from '@/components/sections/Profile';
 
 //////////////////////////////////
 //// HOME SCROLL RESET SCRIPT ///
@@ -56,7 +56,7 @@ export default function HomePage() {
       <>
         <script dangerouslySetInnerHTML={{ __html: homeReloadScrollReset }} />
         <Hero />
-        <About />
+        <Profile />
       </>
     </SitePageShell>
   );

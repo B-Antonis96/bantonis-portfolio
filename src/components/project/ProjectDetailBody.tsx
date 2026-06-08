@@ -1,10 +1,13 @@
-import DetailPanel from '@/components/DetailPanel';
-import DocumentList from '@/components/DocumentList';
-import ProjectMedia from '@/components/ProjectMedia';
-import TagChip from '@/components/TagChip';
+import ProjectCodeExamples from '@/components/project/ProjectCodeExamples';
+import ProjectMedia from '@/components/project/ProjectMedia';
+import DetailPanel from '@/components/ui/DetailPanel';
+import DocumentList from '@/components/ui/DocumentList';
+import PortfolioActionRow from '@/components/ui/PortfolioActionRow';
+import StackStrip from '@/components/ui/StackStrip';
 import type { ExternalLink, Project } from '@/data/portfolio';
 import { pageContent, projectsBrowserContent } from '@/data/site';
 import type { ContentListVariant } from '@/types/content';
+import { getTextItems, hasText } from '@/utils/content';
 
 /////////////////////////////
 //// PROJECT DETAIL TYPES ///
@@ -29,19 +32,9 @@ type ProjectSection = {
 //// PROJECT DETAIL HELPERS ///
 ///////////////////////////////
 
-// Method hasText: Checks whether optional text contains visible content.
-function hasText(value?: string) {
-  return Boolean(value?.trim());
-}
-
-// Method getItems: Removes empty strings so optional sections cannot render blank rows.
-function getItems(items?: string[]) {
-  return items?.filter((item) => hasText(item)) ?? [];
-}
-
 // Method hasItems: Checks whether an optional list contains renderable items.
 function hasItems(items?: string[]) {
-  return getItems(items).length > 0;
+  return getTextItems(items).length > 0;
 }
 
 // Method getLinks: Removes incomplete links so optional actions cannot render broken anchors.
@@ -57,7 +50,7 @@ function hasSectionContent(section: ProjectSection) {
 // Method getSectionWeight: Estimates visual height so two project columns stay balanced.
 function getSectionWeight(section: ProjectSection) {
   const bodyWeight = section.body ? section.body.length / 180 : 0;
-  const itemWeight = getItems(section.items).reduce((total, item) => total + Math.max(1, item.length / 110), 0);
+  const itemWeight = getTextItems(section.items).reduce((total, item) => total + Math.max(1, item.length / 110), 0);
   const childrenWeight = section.children ? 3 : 0;
 
   return 1 + bodyWeight + itemWeight + childrenWeight;
@@ -76,40 +69,6 @@ function splitSections(sections: ProjectSection[]) {
   });
 
   return columns;
-}
-
-//////////////////////////////////
-//// DETAIL TAG STRIP COMPONENT ///
-//////////////////////////////////
-
-// Component DetailTagStrip: Shows project tags and stack chips with the same compact structure.
-function DetailTagStrip({
-  label,
-  tags,
-  className,
-}: {
-  label: string;
-  tags?: string[];
-  className?: string;
-}) {
-  const visibleTags = getItems(tags);
-
-  if (visibleTags.length === 0) {
-    return null;
-  }
-
-  return (
-    <div className={`portfolio-stack-strip project-detail-tag-strip${className ? ` ${className}` : ''}`}>
-      <span className="portfolio-stack-label">{label}</span>
-      <div className="portfolio-stack-tags">
-        {visibleTags.map((tag) => (
-          <TagChip key={tag} className="portfolio-stack-chip">
-            {tag}
-          </TagChip>
-        ))}
-      </div>
-    </div>
-  );
 }
 
 /////////////////////////////////
@@ -146,10 +105,14 @@ function ProjectSummary({ project }: ProjectDetailBodyProps) {
         </dl>
       ) : null}
 
-      <DetailTagStrip label={projectDetail.sectionLabels.tags} tags={project.tags} />
+      <StackStrip
+        label={projectDetail.sectionLabels.tags}
+        tags={project.tags}
+        className="project-detail-tag-strip"
+      />
 
       {visibleLinks.length > 0 ? (
-        <div className="project-card-actions project-detail-actions">
+        <PortfolioActionRow className="project-detail-actions">
           {visibleLinks.map((link) => (
             <a
               key={link.href}
@@ -161,7 +124,7 @@ function ProjectSummary({ project }: ProjectDetailBodyProps) {
               {link.label}
             </a>
           ))}
-        </div>
+        </PortfolioActionRow>
       ) : null}
     </section>
   );
@@ -242,6 +205,7 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
     <>
       <div className="project-detail-layout">
         <ProjectSummary project={project} />
+        <ProjectMedia project={project} />
 
         {hasDetailColumns ? (
           <div className={`project-detail-content-grid${rightSections.length === 0 ? ' project-detail-content-grid-single' : ''}`}>
@@ -277,14 +241,14 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
           </div>
         ) : null}
 
-        <DetailTagStrip
+        <ProjectCodeExamples project={project} />
+
+        <StackStrip
           label={projectDetail.sectionLabels.stack}
           tags={project.stack}
-          className="project-detail-stack-footer"
+          className="project-detail-tag-strip project-detail-stack-footer"
         />
       </div>
-
-      <ProjectMedia project={project} />
     </>
   );
 }

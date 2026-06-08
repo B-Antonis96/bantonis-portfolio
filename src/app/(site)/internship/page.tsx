@@ -1,5 +1,5 @@
-import Internship from '@/components/pages/Internship';
-import SitePageShell from '@/components/SitePageShell';
+import SitePageShell from '@/components/layout/SitePageShell';
+import Internship from '@/components/sections/Internship';
 import { internshipCaseStudy } from '@/data/internship';
 
 ///////////////////////////////
