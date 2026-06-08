@@ -80,8 +80,7 @@ export const projectsBrowserContent = {
   roleLabel: 'Role',
   timelineLabel: 'Timeline',
   mediaLabel: 'Media',
-  noMediaLabel: 'No media',
-  cardCommandTemplate: 'projects / {slug}'
+  noMediaLabel: 'No media'
 };
 
 ////////////////////////////

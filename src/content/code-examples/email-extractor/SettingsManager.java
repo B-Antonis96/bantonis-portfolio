@@ -29,7 +29,7 @@ public class SettingsManager {
         try (InputStream in = Files.newInputStream(configFile)) {
             props.load(in);
         } catch (IOException ignored) {
-            // Invalid or unreadable settings should not prevent the app from starting.
+            // Invalid or unreadable? Stop!
         }
     }
 
@@ -41,7 +41,7 @@ public class SettingsManager {
                 props.store(out, "Email Extractor settings");
             }
         } catch (IOException ignored) {
-            // Settings persistence is non-critical for extraction.
+            // Settings persistence...
         }
     }
 

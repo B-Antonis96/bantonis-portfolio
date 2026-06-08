@@ -26,7 +26,7 @@ public class EmailExtractorApp extends Application {
     private final SettingsManager settings = new SettingsManager();
 
     private Stage primaryStage;
-    private Label currentBaseLabel;
+    private Label lblCurrentBase;
 
     @Override
     public void start(Stage stage) {
@@ -34,55 +34,55 @@ public class EmailExtractorApp extends Application {
 
         stage.setTitle("Email Attachment Extractor (.MSG)");
 
-        Text label = new Text("Sleep hier .MSG bestanden of mappen om bijlagen te extraheren");
+        Text txtDropMessage = new Text("Sleep hier .MSG bestanden of mappen om bijlagen te extraheren");
 
-        StackPane dropZone = new StackPane(label);
-        dropZone.setPadding(new Insets(24));
-        dropZone.setStyle(
+        StackPane paneDropZone = new StackPane(txtDropMessage);
+        paneDropZone.setPadding(new Insets(24));
+        paneDropZone.setStyle(
                 "-fx-border-color: #4285f4;" +
                 "-fx-border-width: 3;" +
                 "-fx-border-radius: 12;" +
                 "-fx-background-radius: 12;"
         );
-        StackPane.setAlignment(label, Pos.CENTER);
+        StackPane.setAlignment(txtDropMessage, Pos.CENTER);
 
-        Button pickFileBtn = new Button("Selecteer .MSG-bestand…");
-        pickFileBtn.setOnAction(e -> openFileChooserAndHandle(stage));
+        Button btnPickFile = new Button("Selecteer .MSG-bestand…");
+        btnPickFile.setOnAction(e -> openFileChooserAndHandle(stage));
 
-        Button settingsBtn = new Button("Stel werkmap in");
-        settingsBtn.setOnAction(e -> openSettingsDialog(stage));
+        Button btnSettings = new Button("Stel werkmap in");
+        btnSettings.setOnAction(e -> openSettingsDialog(stage));
 
-        HBox actions = new HBox(12, pickFileBtn, settingsBtn);
-        actions.setAlignment(Pos.CENTER);
+        HBox boxActions = new HBox(12, btnPickFile, btnSettings);
+        boxActions.setAlignment(Pos.CENTER);
 
         Path baseNow = settings.getBaseDir();
-        currentBaseLabel = new Label("Huidige werkmap: " + (baseNow != null ? baseNow : "(nog niet ingesteld)"));
-        currentBaseLabel.setWrapText(true);
-        currentBaseLabel.setStyle("-fx-font-size: 12px; -fx-text-fill: #444;");
+        lblCurrentBase = new Label("Huidige werkmap: " + (baseNow != null ? baseNow : "(nog niet ingesteld)"));
+        lblCurrentBase.setWrapText(true);
+        lblCurrentBase.setStyle("-fx-font-size: 12px; -fx-text-fill: #444;");
 
-        VBox center = new VBox(10, dropZone, actions, currentBaseLabel);
-        center.setPadding(new Insets(12));
-        center.setFillWidth(true);
-        center.setAlignment(Pos.CENTER);
+        VBox boxCenter = new VBox(10, paneDropZone, boxActions, lblCurrentBase);
+        boxCenter.setPadding(new Insets(12));
+        boxCenter.setFillWidth(true);
+        boxCenter.setAlignment(Pos.CENTER);
 
-        BorderPane root = new BorderPane(center);
-        Scene scene = new Scene(root, 600, 240);
+        BorderPane paneRoot = new BorderPane(boxCenter);
+        Scene scene = new Scene(paneRoot, 600, 240);
 
-        dropZone.setOnDragOver(e -> {
-            Dragboard db = e.getDragboard();
+        paneDropZone.setOnDragOver(e -> {
+            Dragboard dragboard = e.getDragboard();
 
-            if (db.hasFiles()) {
+            if (dragboard.hasFiles()) {
                 e.acceptTransferModes(TransferMode.COPY);
             }
 
             e.consume();
         });
 
-        dropZone.setOnDragDropped(e -> {
-            Dragboard db = e.getDragboard();
+        paneDropZone.setOnDragDropped(e -> {
+            Dragboard dragboard = e.getDragboard();
 
-            if (db.hasFiles()) {
-                for (File file : db.getFiles()) {
+            if (dragboard.hasFiles()) {
+                for (File file : dragboard.getFiles()) {
                     Path path = file.toPath();
 
                     if (Files.isDirectory(path)) {
@@ -128,19 +128,19 @@ public class EmailExtractorApp extends Application {
     }
 
     private boolean openSettingsDialog(Stage owner) {
-        DirectoryChooser directoryChooser = new DirectoryChooser();
-        directoryChooser.setTitle("Kies werkmap voor opslag");
+        DirectoryChooser chooserDirectory = new DirectoryChooser();
+        chooserDirectory.setTitle("Kies werkmap voor opslag");
 
         Path current = settings.getBaseDir();
 
         if (current != null && Files.isDirectory(current)) {
-            directoryChooser.setInitialDirectory(current.toFile());
+            chooserDirectory.setInitialDirectory(current.toFile());
         }
 
         boolean previousAlwaysOnTop = owner.isAlwaysOnTop();
         owner.setAlwaysOnTop(false);
 
-        File chosen = directoryChooser.showDialog(owner);
+        File chosen = chooserDirectory.showDialog(owner);
 
         owner.setAlwaysOnTop(previousAlwaysOnTop);
 
@@ -151,8 +151,8 @@ public class EmailExtractorApp extends Application {
         settings.setBaseDir(chosen.toPath());
         settings.save();
 
-        if (currentBaseLabel != null) {
-            currentBaseLabel.setText("Huidige werkmap: " + chosen.getAbsolutePath());
+        if (lblCurrentBase != null) {
+            lblCurrentBase.setText("Huidige werkmap: " + chosen.getAbsolutePath());
         }
 
         showAlert(
@@ -165,9 +165,9 @@ public class EmailExtractorApp extends Application {
     }
 
     private void openFileChooserAndHandle(Stage owner) {
-        FileChooser fileChooser = new FileChooser();
-        fileChooser.setTitle("Kies een .MSG-bestand");
-        fileChooser.getExtensionFilters().add(
+        FileChooser chooserFile = new FileChooser();
+        chooserFile.setTitle("Kies een .MSG-bestand");
+        chooserFile.getExtensionFilters().add(
                 new FileChooser.ExtensionFilter("Outlook-bericht (*.msg)", "*.msg")
         );
 
@@ -189,7 +189,7 @@ public class EmailExtractorApp extends Application {
         }
 
         try {
-            fileChooser.setInitialDirectory(base.toFile());
+            chooserFile.setInitialDirectory(base.toFile());
         } catch (Exception ignored) {
             // Keep the file chooser usable even if the initial directory cannot be applied.
         }
@@ -197,7 +197,7 @@ public class EmailExtractorApp extends Application {
         boolean previousAlwaysOnTop = owner.isAlwaysOnTop();
         owner.setAlwaysOnTop(false);
 
-        File chosen = fileChooser.showOpenDialog(owner);
+        File chosen = chooserFile.showOpenDialog(owner);
 
         owner.setAlwaysOnTop(previousAlwaysOnTop);
 
@@ -385,22 +385,22 @@ public class EmailExtractorApp extends Application {
     }
 
     private String promptFolderName(String defaultName) {
-        TextInputDialog dialog = new TextInputDialog(defaultName);
-        dialog.setTitle("Mapnaam");
-        dialog.setHeaderText(null);
-        dialog.setContentText("Voer mapnaam in:");
+        TextInputDialog dialogFolderName = new TextInputDialog(defaultName);
+        dialogFolderName.setTitle("Mapnaam");
+        dialogFolderName.setHeaderText(null);
+        dialogFolderName.setContentText("Voer mapnaam in:");
 
         if (primaryStage == null) {
-            Optional<String> result = dialog.showAndWait();
+            Optional<String> result = dialogFolderName.showAndWait();
             return result.map(String::trim).orElse(null);
         }
 
-        dialog.initOwner(primaryStage);
+        dialogFolderName.initOwner(primaryStage);
 
         boolean previousAlwaysOnTop = primaryStage.isAlwaysOnTop();
         primaryStage.setAlwaysOnTop(false);
 
-        Optional<String> result = dialog.showAndWait();
+        Optional<String> result = dialogFolderName.showAndWait();
 
         primaryStage.setAlwaysOnTop(previousAlwaysOnTop);
 
@@ -408,13 +408,13 @@ public class EmailExtractorApp extends Application {
     }
 
     private void showAlert(Alert.AlertType type, String title, String message) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(null);
-        alert.setContentText(message);
+        Alert alertMessage = new Alert(type);
+        alertMessage.setTitle(title);
+        alertMessage.setHeaderText(null);
+        alertMessage.setContentText(message);
 
         if (primaryStage != null) {
-            alert.initOwner(primaryStage);
+            alertMessage.initOwner(primaryStage);
         }
 
         boolean previousAlwaysOnTop = primaryStage != null && primaryStage.isAlwaysOnTop();
@@ -423,7 +423,7 @@ public class EmailExtractorApp extends Application {
             primaryStage.setAlwaysOnTop(false);
         }
 
-        alert.showAndWait();
+        alertMessage.showAndWait();
 
         if (primaryStage != null) {
             primaryStage.setAlwaysOnTop(previousAlwaysOnTop);

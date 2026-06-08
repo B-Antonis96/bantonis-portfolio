@@ -93,9 +93,6 @@ export default function Projects({
                   ) : null}
                 >
                   <div className="project-preview-copy">
-                    <p className="portfolio-kicker mb-1">
-                      {projectsBrowserContent.cardCommandTemplate.replace('{slug}', project.slug)}
-                    </p>
                     <h3 className="portfolio-title">{project.title}</h3>
                     {hasText(project.timeline) ? (
                       <p className="footer-meta project-preview-timeline">
