@@ -182,11 +182,11 @@ export const homeContent = {
     trajectoryHeading: 'Work & study trajectory',
     trajectory: [
       {
-        period: '2021',
-        title: 'Graduate Programming internship',
-        organisation: 'Imas NV',
+        period: '2019 — 2021',
+        title: 'Graduate Programming',
+        organisation: 'Thomas More',
         description:
-          'Completed my Graduate Programming internship at Imas NV, which led to a professional role in the same organisation.',
+          'Completed the Graduate Programming programme before continuing with the bachelor trajectory.',
       },
       {
         period: '2021 — Present',
@@ -201,13 +201,6 @@ export const homeContent = {
         organisation: 'Thomas More',
         description:
           'Followed the bachelor through a work-study trajectory while continuing to work as a DevOps Engineer.',
-      },
-      {
-        period: '2025 — 2026',
-        title: 'Internship case study',
-        organisation: 'Imas NV',
-        description:
-          'Worked on Fenics ERP modernisation by helping bridge existing WildFly/RMI functionality with REST-based Quarkus services.',
       },
     ] satisfies ProfileTimelineItem[],
     fullExperienceLabel: 'View full experience',

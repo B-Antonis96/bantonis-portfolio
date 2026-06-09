@@ -81,6 +81,9 @@ web_modules/
 .next
 out
 
+# Protected documents are deployed manually or copied during build, but not committed.
+public/protected-documents/
+
 # Nuxt.js build / generate output
 .nuxt
 dist
