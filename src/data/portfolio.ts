@@ -808,7 +808,7 @@ export const projects: Project[] = [
       'A school team project: an AR bowling game built in Unity and wrapped in Flutter, with a Spring backend for users, sessions, scores and notifications. My main work was the Unity gameplay layer, Flutter integration and deployment support.',
     role: 'Unity / Frontend / Deployment Support',
     timeline: 'Academic project: 2024',
-    tags: ['Unity', 'Flutter', 'Spring Boot', 'AR', 'Docker'],
+    tags: ['Unity', 'Flutter', 'Spring Boot', 'AR', 'Docker', 'Team Project'],
     goal: [
       'Build a playable AR bowling prototype for a mobile arcade-style flow.',
       'Run Unity-based AR gameplay inside a Flutter application.',
@@ -1074,9 +1074,9 @@ export const projects: Project[] = [
         title: 'CPU threshold alert sender',
         description:
           'Python helper that reads CPU usage from /proc/stat, checks a configurable threshold and posts a warning to the internal homelab alert API.',
-        fileName: 'telegram-alert-post.py',
+        fileName: 'cpu-threshold-alert.py',
         language: 'py',
-        sourcePath: 'homelab/telegram-alert-post.py',
+        sourcePath: 'homelab/cpu-threshold-alert.py',
       },
     ],
   },
