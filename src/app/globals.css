@@ -865,7 +865,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 }
 
 .internship-documents-panel .d-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1rem !important;
 }
 
@@ -1167,7 +1167,9 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
 ///////////////////////////// */
 /* Block documents: Styles document cards, hover state, and availability states. */
 .document-card {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
   padding: 1rem;
   border: 1px solid color-mix(in srgb, var(--accent) 16%, var(--panel-border));
   border-radius: var(--radius);
@@ -1201,9 +1203,10 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  box-sizing: border-box;
   width: fit-content;
   max-width: 100%;
-  margin-top: 0.35rem;
+  margin-top: auto;
   padding: 0.42rem 0.72rem;
   border: 1px solid color-mix(in srgb, var(--accent) 42%, var(--panel-border));
   border-radius: var(--radius-pill);
@@ -1213,6 +1216,7 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   font-size: 0.78rem;
   font-weight: 700;
   line-height: 1;
+  overflow-wrap: anywhere;
   text-decoration: none;
   transition:
     color 160ms ease,
@@ -1227,6 +1231,16 @@ html[data-about-terminal="revealed"] .hero-terminal-stage {
   border-color: color-mix(in srgb, var(--accent) 68%, var(--panel-border));
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   transform: translateY(-1px);
+}
+
+.document-card-action-arrow {
+  color: inherit;
+  transition: transform 160ms ease;
+}
+
+.document-card:hover .document-card-action-arrow,
+.document-card:focus-visible .document-card-action-arrow {
+  transform: translateX(2px);
 }
 
 /* /////////////////////////////
@@ -1555,7 +1569,7 @@ select option {
   }
 
   .internship-documents-panel .d-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .project-detail-content-grid {
@@ -1570,6 +1584,10 @@ select option {
 @media (max-width: 767.98px) {
   .portfolio-card-body {
     padding: 1rem;
+  }
+
+  .internship-documents-panel .d-grid {
+    grid-template-columns: 1fr;
   }
 
   .portfolio-card-top,
@@ -2195,7 +2213,16 @@ select option {
   .btn.btn-primary,
   .btn.btn-outline-light,
   .btn.btn-outline-dark,
-  .btn.btn-amber {
+  .btn.btn-amber,
+  .document-card-action,
+  .document-card-action-arrow {
     transition: none;
+  }
+
+  .document-card:hover .document-card-action,
+  .document-card:focus-visible .document-card-action,
+  .document-card:hover .document-card-action-arrow,
+  .document-card:focus-visible .document-card-action-arrow {
+    transform: none;
   }
 }

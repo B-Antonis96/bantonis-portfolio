@@ -32,7 +32,7 @@ export default function DocumentList({
         const suffix = [
           document.required ? 'Required' : undefined,
           document.format,
-          document.passwordProtected ? 'Password protected' : undefined,
+          document.passwordProtected ? 'Login required' : undefined,
           document.available === false ? 'To be added' : undefined,
         ]
           .filter(Boolean)
@@ -50,7 +50,9 @@ export default function DocumentList({
             {isAvailable ? (
               <span className="document-card-action">
                 {documentListContent.openDocumentLabel}
-                <span aria-hidden="true">→</span>
+                <span className="document-card-action-arrow" aria-hidden="true">
+                  -&gt;
+                </span>
               </span>
             ) : null}
           </>

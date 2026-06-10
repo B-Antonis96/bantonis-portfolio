@@ -98,6 +98,17 @@ export const internshipCaseStudy: InternshipCaseStudy = {
       openInNewTab: true,
       passwordProtected: true,
     },
+    {
+      title: 'Internship Report',
+      description:
+        'Final internship report bringing together the internship assignment, implementation, results and reflection.',
+      href: '/protected-documents/Stageverslag.pdf',
+      format: 'PDF',
+      required: false,
+      available: true,
+      openInNewTab: true,
+      passwordProtected: true,
+    },
   ],
   navigation: {
     backHomeLabel: 'Back to home',
