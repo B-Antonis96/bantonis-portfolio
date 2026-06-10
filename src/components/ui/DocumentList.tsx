@@ -50,6 +50,7 @@ export default function DocumentList({
             {isAvailable ? (
               <span className="document-card-action">
                 {documentListContent.openDocumentLabel}
+                <span aria-hidden="true">→</span>
               </span>
             ) : null}
           </>
