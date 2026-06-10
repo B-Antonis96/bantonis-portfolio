@@ -73,14 +73,8 @@ export const footerContent = {
 export const projectsBrowserContent = {
   defaultHeading: 'Selected Projects',
   viewDetailsLabel: 'View details',
-  goalLabel: 'Goal',
-  planningLabel: 'Approach',
-  resultsLabel: 'Outcome',
-  overviewLabel: 'What it includes',
   roleLabel: 'Role',
   timelineLabel: 'Timeline',
-  mediaLabel: 'Media',
-  noMediaLabel: 'No media'
 };
 
 ////////////////////////////
@@ -130,12 +124,12 @@ export const pageContent = {
     sectionLabels: {
       summary: 'Summary',
       goal: 'Goal',
-      planning: 'Approach',
-      results: 'Outcome',
-      overview: 'What it includes',
+      approach: 'Approach',
+      outcome: 'Outcome',
+      overview: 'Overview',
       contribution: 'My contribution',
       teamContext: 'Team context',
-      evidence: 'Artifacts',
+      artifacts: 'Artifacts',
       codeExamples: 'Code examples/ Source Code',
       stack: 'Technology stack',
       tags: 'Tags',

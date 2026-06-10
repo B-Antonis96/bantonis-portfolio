@@ -69,7 +69,7 @@ export default function ProjectImageCarousel({
           ) : null}
 
           {mediaItem.type === 'video' ? (
-            <video className="media-video" muted playsInline preload="auto">
+            <video className="media-video" muted playsInline preload="metadata">
               <source src={mediaItem.src} />
             </video>
           ) : null}

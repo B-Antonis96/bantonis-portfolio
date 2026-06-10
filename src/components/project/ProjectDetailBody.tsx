@@ -142,31 +142,21 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
   // Block detailSections: Keeps every filled project field renderable before balancing the columns.
   const detailSections: ProjectSection[] = [
     {
-      key: 'goal',
-      title: projectDetail.sectionLabels.goal,
-      items: project.goal,
-      listVariant: plainListVariant,
-    },
-    {
       key: 'overview',
       title: projectDetail.sectionLabels.overview,
       items: project.overview,
       listVariant: plainListVariant,
     },
     {
-      key: 'planning',
-      title: projectDetail.sectionLabels.planning,
-      items: project.planning,
+      key: 'goal',
+      title: projectDetail.sectionLabels.goal,
+      items: project.goal,
+      listVariant: plainListVariant,
     },
     {
-      key: 'evidence',
-      title: projectDetail.sectionLabels.evidence,
-      items: project.evidence,
-    },
-    {
-      key: 'results',
-      title: projectDetail.sectionLabels.results,
-      items: project.results,
+      key: 'teamContext',
+      title: projectDetail.sectionLabels.teamContext,
+      body: project.teamContext,
     },
     {
       key: 'contribution',
@@ -174,9 +164,19 @@ export default function ProjectDetailBody({ project }: ProjectDetailBodyProps) {
       items: project.contribution,
     },
     {
-      key: 'teamContext',
-      title: projectDetail.sectionLabels.teamContext,
-      body: project.teamContext,
+      key: 'approach',
+      title: projectDetail.sectionLabels.approach,
+      items: project.approach,
+    },
+    {
+      key: 'outcome',
+      title: projectDetail.sectionLabels.outcome,
+      items: project.outcome,
+    },
+    {
+      key: 'artifacts',
+      title: projectDetail.sectionLabels.artifacts,
+      items: project.artifacts,
     },
     {
       key: 'customTextSection',

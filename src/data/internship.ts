@@ -35,10 +35,10 @@ export const internshipCaseStudy: InternshipCaseStudy = {
   slug: 'internship',
   title: 'Internship at Imas NV',
   summary:
-    'For Imas NV, my employer, I worked on the modernisation of the Fenics ERP application. I helped connect existing WildFly/RMI functionality to REST-based Quarkus services while keeping the current Swing client operational during the transition.',
+    'For Imas NV, my employer, I worked on the modernisation of the Fenics ERP application. I helped connect existing Swing/RMI and WildFly functionality to REST-based Quarkus services while supporting local development, debugging and validation.',
   metadataTitle: 'Internship at Imas NV — Bryan Antonis',
   metadataDescription:
-    'Internship case study about the Fenics ERP modernisation, RMI-to-REST migration, WildFly-to-Quarkus integration, validation and supporting documentation.',
+    'Internship case study about the Fenics ERP modernisation, RMI-to-REST migration, WildFly-to-Quarkus integration, validation and supporting development tooling.',
   company: 'Imas NV / Van Genechten Packaging Group',
   role: 'Software Development Intern',
   period: '2025 — 2026',
@@ -46,19 +46,23 @@ export const internshipCaseStudy: InternshipCaseStudy = {
     'RMI to REST',
     'WildFly to Quarkus',
     'Legacy modernisation',
+    'Podman',
     'Validation',
   ],
   focusKicker: 'Internship case',
   context: [
     'Fenics is a long-standing Java EE ERP application with a Swing client, WildFly backend and RMI-based communication.',
-    'Imas is moving selected functionality towards REST-based Quarkus services and a more cloud-oriented architecture.',
-    'The migration had to happen in phases because the existing Swing client still needed to keep working.',
+    'Imas is gradually moving selected functionality towards REST-based Quarkus services and a more cloud-oriented architecture.',
+    'The migration had to happen in phases because the existing Swing client still needed to remain operational during the transition.',
   ],
   contribution: [
-    'Analysed existing RMI methods, management beans and backend flows.',
-    'Changed selected WildFly management beans so calls could be forwarded to Quarkus REST services.',
+    'Analysed existing RMI methods, management beans and backend communication flows.',
+    'Adapted selected WildFly management beans so Swing client calls could be forwarded to Quarkus REST services.',
     'Applied the migration pattern within Masterdata and RawMaterials based on an existing HR reference module.',
-    'Documented reusable migration steps, technical issues and guidelines for future developers.',
+    'Handled technical concerns such as Java compatibility, request structures, JSON serialization and REST error handling.',
+    'Created a Podman-based setup to support local Quarkus development, debugging and validation.',
+    'Explored temporary UI test automation for the Swing client through a Jemmy proof of concept.',
+    'Documented reusable migration steps, technical guidelines and examples for future Fenics migrations.',
   ],
   documents: [
     {
@@ -73,7 +77,7 @@ export const internshipCaseStudy: InternshipCaseStudy = {
       passwordProtected: true,
     },
     {
-      title: 'Realization / Thesis',
+      title: 'Realization Document',
       description:
         'Realization document describing the migration pattern, implementation, validation and results.',
       href: '/protected-documents/Realisatiedocument.pdf',

@@ -74,13 +74,13 @@ export type Project = {
   timeline?: string;
   tags?: string[];
   goal?: string[];
-  planning?: string[];
-  results?: string[];
+  approach?: string[];
+  outcome?: string[];
   overview?: string[];
   // Block projectOptionalDetails: Keeps supporting case-study fields available without mandatory rendering.
   contribution?: string[];
   teamContext?: string;
-  evidence?: string[];
+  artifacts?: string[];
   customTextSection?: ProjectTextSection;
   customListSection?: ProjectListSection;
   stack: string[];
@@ -145,9 +145,9 @@ export type EducationItem = {
 export const homeContent = {
   hero: {
     eyebrow: 'Bachelor Graduation Portfolio',
-    title: 'Software development portfolio with a DevOps engineering profile.',
+    title: 'Software Development bachelor student and DevOps Engineer at Imas NV.',
     purpose:
-      'This portfolio brings together my internship, work experience, education and selected projects. I followed my Bachelor Software Development through a work-study trajectory while working as a DevOps Engineer at Imas NV.',
+      'This portfolio brings together my internship case study, work experience, education and selected technical projects. Through my work-study trajectory, I combine my Bachelor Software Development with active experience in the IT field as a DevOps Engineer.',
     image: {
       src: '/bryan.webp',
       width: 1169,
@@ -169,15 +169,15 @@ export const homeContent = {
   profile: {
     heading: 'Profile',
     intro:
-      'I am a Software Development bachelor student and DevOps Engineer at Imas NV.',
+      'My profile sits between software development and operations.',
     image: {
       src: '/avatar.webp',
       width: 630,
       height: 750,
     },
     paragraphs: [
-      'I work across application development, automation, Linux infrastructure, CI/CD, observability and technical documentation.',
-      'I prefer practical systems that are maintainable, repeatable and easy to hand over. My work-study trajectory connects my DevOps role with my software development education.',
+      'Outside work and school, I like spending time on home projects, small tools and programming experiments. My background in DevOps gives me a strong focus on automation, reproducible environments, troubleshooting and operational reliability.',
+      'At the same time, my software development studies and internship strengthened my application-level experience. I became more comfortable working in large codebases, analysing existing flows and making changes that fit within an existing architecture.',
     ],
     trajectoryHeading: 'Work & study trajectory',
     trajectory: [
@@ -186,21 +186,21 @@ export const homeContent = {
         title: 'Graduate Programming',
         organisation: 'Thomas More',
         description:
-          'Completed the Graduate Programming programme before continuing with the bachelor trajectory.',
+          'Completed a practice-oriented programming programme focused on applied software development, including C#, WPF, ASP.NET, JavaScript, TypeScript, frontend frameworks and databases.',
       },
       {
         period: '2021 — Present',
         title: 'DevOps Engineer',
         organisation: 'Imas NV / Van Genechten Packaging Group',
         description:
-          'Work in internal IT on automation, Linux systems, application platforms, CI/CD support, monitoring, documentation and handover material.',
+          'Work between development and infrastructure on automation, Linux systems, OpenShift, GitLab, Jenkins, Ansible, application environments, documentation and technical support for internal IT teams.',
       },
       {
-        period: '2022 — 2026',
+        period: '2022 — Present',
         title: 'Bachelor Software Development',
         organisation: 'Thomas More',
         description:
-          'Followed the bachelor through a work-study trajectory while continuing to work as a DevOps Engineer.',
+          'Following the Bachelor in Applied Computer Science - Software Development through a work-study trajectory while continuing to work as a DevOps Engineer.',
       },
     ] satisfies ProfileTimelineItem[],
     fullExperienceLabel: 'View full experience',
@@ -212,7 +212,7 @@ export const homeContent = {
     },
     contactHeading: 'Contact Details',
     socialsHeading: 'Socials',
-    skillsHeading: 'Skills',
+    skillsHeading: 'Professional Skills',
   },
 };
 
@@ -296,49 +296,49 @@ export const experience: ExperienceItem[] = [
         listVariant: 'plain',
         items: [
           'Joined Imas NV after completing my Graduate Programming internship in 2021.',
-          'Grew into a DevOps role by working between software development and infrastructure.',
-          'Work in the internal IT organisation that supports Van Genechten Packaging Group across private cloud, application platforms and factory-related environments.',
+          'Grew into a DevOps role between software development, infrastructure and internal platform support.',
+          'Work in the internal IT organisation supporting Van Genechten Packaging Group across application platforms, private cloud and factory-related environments.',
         ],
       },
       {
-        label: 'Responsibilities',
+        label: 'Focus',
         items: [
-          'Support and automate private cloud and application environments, including virtual machines, host servers, SSL certificates, deployment support and environment configuration.',
-          'Maintain tooling with Ansible, Bash, Python, Jenkins pipelines and systemd services.',
-          'Support OpenShift, Kubernetes, CEPH and Linux environments.',
-          'Contribute to GitLab administration, documentation, monitoring automation and handover material.',
+          'Improve the tools, environments and automation used by development and IT teams.',
+          'Support Linux, OpenShift, Kubernetes, CEPH and application environments.',
+          'Maintain internal tooling such as GitLab, Jenkins, OpenProject and wiki-based documentation.',
         ],
       },
       {
-        label: 'Key tasks',
+        label: 'Selected work',
         items: [
-          'Automated recurring tasks such as scripts, backup services, recovery support, monitoring agents and infrastructure checks.',
-          'Worked with Jenkins and Java/Groovy pipeline logic for CI/CD workflows.',
-          'Helped automate SNMP and Elastic Agent setup with Ansible.',
-          'Supported Smartbox and IoT-related troubleshooting in factory environments.',
+          'Automated recurring infrastructure and application tasks with Ansible, scripting and CI/CD tooling.',
+          'Contributed to environment automation for Fenics-related servers, virtual machines and container platforms.',
+          'Worked on Jenkins pipelines, monitoring setup, recovery support and repeatable handover material.',
+          'Supported technical troubleshooting for internal IT colleagues and platform-related issues.',
         ],
       },
       {
         label: 'Technical scope',
         listVariant: 'plain',
         items: [
-          'Worked with Linux servers, OpenShift/Kubernetes hosts, iDRAC, physical server setup, cabling, virtual machines and infrastructure automation.',
-          'Used Ansible for configuration, deployment, monitoring setup, service management and repeatable operations.',
-          'Supported WildFly-based application environments.',
-          'Used scripting and configuration management to make operational work easier to maintain and hand over.',
+          'Linux, systemd, OpenShift, Kubernetes, Podman, CEPH, VMware, iDRAC and virtual machines.',
+          'Ansible, Bash, PowerShell, Python, Jenkins, Tekton, GitLab and Java/Groovy pipeline logic.',
+          'WildFly-based application environments, monitoring agents, SSL certificates and operational documentation.',
         ],
       },
     ],
     technologies: [
       'Linux / systemd',
       'OpenShift / Kubernetes / Podman',
+      'CEPH',
       'Ansible',
       'Jenkins / Tekton',
       'GitLab',
-      'Python / Bash',
+      'OpenProject / Wiki',
+      'Python / Bash / PowerShell',
       'Java / Groovy / WildFly',
       'SNMP / Elastic Agent / Grafana',
-      'VMs / iDRAC',
+      'VMware / VMs / iDRAC',
     ],
   },
 ];
@@ -353,24 +353,25 @@ export const education: EducationItem[] = [
     slug: 'bachelor-software-development',
     programme: 'Bachelor in Applied Computer Science - Software Development',
     institution: 'Thomas More',
-    period: '2022 — 2026',
+    period: '2022 — Present',
     focus:
-      'Bachelor programme followed through a work-study trajectory while working as a DevOps Engineer at Imas NV. The programme strengthened my software development background and connected it with professional work in automation, infrastructure, CI/CD and documentation.',
+      'Bachelor programme followed through a work-study trajectory while working as a DevOps Engineer. My DevOps role already required scripting, automation and application-level insight, and the bachelor helped me further develop those skills through software engineering, backend development, Linux, web development and project work.',
     competencies: [
       'Analyse and implement software solutions in existing application environments.',
-      'Work with backend communication, REST integration, Java systems, Maven projects and structured development.',
-      'Connect software development with DevOps practices such as CI/CD, Linux, automation, infrastructure support and monitoring.',
-      'Combine professional work, long-term study, project documentation and delivery.',
+      'Work with backend communication, REST integration, Java systems and Maven projects.',
+      'Strengthen existing DevOps experience with deeper software development, architecture and codebase analysis skills.',
+      'Apply knowledge from subjects such as advanced programming, Java web development, Linux, IoT, AI, BI and project work.',
+      'Combine study, professional work, documentation and practical project delivery.',
     ],
     technologies: [
       'Java',
-      'REST APIs',
-      'Maven',
-      'Python',
-      'CI/CD',
+      'Java Web',
       'Linux',
-      'DevOps',
-      'Documentation',
+      'Advanced Programming',
+      'Web Development',
+      'Databases / BI',
+      'IoT',
+      'AI',
     ],
   },
   {
@@ -379,16 +380,22 @@ export const education: EducationItem[] = [
     institution: 'Thomas More',
     period: 'Graduated in 2021',
     focus:
-      'Initial higher-education programme in programming, completed before starting my professional DevOps role at Imas NV.',
+      'Practice-oriented programme in applied programming. It formed my foundation in software development and led to my internship and later professional role at Imas NV.',
     competencies: [
-      'Programming fundamentals and practical software development.',
-      'Internship experience that led to a professional role at Imas NV.',
-      'Foundation for later work across software development and infrastructure.',
+      'Built practical applications using C#, WPF, ASP.NET and database concepts.',
+      'Worked with web technologies such as JavaScript, TypeScript, React and Angular.',
+      'Learned to translate requirements into working software through project-based assignments.',
+      'Completed an internship that became the starting point of my professional IT role.',
     ],
     technologies: [
-      'Programming',
-      'Software development',
-      'Internship'
+      'C#',
+      'WPF',
+      'ASP.NET',
+      'JavaScript',
+      'TypeScript',
+      'React',
+      'Angular',
+      'Databases',
     ],
   },
 ];
@@ -402,56 +409,49 @@ export const projects: Project[] = [
   {
     slug: "esf-plus-actiemin-realisation-phase",
     title: "ESF+ ActieMIN Power Apps",
-    summary:
-      "A team realisation project for an ESF+ context, building Power Apps support for stock management, reservations, product handling and related SharePoint-based workflows.",
-    role: "Power Platform / Team Member",
+    summary: "A team realisation project for ActieMIN, where a broad class team helped move existing Ninox-based workflows towards Microsoft Power Platform. Within this project, my main responsibility was the ESF+ Power Apps track, carried out with three other team members.",
+    role: "Power Platform / ESF+ Team Member",
     timeline: "Academic project: 2025 — 2026",
-    tags: ["ESF+", "Power Apps", "Power Platform", "SharePoint", "Power Automate", "Team Project"],
+    tags: ["ESF+", "ActieMIN","Power Platform", "SharePoint", "Team Project"],
     goal: [
-      "Translate stock, product and reservation processes into simple digital support for volunteers and administrators.",
-      "Build a low-code solution that uses Power Apps, SharePoint and Power Platform components instead of a custom application.",
-      "Keep the application understandable for non-technical users while still supporting structured data handling, access control and handover."
+      "Support the transition from Ninox to Microsoft 365 and Power Platform.",
+      "Create practical Power Apps support for stock, product and reservation workflows.",
+      "Use SharePoint lists as structured data sources.",
+      "Prepare the solution for use by volunteers and administrators."
     ],
-    planning: [
-      "Split the work across Power Apps screens, SharePoint list structure, data handling, access setup and documentation.",
-      "Built and tested the screens iteratively based on the required stock, product and reservation workflows.",
-      "Prepared app packages, flow exports, SharePoint deliverables and user documentation for handover."
+    approach: [
+      "Mapped the ESF+ process requirements to app screens and data structures.",
+      "Divided the work across screens, forms, SharePoint lists, validation, testing and documentation.",
+      "Built and tested the app iteratively based on feedback and workflow requirements.",
+      "Prepared delivery material for final handover."
     ],
-    results: [
-      "Delivered Power Apps screens for stock management, product lookup, product creation, stock updates and reservations.",
-      "Configured shared access for project roles and users through the Microsoft 365 and SharePoint environment.",
-      "Delivered supporting SharePoint material, including application packages, flow exports and administrator/user documentation."
+    outcome: [
+      "Delivered screens for stock management, product lookup, product creation, stock updates and reservations.",
+      "Connected the app to SharePoint lists for operational data.",
+      "Configured access for the relevant project roles and users.",
+      "Delivered app packages, flow exports, SharePoint material and user/admin documentation."
     ],
     overview: [
-      "The project supported an ESF+ initiative linked to food distribution and assistance for people in need.",
-      "Power Apps was used to support the workflows without building a full custom application from scratch.",
-      "SharePoint lists and Power Platform components were used as the basis for storing, updating and sharing project data.",
-      "The realisation phase translated the process design into usable screens, structured data handling and handover material."
+      "ActieMIN supports people in need through food distribution and related assistance initiatives.",
+      "The project replaced parts of the existing Ninox-based workflow with Microsoft Power Platform components.",
+      "The full realisation was handled by a broad class team, with separate groups responsible for different functional areas.",
+      "Our ESF+ team focused on the Power Apps implementation for stock, product, reservation and distribution processes."
     ],
     contribution: [
-      "Built and validated Power Apps screens for stock, product and reservation workflows.",
-      "Worked with SharePoint-based data structures used by the app for product, stock and reservation information.",
-      "Supported access setup and sharing of the applications with the correct project roles and user groups.",
-      "Helped verify input flows, screen behaviour and user-facing validations during testing.",
-      "Prepared delivery material such as app packages, flow exports and administrator/user documentation."
+      "Built and validated Power Apps screens.",
+      "Worked on SharePoint-backed data handling.",
+      "Implemented screen flows, forms and input validation.",
+      "Tested user flows and corrected issues during the realisation phase.",
+      "Prepared technical and user-facing handover material."
     ],
-    teamContext:
-      "Team project during the ESF+ realisation phase. The team translated the process design into working Power Apps components, SharePoint-backed data flows and handover material.",
-    evidence: [
+    teamContext: "This was a broad class-wide project for ActieMIN. My specific responsibility was the ESF+ Power Apps track, carried out with three other team members. Our work translated stock, product, reservation and distribution processes into usable Power Apps components and SharePoint-backed deliverables.",
+    artifacts: [
       "Screenshots of stock management, product management and reservation screens.",
-      "Power Apps editor screenshot showing the reservation screen structure and component tree.",
-      "SharePoint-based delivery material including app packages, flow exports and documentation.",
-      "Delivered administrator and user documentation."
+      "Power Apps editor screenshots showing screen structure and component tree.",
+      "SharePoint lists for product, stock and reservation data.",
+      "Power Automate flow exports, app packages and user/admin documentation."
     ],
-    stack: [
-      "Microsoft Power Apps",
-      "Microsoft Power Platform",
-      "Power Automate",
-      "SharePoint",
-      "Microsoft 365",
-      "SharePoint Lists",
-      "Access Management"
-    ],
+    stack: ["Microsoft Power Apps", "Microsoft 365", "SharePoint"],
     media: [
       {
         type: "image",
@@ -480,13 +480,6 @@ export const projects: Project[] = [
         alt: "Power Apps form for editing an existing ActieMin product",
         caption:
           "Product edit form with product name, promised stock and active status."
-      },
-      {
-        type: "image",
-        src: "/projects/actiemin/stock-action-selector.webp",
-        alt: "Power Apps dropdown with ActieMin stock action choices",
-        caption:
-          "Stock action selector with delivery, transfer and correction options."
       }
     ]
   },
@@ -508,12 +501,12 @@ export const projects: Project[] = [
       'Parsed .MSG files with the Simple Java Mail Outlook message parser.',
       'Added folder processing, attachment extraction, safe filenames and duplicate handling.',
     ],
-    planning: [
+    approach: [
       'Mapped the manual workflow: open .MSG files and save attachments one by one.',
       'Kept the scope narrow: choose a work folder, drop or select files and extract attachments.',
       'Validated Java libraries for local .MSG parsing.',
     ],
-    results: [
+    outcome: [
       'Desktop utility for extracting true attachments from single .MSG files or folders.',
       'Predictable output folders under a user-selected base directory.',
       'Working Windows version now used on my friend\'s laptop, where the earlier PowerShell script was no longer reliable.',
@@ -523,7 +516,7 @@ export const projects: Project[] = [
       'Batch-processes .MSG files from selected folders.',
       'Filters true attachments and writes safe, non-overwriting filenames.',
     ],
-    evidence: [
+    artifacts: [
       'JavaFX extraction workflow code example.',
       '.MSG parsing, attachment extraction and filename handling code example.',
       'Settings persistence code example for the selected output folder.',
@@ -583,45 +576,47 @@ export const projects: Project[] = [
     slug: 'pico-door-alarm',
     title: 'Pico Door Alarm',
     summary:
-      'A Pico W/H door alarm prototype that evolved into a soldered, 3D-printed MicroPython build with Telegram alerts through the Home Telegram Bot REST API endpoint.',
+      'A Pico W/H door alarm prototype that evolved from a breadboard proof of concept into a soldered, 3D-printed MicroPython build with local feedback and Telegram alerts through a REST endpoint.',
     role: 'Embedded / Home Automation Developer',
     timeline: 'Personal project: 2024 — 2025',
     tags: ['MicroPython', 'Pico W/H', 'REST', 'IoT'],
     goal: [
       'Detect door activity with a small embedded setup.',
-      'Give local visual and audio feedback for alarm and safety states.',
-      'Send selected alarm and safety messages through the Home Telegram Bot REST API endpoint.',
+      'Provide local visual and audio feedback for alarm and status states.',
+      'Send selected notifications through the Home Telegram Bot REST API endpoint.',
+      'Create a more robust physical prototype with soldered electronics and a 3D-printed enclosure.',
     ],
     contribution: [
-      'Built the Pico W/H control logic for sensor input, local indicators, buzzer behavior and mode handling.',
-      'Implemented alarm, muted and safety-oriented states without exposing the full operational sequence publicly.',
-      'Connected the device to the Home Telegram Bot REST API endpoint over WiFi.',
+      'Built the Pico W/H firmware for sensor input, mode handling, LEDs and buzzer feedback.',
+      'Implemented WiFi connectivity and REST calls for Telegram alert delivery.',
+      'Reworked the hardware from a breadboard setup to a soldered prototype board.',
+      'Designed and tested a 3D-printed enclosure for the final mounted prototype.',
     ],
-    planning: [
-      'Built v1 around September 2024 as a rough breadboard proof of concept with distance-based detection and Telegram alerts.',
+    approach: [
+      'Built v1 around September 2024 as a breadboard proof of concept with distance-based detection and Telegram alerts.',
       'Reworked v2 around November 2024 with a magnetic contact sensor and a soldered prototype board.',
-      'Moved from CircuitPython to MicroPython because the first version did not stay reliably connected on my Omada WiFi setup.',
-      'Designed a FreeCAD 3D-printed enclosure around December 2024 and refined the case and firmware by May 2025.',
+      'Moved from CircuitPython to MicroPython after reliability issues with the first WiFi implementation on my Omada network.',
+      'Designed the enclosure in FreeCAD around December 2024 and refined the case, wiring and firmware by May 2025.',
     ],
-    results: [
-      'Working door alarm prototype with stable WiFi notifications through the Home Telegram Bot REST API endpoint.',
-      'Separate alarm and safety demonstrations can show the behaviour without revealing the full setup.',
-      'Clear physical status feedback without needing to open an app.',
+    outcome: [
+      'Working door alarm prototype with local LED and buzzer feedback.',
+      'Stable WiFi notifications through the Home Telegram Bot REST API endpoint.',
+      'Mounted prototype with soldered electronics, separate power board and 3D-printed housing.',
     ],
     overview: [
-      'Pico W/H firmware with WiFi and REST calls.',
-      'Magnetic contact input with local LED and buzzer feedback.',
-      'Home Telegram Bot integration for selected alert and safety messages.',
+      'The project combines a Raspberry Pi Pico W/H, MicroPython firmware, a magnetic contact sensor, LEDs, a buzzer and REST-based Telegram notifications.',
+      'The build evolved through multiple iterations: breadboard prototype, soldered board, improved power setup and 3D-printed enclosure.',
+      'The final version provides both local status feedback and remote alert messages through the Home Telegram Bot.',
     ],
-    evidence: [
-      'Public code snippets show mode timing, feedback patterns and rate-limited REST notifications.',
-      'Photos show the evolution from breadboard prototype to soldered board, power board and 3D-printed enclosure.',
-      'Connected the device to the Home Telegram Bot REST API endpoint for selected alert delivery.',
+    artifacts: [
+      'Public code snippets for mode timing, feedback patterns and rate-limited REST notifications.',
+      'Photos showing the evolution from breadboard prototype to soldered board, power board and mounted enclosure.',
+      'Telegram message screenshot showing selected alert delivery through the Home Telegram Bot.',
     ],
     customTextSection: {
       title: 'Public demo scope',
       body:
-        'The public portfolio omits source code, exact timing, wiring details and the complete operating sequence. It shows the concept through architecture-level notes and isolated media fragments, while deeper technical context is reserved for a private jury moment.',
+        'The public portfolio intentionally limits the technical detail shown for this alarm project. Full source code, exact wiring, timing values, internal mode logic and the complete operating sequence are not published. The demo focuses on the concept, architecture, build evolution, sanitized code excerpts and selected media, while the full technical explanation can be discussed privately during the jury moment.',
     },
     stack: [
       'Raspberry Pi Pico W/H',
@@ -632,6 +627,8 @@ export const projects: Project[] = [
       'Magnetic Switch',
       'LEDs',
       'Buzzer',
+      'FreeCAD',
+      '3D Printing',
       'Home Telegram Bot',
     ],
     media: [
@@ -689,14 +686,14 @@ export const projects: Project[] = [
         src: '/projects/home-alarm/message_telegram_bot.webp',
         alt: 'Telegram messages from the Pico door alarm',
         caption:
-          'Telegram alert flow from the Home Telegram Bot, showing the door alarm message and the safety-mode acknowledgement.',
+          'Telegram alert flow from the Home Telegram Bot, showing selected door alarm and safety-mode messages.',
       },
     ],
     codeExamples: [
       {
         title: 'Mode orchestration excerpt',
         description:
-          'Public firmware excerpt showing how the alarm, safety and feedback modes are coordinated without exposing the complete operating sequence.',
+          'Sanitized firmware excerpt showing how alarm, status and feedback modes are coordinated.',
         fileName: 'main.py',
         language: 'py',
         sourcePath: 'home-alarm/main.py',
@@ -712,7 +709,7 @@ export const projects: Project[] = [
       {
         title: 'WiFi and REST client',
         description:
-          'Sanitized client code for WiFi connection, reconnect checks and rate-limited alert posts.',
+          'Sanitized client code for WiFi connection handling, reconnect checks and rate-limited alert posts.',
         fileName: 'connection.py',
         language: 'py',
         sourcePath: 'home-alarm/connection.py',
@@ -738,12 +735,12 @@ export const projects: Project[] = [
       'Added user and chat validation based on configured Telegram users.',
       'Deployed the service on a Raspberry Pi 5 (NetBox) with Podman and systemd Quadlet.',
     ],
-    planning: [
+    approach: [
       'Started with the door alarm notification use case.',
       'Separated internal REST calls from public Telegram bot interaction.',
       'Kept the service small so other homelab scripts and devices can call it easily.',
     ],
-    results: [
+    outcome: [
       'Working notification API used by the door alarm project.',
       'Telegram commands for basic interaction, including retrieving the current home public IP.',
       'Support for text alerts, system messages and photo uploads.',
@@ -753,7 +750,7 @@ export const projects: Project[] = [
       'Telegram bot polling for validated commands.',
       'Runs as a Podman/systemd Quadlet service on a Raspberry Pi 5 inside the homelab.',
     ],
-    evidence: [
+    artifacts: [
       'FastAPI message and media endpoint code example.',
       'Telegram user and chat validation code example.',
       'Async startup code for Telegram polling and Uvicorn.',
@@ -808,60 +805,47 @@ export const projects: Project[] = [
     slug: 'ar-bowling-game',
     title: 'AR Bowling Game',
     summary:
-      'A school team project: an AR bowling game in Unity, wrapped in Flutter, with a Spring backend for users, game sessions, scores and notifications.',
-    role: 'Backend / Integration Developer',
+      'A school team project: an AR bowling game built in Unity and wrapped in Flutter, with a Spring backend for users, sessions, scores and notifications. My main work was the Unity gameplay layer, Flutter integration and deployment support.',
+    role: 'Unity / Frontend / Deployment Support',
     timeline: 'Academic project: 2024',
-    tags: ['Unity', 'Flutter', 'Spring Boot', 'AR', 'Integration'],
+    tags: ['Unity', 'Flutter', 'Spring Boot', 'AR', 'Docker'],
     goal: [
-      'Build a playable AR bowling prototype for an arcade-style flow.',
-      'Connect Unity gameplay to a Flutter wrapper for login, navigation and game flow.',
-      'Store user, session and score data through Spring backend services.',
-      'Integrate the mobile frontend, Unity layer and backend APIs into one working prototype.',
+      'Build a playable AR bowling prototype for a mobile arcade-style flow.',
+      'Run Unity-based AR gameplay inside a Flutter application.',
+      'Connect the mobile app, Unity gameplay and backend services into one working prototype.',
+      'Make the project testable and demonstrable on real phones.',
     ],
     contribution: [
-      'Took responsibility for backend integration and configuration work across gateway routing, user/game endpoints, MongoDB configuration and Docker setup.',
-      'Worked on the Flutter-Unity communication layer, including data passed from Unity gameplay back to the Flutter wrapper.',
-      'Connected and tested the frontend, Unity gameplay and backend APIs during final integration.',
-      'Stabilized the app during final testing by resolving configuration, routing and communication issues between the different layers.',
+      'Implemented most of the Unity gameplay layer with AR scene logic and C# scripts.',
+      'Wrote integration code to make the Unity game fit into the Flutter app flow.',
+      'Contributed to the Flutter frontend together with my teammate.',
+      'Helped with Docker and Docker Compose setup for the backend environment.',
+      'Hosted the backend temporarily on my homelab with port forwarding for mobile testing and the school demo.',
     ],
     teamContext:
-      'Team project with one fellow student. My focus was integration work: backend connectivity, gateway and service configuration, Docker setup and the Flutter-Unity communication flow.',
-    planning: [
-      'Split the work into a Flutter/Unity frontend and Spring backend services.',
-      'Used Unity and C# for gameplay, with Flutter handling the arcade-style app flow.',
-      'Placed user, game data and notification services behind a Spring Cloud Gateway.',
-      'Validated the integration path between the Flutter wrapper, Unity gameplay and backend services during final testing.',
+      'Team project with one fellow student. My teammate mainly handled the backend services and also contributed significantly to the frontend. My focus was on Unity gameplay and scripting, Flutter integration, frontend work and deployment support.',
+    approach: [
+      'Built the AR bowling scene and gameplay behaviour in Unity.',
+      'Used Flutter for login, navigation and app flow around the game.',
+      'Packaged the backend with Docker Compose for easier setup.',
     ],
-    results: [
-      'Working AR bowling prototype running Unity gameplay through the Flutter app.',
-      'Backend services for users, sessions, scores and notifications.',
-      'Configured gateway routing and service connectivity for the backend APIs.',
-      'Practical experience integrating mobile, game and backend parts in a small team.',
+    outcome: [
+      'Working AR bowling prototype running Unity gameplay through Flutter.',
+      'Playable mobile flow with login, game start and score communication.',
+      'Backend environment runnable through Docker Compose.',
     ],
     overview: [
       'Unity AR gameplay with C# scripts.',
       'Flutter wrapper for login, navigation and app flow.',
-      'Spring backend with API gateway, MySQL and MongoDB.',
-      'Docker-based setup for backend service configuration and local testing.',
+      'Spring backend for users, sessions, scores and notifications.',
+      'Docker-based setup for local testing and temporary homelab deployment.',
     ],
-    evidence: [
+    artifacts: [
       'Frontend and backend repositories.',
-      'Commit history for backend integration, configuration, Docker setup and Flutter-Unity communication.',
-      'Screenshot and demo video of the prototype.',
+      'Unity, Flutter integration and Docker-related commit history.',
+      'Screenshot and demo video of the prototype running on a phone.',
     ],
-    stack: [
-      'Unity',
-      'C#',
-      'Flutter',
-      'Dart',
-      'Vuforia',
-      'Spring Boot',
-      'Spring Cloud Gateway',
-      'MySQL',
-      'MongoDB',
-      'Docker',
-      'GitHub Actions',
-    ],
+    stack: ['Unity', 'C#', 'Flutter', 'Dart', 'Vuforia', 'Spring Boot', 'Docker', 'Docker Compose'],
     links: [
       {
         label: 'Backend repository',
@@ -885,14 +869,14 @@ export const projects: Project[] = [
         src: '/projects/ar-game/app-in-development.webp',
         alt: 'AR bowling game app in development',
         caption:
-          'Screenshot of the AR bowling application in development, showing Unity game studio with the bowling game scene and C# scripts for game logic.',
+          'Screenshot of the AR bowling application in development, showing the Unity editor with the bowling scene and C# scripts for game logic.',
       },
       {
         type: 'video',
         src: '/projects/ar-game/OpnameBowlingGame.mp4',
         alt: 'AR bowling game app in action video',
         caption:
-          'Short demo video showing the AR bowling app in action, including the Unity gameplay running through the Flutter application.',
+          'Short demo video showing the AR bowling app in action, including Unity gameplay running through the Flutter application.',
       },
     ],
   },
@@ -902,7 +886,7 @@ export const projects: Project[] = [
     summary:
       'A school IoT assignment using a Raspberry Pi Pico, CircuitPython, analog input, PWM output, sonar measurement and RGB LED feedback.',
     role: 'Software Development Student',
-    timeline: 'Academic year: 2024',
+    timeline: 'Academic project: 2024',
     tags: ['IoT', 'CircuitPython', 'Raspberry Pi Pico', 'Sensors'],
     goal: [
       'Build a breadboard setup with a Raspberry Pi Pico, sensors and LEDs.',
@@ -914,12 +898,12 @@ export const projects: Project[] = [
       'Implemented CircuitPython for analog reading, PWM control, blinking, sonar measurement and RGB states.',
       'Documented the circuit, code, tests, photos, video and self-evaluation.',
     ],
-    planning: [
+    approach: [
       'Translated the hardware requirements into a breadboard circuit and diagram.',
       'Built the software in small parts: potentiometer, PWM, blinking LED, sonar and RGB feedback.',
       'Verified behavior through terminal output, photos and video.',
     ],
-    results: [
+    outcome: [
       'Potentiometer input controlled LED brightness through PWM.',
       'Threshold logic triggered a second blinking LED.',
       'Sonar distance ranges were shown through RGB LED colors.',
@@ -930,7 +914,7 @@ export const projects: Project[] = [
       'PWM white LED, threshold red LED and RGB LED feedback.',
       'HC-SR04 sonar distance measurement.',
     ],
-    evidence: [
+    artifacts: [
       'CircuitPython source code',
       'Electrical and component diagrams',
       'Photos of the breadboard setup',
@@ -991,12 +975,12 @@ export const projects: Project[] = [
       'Ran services such as GitLab, a wiki, Nexus, Ollama, databases and temporary test apps with Podman.',
       'Automated backups and maintenance with systemd timers, rsync, Bash and Python.',
     ],
-    planning: [
+    approach: [
       'Used Podman before adding orchestration, because Kubernetes/OKD is not needed for the current workload.',
       'Used macvlan networking for services that need their own local IP.',
       'Kept services internal-only and accessed remotely through VPN.',
     ],
-    results: [
+    outcome: [
       'Usable local environment for private tools, AI tests, backups and learning.',
       'Scheduled backups to a Synology DS423+ NAS during the day.',
       'Clear next step toward a single-node OKD setup when the added complexity becomes useful.',
@@ -1006,9 +990,11 @@ export const projects: Project[] = [
       'Synology DS423+ as a separate storage and backup target.',
       'TP-Link Omada router and switching layer for the internal network setup.',
     ],
-    evidence: [
+    artifacts: [
       'Photos of the physical server, NAS and network shelf.',
       'Python backup scheduler with JSON configs, retention cleanup, NFS mount checks and dynamic schedule reloads.',
+      'Cockpit, GitLab and Telegram screenshots showing running services, project groups and CPU alert delivery.',
+      'Python CPU threshold alert script that posts warning messages to the internal homelab alert API.',
       'Internal-only service approach with VPN access instead of public exposure.',
     ],
     stack: [
@@ -1021,6 +1007,8 @@ export const projects: Project[] = [
       'GitLab',
       'Nexus',
       'Ollama',
+      'Cockpit',
+      'Telegram Bot',
       'macvlan',
       'Synology NAS',
       'TP-Link Omada',
@@ -1051,6 +1039,27 @@ export const projects: Project[] = [
         alt: 'Synology NAS backup target',
         caption: 'Synology NAS used as a separate backup target for the homelab platform.',
       },
+      {
+        type: 'image',
+        src: '/projects/homelab/podman-container-overview.webp',
+        alt: 'Cockpit Podman container overview for homelab services',
+        caption:
+          'Cockpit Podman overview showing service pods and containers such as GitLab, GPT, MQTT, Nexus and wiki with CPU, memory and running state.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/gitlab-groups-overview.webp',
+        alt: 'Self-hosted GitLab groups overview for the home network',
+        caption:
+          'Self-hosted GitLab instance for the home network, with grouped repositories for IoT, games, software, bots, Java, Python, .NET, tools and DevOps.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/telegram-cpu-alert.webp',
+        alt: 'Telegram CPU threshold alert from the homelab bot',
+        caption:
+          'Telegram alert from the home assistant bot notifying that homelab CPU usage exceeded the configured threshold.',
+      },
     ],
     codeExamples: [
       {
@@ -1060,6 +1069,14 @@ export const projects: Project[] = [
         fileName: 'backupsystem.py',
         language: 'py',
         sourcePath: 'homelab/backupsystem.py',
+      },
+      {
+        title: 'CPU threshold alert sender',
+        description:
+          'Python helper that reads CPU usage from /proc/stat, checks a configurable threshold and posts a warning to the internal homelab alert API.',
+        fileName: 'telegram-alert-post.py',
+        language: 'py',
+        sourcePath: 'homelab/telegram-alert-post.py',
       },
     ],
   },
