@@ -1653,6 +1653,39 @@ select option {
   border-bottom: 1px solid var(--panel-border);
 }
 
+.media-video-play-indicator {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  z-index: 2;
+  display: grid;
+  width: 4rem;
+  height: 4rem;
+  place-items: center;
+  color: var(--heading);
+  background: color-mix(in srgb, var(--bg-elevated) 88%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 35%, var(--panel-border));
+  border-radius: 999px;
+  box-shadow: 0 1rem 2.5rem color-mix(in srgb, black 24%, transparent);
+  transform: translate(-50%, -50%);
+  transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+}
+
+.media-video-play-indicator::before {
+  content: "";
+  width: 0;
+  height: 0;
+  margin-left: 0.22rem;
+  border-block: 0.68rem solid transparent;
+  border-left: 1.05rem solid currentColor;
+}
+
+.project-image-carousel-trigger:hover .media-video-play-indicator,
+.project-image-carousel-trigger:focus-visible .media-video-play-indicator {
+  background: color-mix(in srgb, var(--accent) 18%, var(--bg-elevated));
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--panel-border));
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
 .project-image-carousel-trigger:focus-visible {
   outline: 3px solid color-mix(in srgb, var(--accent) 70%, white);
   outline-offset: -3px;

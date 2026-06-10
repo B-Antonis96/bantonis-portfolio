@@ -69,9 +69,12 @@ export default function ProjectImageCarousel({
           ) : null}
 
           {mediaItem.type === 'video' ? (
-            <video className="media-video" muted playsInline preload="metadata">
-              <source src={mediaItem.src} />
-            </video>
+            <>
+              <video className="media-video" muted playsInline preload="metadata">
+                <source src={mediaItem.src} />
+              </video>
+              <span className="media-video-play-indicator" aria-hidden="true" />
+            </>
           ) : null}
 
           {mediaItem.type === 'embed' ? (
