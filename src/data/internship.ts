@@ -65,50 +65,50 @@ export const internshipCaseStudy: InternshipCaseStudy = {
     'Documented reusable migration steps, technical guidelines and examples for future Fenics migrations.',
   ],
   documents: [
-    {
-      title: 'Project Plan',
-      description:
-        'Planning document describing the internship context, objectives, scope and project follow-up.',
-      href: '/protected-documents/Projectplan.pdf',
-      format: 'PDF',
-      required: true,
-      available: true,
-      openInNewTab: true,
-      passwordProtected: true,
-    },
-    {
-      title: 'Realization Document',
-      description:
-        'Realization document describing the migration pattern, implementation, validation and results.',
-      href: '/protected-documents/Realisatiedocument.pdf',
-      format: 'PDF',
-      required: true,
-      available: true,
-      openInNewTab: true,
-      passwordProtected: true,
-    },
-    {
-      title: 'Reflection',
-      description:
-        'Reflection document describing the technical outcomes, personal growth and lessons learned.',
-      href: '/protected-documents/Reflectiedocument.pdf',
-      format: 'PDF',
-      required: true,
-      available: true,
-      openInNewTab: true,
-      passwordProtected: true,
-    },
-    {
-      title: 'Internship Report',
-      description:
-        'Final internship report bringing together the internship assignment, implementation, workflow and results.',
-      href: '/protected-documents/Stageverslag.pdf',
-      format: 'PDF',
-      required: false,
-      available: true,
-      openInNewTab: true,
-      passwordProtected: true,
-    },
+  {
+    title: 'Project Plan',
+    description:
+      'Initial project document defining the internship context, modernization goals, scope, planning, business case and follow-up approach.',
+    href: '/protected-documents/Projectplan.pdf',
+    format: 'PDF',
+    required: true,
+    available: true,
+    openInNewTab: true,
+    passwordProtected: true,
+  },
+  {
+    title: 'Realization Document',
+    description:
+      'Technical realization document describing the implemented RMI-to-REST migration pattern, transition architecture, validation approach and supporting developer tooling.',
+    href: '/protected-documents/Realisatiedocument.pdf',
+    format: 'PDF',
+    required: true,
+    available: true,
+    openInNewTab: true,
+    passwordProtected: true,
+  },
+  {
+    title: 'Reflection',
+    description:
+      'Reflection document evaluating the project outcomes, technical challenges, personal growth, collaboration and lessons learned during the internship.',
+    href: '/protected-documents/Reflectiedocument.pdf',
+    format: 'PDF',
+    required: true,
+    available: true,
+    openInNewTab: true,
+    passwordProtected: true,
+  },
+  {
+    title: 'Internship Report',
+    description:
+      'Chronological internship log with bi-weekly progress updates, documenting daily work, technical findings, decisions and follow-up throughout the internship.',
+    href: '/protected-documents/Stageverslag.pdf',
+    format: 'PDF',
+    required: false,
+    available: true,
+    openInNewTab: true,
+    passwordProtected: true,
+  },
   ],
   navigation: {
     backHomeLabel: 'Back to home',
