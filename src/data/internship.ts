@@ -101,7 +101,7 @@ export const internshipCaseStudy: InternshipCaseStudy = {
     {
       title: 'Internship Report',
       description:
-        'Final internship report bringing together the internship assignment, implementation, results and reflection.',
+        'Final internship report bringing together the internship assignment, implementation, workflow and results.',
       href: '/protected-documents/Stageverslag.pdf',
       format: 'PDF',
       required: false,
