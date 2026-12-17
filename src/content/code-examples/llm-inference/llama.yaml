@@ -1,0 +1,112 @@
+# llama.cpp (llama-server in router mode) on the RTX 5060 Ti (16 GB, Blackwell). Shares the GPU with
+# an image model through time-slicing, which shares no memory. Serves every model behind the API gateway;
+# loads them on demand and unloads the least recently used one when the GPU is full
+# (--models-memory-margin, which only sees its own models).
+# Presets: llama/models.ini. GGUF files: llama/models.txt, downloaded by the init container.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: llama-models
+spec:
+  storageClassName: ssd-2tb
+  accessModes: [ReadWriteOnce]
+  resources:
+    requests:
+      storage: 60Gi                   # local-path does not enforce (or resize) this: ~99 GB of GGUF today
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: llama
+spec:
+  selector:
+    app: llama
+  ports:
+    - name: http
+      port: 8080
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: llama
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate                    # one GPU, RWO volume
+  selector:
+    matchLabels:
+      app: llama
+  template:
+    metadata:
+      labels:
+        app: llama
+    spec:
+      runtimeClassName: nvidia
+      initContainers:
+        # Missing GGUF files from HuggingFace (first run: ~99 GB). Same image: it ships bash + curl.
+        - name: download
+          image: ghcr.io/ggml-org/llama.cpp:server-cuda12-b13004
+          command: ["bash", "/config/download.sh"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: models
+              mountPath: /models
+      containers:
+        - name: llama
+          # CUDA 12 build. Kernels the build has no native code for are compiled from PTX on first use
+          # and cached on the PVC (CUDA_CACHE_PATH), so only the very first start is slow (again after
+          # every llama.cpp upgrade).
+          # b13004 (2026-12-05): newest published CUDA 12 image with Qwen4 support (#33626, b12969+).
+          # Before: b11960 (2026-10-28).
+          image: ghcr.io/ggml-org/llama.cpp:server-cuda12-b13004
+          # llama.cpp takes "--flag value" as two arguments; "--flag=value" is rejected.
+          # --models-max = number of presets, so the count never limits; VRAM decides via
+          # --models-memory-margin (MiB kept free on the GPU, least recently used models unloaded).
+          # Not 0 ("unlimited" per the docs): b11960 refused load-on-startup then ("2 exceeds 0").
+          args:
+            - --host
+            - 0.0.0.0
+            - --port
+            - "8080"
+            - --models-preset
+            - /config/models.ini
+            - --models-max
+            - "5"
+            - --models-memory-margin
+            - "256"
+          env:
+            - name: CUDA_CACHE_PATH
+              value: /models/.cuda-cache
+            - name: CUDA_CACHE_MAXSIZE
+              value: "4294967296"
+          ports:
+            - name: http
+              containerPort: 8080
+          readinessProbe:
+            httpGet: {path: /health, port: http}
+            periodSeconds: 10
+          resources:
+            requests:
+              cpu: "1"
+              memory: 12Gi                    # main model (Q4): experts that do not fit the GPU (~9-10 GB)
+            limits:
+              # Qwen4: ~10 GB of experts + the rows of its 11.5 GB engram read so far (page cache).
+              memory: 44Gi
+              nvidia.com/gpu: 1
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: models
+              mountPath: /models
+      volumes:
+        - name: config
+          configMap:
+            name: llama-config
+        - name: models
+          persistentVolumeClaim:
+            claimName: llama-models

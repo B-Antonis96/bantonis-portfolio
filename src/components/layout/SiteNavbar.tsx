@@ -48,7 +48,8 @@ export default function SiteNavbar() {
     >
       <Container>
         <Navbar.Brand href="/" className="fw-semibold">
-          {navigationContent.brandLabel}
+          <span className="navbar-brand-prefix">{navigationContent.brandPrefix}</span>
+          {navigationContent.brandName}
         </Navbar.Brand>
         <Navbar.Toggle aria-controls="nav" className="navbar-toggler-custom" />
         <Navbar.Collapse id="nav" className="navbar-collapse-custom">

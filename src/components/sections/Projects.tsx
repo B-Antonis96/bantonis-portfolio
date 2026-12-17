@@ -18,11 +18,13 @@ import { getTextItems, hasText } from '@/utils/content';
 ///////////////////////
 
 // Type ProjectsProps: Makes the project list usable as a homepage section and standalone page.
+// Pass slugs to show only those projects, in that order, with a link to the full list.
 type ProjectsProps = {
   heading?: string;
   backHref?: string;
   backLabel?: string;
   pageIntro?: boolean;
+  slugs?: string[];
 };
 
 ///////////////////////
@@ -32,6 +34,17 @@ type ProjectsProps = {
 // Method getProjectPreviewImage: Uses the first image media item as the compact project preview.
 function getProjectPreviewImage(project: Project): MediaItem | undefined {
   return project.media?.find((item) => item.type === 'image');
+}
+
+// Method getVisibleProjects: Returns all projects, or only the requested slugs in the given order.
+function getVisibleProjects(slugs?: string[]): Project[] {
+  if (!slugs) {
+    return projects;
+  }
+
+  return slugs
+    .map((slug) => projects.find((project) => project.slug === slug))
+    .filter((project): project is Project => Boolean(project));
 }
 
 ///////////////////////////
@@ -44,7 +57,10 @@ export default function Projects({
   backHref,
   backLabel,
   pageIntro = false,
+  slugs,
 }: ProjectsProps) {
+  const visibleProjects = getVisibleProjects(slugs);
+
   return (
     <section id="projects" className={pageIntro ? 'section section-with-back-link' : 'section'}>
       {pageIntro ? (
@@ -53,9 +69,16 @@ export default function Projects({
         <Container>
           <div className="section-head-wrap portfolio-header">
             <Row className="align-items-end g-3 mb-4">
-              <Col lg={9}>
+              <Col>
                 <h2 className="fw-bold mb-1">{heading}</h2>
               </Col>
+              {slugs ? (
+                <Col xs="auto">
+                  <Link href="/projects/" className="btn btn-outline-light btn-sm">
+                    {projectsBrowserContent.allProjectsLabel}
+                  </Link>
+                </Col>
+              ) : null}
             </Row>
           </div>
         </Container>
@@ -63,7 +86,7 @@ export default function Projects({
 
       <Container>
         <div className="portfolio-list project-preview-list">
-          {projects.map((project) => {
+          {visibleProjects.map((project) => {
             const previewImage = getProjectPreviewImage(project);
             const visibleTags = getTextItems(project.tags);
 
@@ -87,7 +110,9 @@ export default function Projects({
                         alt={previewImage.alt ?? project.title}
                         fill
                         sizes="(max-width: 767px) 100vw, (max-width: 1199px) 50vw, 33vw"
-                        className="project-preview-image"
+                        className={previewImage.previewFit === 'contain'
+                          ? 'project-preview-image project-preview-image-contain'
+                          : 'project-preview-image'}
                       />
                     </Link>
                   ) : null}

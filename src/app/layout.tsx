@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
-import CookieNotice from "@/components/layout/CookieNotice";
 import { layoutContent, siteMetadata } from "@/data/site";
 import { getMetadataBase } from "@/utils/metadata";
 
@@ -59,7 +58,7 @@ export const metadata: Metadata = {
 //// ROOT LAYOUT COMPONENT ///
 ///////////////////////////
 
-// Component RootLayout: Places global HTML, the theme-init script, skip link, and cookie notice.
+// Component RootLayout: Places global HTML, the theme-init script, and skip link.
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -97,7 +96,6 @@ export default function RootLayout({
           {layoutContent.skipToContentLabel}
         </a>
         {children}
-        <CookieNotice />
       </body>
     </html>
   );

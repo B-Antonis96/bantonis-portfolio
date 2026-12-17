@@ -5,7 +5,8 @@
 // Block siteMetadata: Base details for browser metadata and social previews.
 export const siteMetadata = {
   title: 'Bryan Antonis',
-  description: 'Bachelor Portfolio',
+  description:
+    'DevOps engineer building Kubernetes platforms and running self-hosted LLM inference on my own hardware.',
   siteUrl: 'https://bryanantonis.com',
   socialImagePath: '/og-avatar.jpg'
 };
@@ -24,12 +25,14 @@ export const layoutContent = {
 ////////////////////////////
 
 // Block navigationContent: Defines the brand label and main links for site navigation.
+// The prefix is hidden on narrow screens so the brand and menu button share one line.
 export const navigationContent = {
-  brandLabel: 'Portfolio: <Bantonis/>',
+  brandPrefix: 'Portfolio: ',
+  brandName: '<Bantonis/>',
   links: [
     { href: '/', label: 'Home' },
     { href: '/#profile', label: 'Profile' },
-    { href: '/internship/', label: 'Internship' },
+    { href: '/experience/', label: 'Experience' },
     { href: '/projects/', label: 'Projects' }
   ],
 };
@@ -43,18 +46,6 @@ export const themeToggleContent = {
   ariaLabel: 'Toggle theme',
   lightLabel: '☀️ Light',
   darkLabel: '🌙 Dark'
-};
-
-///////////////////////////////
-//// COOKIE NOTICE CONTENT ///
-///////////////////////////////
-
-// Block cookieNoticeContent: Copy for the privacy and cookie information at the bottom of the page.
-export const cookieNoticeContent = {
-  title: 'Quick note:',
-  body:
-    'No tracking cookies are used on this site. This banner is just here to satisfy legal requirements and to let you know that I care about your privacy.',
-  dismissLabel: 'Dismiss'
 };
 
 //////////////////////
@@ -73,6 +64,8 @@ export const footerContent = {
 // Block projectsBrowserContent: Labels and templates for project list cards.
 export const projectsBrowserContent = {
   defaultHeading: 'Selected Projects',
+  featuredHeading: 'Featured projects',
+  allProjectsLabel: 'All projects',
   viewDetailsLabel: 'View details',
   roleLabel: 'Role',
   timelineLabel: 'Timeline',
@@ -95,12 +88,10 @@ export const documentListContent = {
 export const pageContent = {
   experience: {
     metadataTitle: 'Experience — Bryan Antonis',
-    metadataDescription: 'A concise overview of work experience, roles, and deliveries.',
+    metadataDescription: 'Work experience, technical scope and education of Bryan Antonis, DevOps engineer.',
     heading: 'Experience',
     backHomeLabel: 'Back to profile',
     educationHeading: 'Education',
-    educationSubheading:
-      'Bachelor Software Development background connected to a DevOps-oriented technical profile.',
     sectionLabels: {
       focus: 'Focus',
       competencies: 'Relevant competencies',
@@ -109,8 +100,8 @@ export const pageContent = {
   },
   projects: {
     metadataTitle: 'Projects — Bryan Antonis',
-    metadataDescription: 'Selected projects with context, media, and outcomes.',
-    heading: 'Selected Projects',
+    metadataDescription: 'Platform, automation and self-hosted AI projects by Bryan Antonis.',
+    heading: 'Projects',
     backHomeLabel: 'Back to home'
   },
   projectDetail: {
@@ -131,11 +122,26 @@ export const pageContent = {
       contribution: 'My contribution',
       teamContext: 'Team context',
       artifacts: 'Artifacts',
-      codeExamples: 'Code examples/ Source Code',
+      codeExamples: 'Code examples',
       stack: 'Technology stack',
       tags: 'Tags',
       documents: 'Documents',
       media: 'Preview'
     },
   },
+};
+
+//////////////////////////
+//// NOT FOUND CONTENT ///
+//////////////////////////
+
+// Block notFoundContent: Copy for the 404 page, written as terminal output.
+export const notFoundContent = {
+  metadataTitle: 'Page not found | Bryan Antonis',
+  command: 'cd',
+  message: 'No such file or directory',
+  heading: 'This page does not exist (anymore).',
+  body: 'The link may be outdated or mistyped. Everything that is still here can be reached from the pages below.',
+  homeLabel: 'Home',
+  projectsLabel: 'Projects',
 };

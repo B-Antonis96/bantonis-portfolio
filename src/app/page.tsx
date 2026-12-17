@@ -1,6 +1,9 @@
 import SitePageShell from '@/components/layout/SitePageShell';
 import Hero from '@/components/sections/Hero';
 import Profile from '@/components/sections/Profile';
+import Projects from '@/components/sections/Projects';
+import { homeContent } from '@/data/portfolio';
+import { projectsBrowserContent } from '@/data/site';
 
 //////////////////////////////////
 //// HOME SCROLL RESET SCRIPT ///
@@ -49,7 +52,7 @@ const homeReloadScrollReset = `
 //// HOME PAGE COMPONENT ///
 ////////////////////////
 
-// Component HomePage: Combines the hero, terminal-gated about section, and reload scroll fix.
+// Component HomePage: Combines the hero, terminal-gated profile, featured projects, and reload scroll fix.
 export default function HomePage() {
   return (
     <SitePageShell>
@@ -57,6 +60,10 @@ export default function HomePage() {
         <script dangerouslySetInnerHTML={{ __html: homeReloadScrollReset }} />
         <Hero />
         <Profile />
+        <Projects
+          heading={projectsBrowserContent.featuredHeading}
+          slugs={homeContent.featuredProjectSlugs}
+        />
       </>
     </SitePageShell>
   );
