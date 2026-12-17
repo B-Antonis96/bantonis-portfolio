@@ -285,8 +285,8 @@ export const skillGroups: SkillGroup[] = [
     items: ['GitLab (admin)', 'Jenkins', 'Tekton', 'Ansible', 'Python', 'Bash'],
   },
   {
-    title: 'Observability & security',
-    items: ['Elasticsearch', 'Logstash', 'Kibana', 'Fleet & Beats', 'Prometheus', 'Grafana', 'Internal PKI / SSL', 'OpenBao'],
+    title: 'Operations & security',
+    items: ['Incident response', 'Disaster recovery', 'Elasticsearch', 'Logstash', 'Kibana', 'Fleet & Beats', 'Prometheus', 'Grafana', 'Internal PKI / SSL', 'OpenBao'],
   },
   {
     title: 'Also',
@@ -327,11 +327,14 @@ export const experience: ExperienceItem[] = [
       {
         label: 'Selected work',
         items: [
+          'Handled incident response and recovery on production Ceph storage and OpenShift clusters.',
+          'Restored business-critical systems from backups under time pressure.',
+          'Designed and tested backup and recovery procedures, so restores work when they are needed.',
           'Automated recurring infrastructure and application tasks with Ansible, scripting and CI/CD tooling.',
           'Distribute software, configuration and own services to private-cloud VMs and devices with Ansible.',
           'Manage logging and monitoring with the Elastic Stack: Elasticsearch, Logstash, Kibana, Fleet, Beats and Elastic Agent.',
           'Run an internal certificate authority, so internal services use SSL everywhere.',
-          'Worked on Jenkins and Tekton pipelines, contributed to environment automation for ERP servers and container platforms, and wrote documentation others can rely on.',
+          'Worked on Jenkins and Tekton pipelines, contributed to environment automation for application servers and container platforms, and wrote documentation others can rely on.',
           'Supported technical troubleshooting for colleagues and platform-related issues.',
         ],
       },
