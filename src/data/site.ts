@@ -6,7 +6,7 @@
 export const siteMetadata = {
   title: 'Bryan Antonis',
   description:
-    'DevOps engineer building Kubernetes platforms and running self-hosted LLM inference on my own hardware.',
+    'DevOps engineer since 2021, building Kubernetes platforms and running self-hosted LLM inference on my own hardware.',
   siteUrl: 'https://bryanantonis.com',
   socialImagePath: '/og-avatar.jpg'
 };

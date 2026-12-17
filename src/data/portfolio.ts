@@ -140,6 +140,7 @@ export type EducationItem = {
   institution: string;
   period: string;
   note?: string;
+  description?: string;
 };
 
 ////////////////////////////
@@ -152,7 +153,7 @@ export const homeContent = {
     eyebrow: 'DevOps · Platforms · Self-hosted AI',
     title: 'DevOps Engineer building Kubernetes platforms and running LLM inference on my own hardware.',
     purpose:
-      'I automate infrastructure, keep platforms reliable and increasingly run large language models in-house: choosing the right model, fitting it on the GPU that is available, serving it behind one API and connecting it to real tools and data.',
+      'I have worked in IT professionally since 2021. I automate infrastructure, keep platforms reliable and increasingly run large language models in-house: choosing the right model, fitting it on the GPU that is available, serving it behind one API and connecting it to real tools and data.',
     image: {
       src: '/bryan.webp',
       width: 1169,
@@ -175,14 +176,15 @@ export const homeContent = {
   profile: {
     heading: 'Profile',
     intro:
-      'DevOps engineer working between software, infrastructure and, more and more, AI inference.',
+      'DevOps engineer since 2021, working between software, infrastructure and, more and more, AI inference.',
     image: {
       src: '/avatar.webp',
       width: 630,
       height: 750,
     },
     paragraphs: [
-      'Since 2021 I have worked as a DevOps Engineer: Linux, OpenShift and Kubernetes, Ceph storage, CI/CD with GitLab, Jenkins and Tekton, Ansible, the Elastic Stack and the internal tooling that development teams rely on. My focus is automation, reproducible environments and systems that stay up, and documentation that others can actually use.',
+      'In my job as a DevOps Engineer I work with Linux, OpenShift and Kubernetes, Ceph storage, CI/CD with GitLab, Jenkins and Tekton, Ansible, the Elastic Stack and the internal tooling that development teams rely on. My focus is automation, reproducible environments and systems that stay up, and documentation that others can actually use.',
+      'I combined that job with my studies: alongside work I completed my bachelor in Applied Computer Science at Thomas More, graduating cum laude in 2026.',
       'Lately much of my time goes to self-hosted AI. I run open-weight LLMs with llama.cpp, vLLM and Ollama, put them behind a single OpenAI-compatible gateway and connect them to tools through MCP. I have hands-on experience on my own RTX 5060 Ti, on NVIDIA DGX Spark, on enterprise datacenter GPUs and on an Intel laptop GPU with 64 GB of RAM, and I care about the practical side: what fits in VRAM, how fast it answers, what it costs and how the data stays private.',
       'At home all of this runs on a Talos Kubernetes cluster that I treat like production: configuration in Git, secrets in OpenBao, my own certificate authority, monitoring and nightly backups.',
       'Outside of that I like working with electronics and IoT, such as my Pico door alarm, and I mod games and build small games in Unity.',
@@ -194,7 +196,7 @@ export const homeContent = {
         title: 'DevOps Engineer',
         organisation: 'Imas NV',
         description:
-          'Automation, Linux, OpenShift/Kubernetes, Ceph, the Elastic Stack, GitLab, Jenkins, Tekton and Ansible in an internal IT organisation. Recently also self-hosted LLM inference and AI tooling.',
+          'Automation, Linux, OpenShift/Kubernetes, Ceph, the Elastic Stack, GitLab, Jenkins, Tekton and Ansible in an internal IT organisation. Recently also self-hosted LLM inference and AI tooling. Combined with my bachelor studies until 2026.',
       },
       {
         period: '2023 — Present',
@@ -374,6 +376,7 @@ export const education: EducationItem[] = [
     institution: 'Thomas More',
     period: '2026',
     note: 'Cum laude',
+    description: 'Completed alongside my job as a DevOps Engineer.',
   },
   {
     slug: 'graduate-programming',

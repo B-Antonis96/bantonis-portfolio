@@ -141,6 +141,11 @@ export default function Experience({
                       {item.institution}
                       {item.note ? ` · ${item.note}` : null}
                     </p>
+                    {item.description ? (
+                      <p className="section-copy section-copy-compact mb-0 mt-1">
+                        {item.description}
+                      </p>
+                    ) : null}
                   </div>
                   <TagChip>{item.period}</TagChip>
                 </li>
