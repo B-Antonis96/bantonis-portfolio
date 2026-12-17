@@ -6,7 +6,8 @@
 export const siteMetadata = {
   title: 'Bryan Antonis',
   description: 'Bachelor Portfolio',
-  socialImagePath: '/avatar.webp'
+  siteUrl: 'https://bryanantonis.com',
+  socialImagePath: '/og-avatar.jpg'
 };
 
 ////////////////////////

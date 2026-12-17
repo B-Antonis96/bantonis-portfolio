@@ -20,7 +20,12 @@ const THEME_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 // Method readTheme: Reads the saved preference or falls back to the system preference.
 function readTheme(): Theme {
   if (typeof window === 'undefined') return 'light';
-  const saved = window.localStorage.getItem('theme') as Theme | null;
+  let saved: string | null = null;
+  try {
+    saved = window.localStorage.getItem('theme');
+  } catch {
+    // Block storageFallback: Blocked storage falls through to the cookie and system preference.
+  }
   if (saved === 'light' || saved === 'dark') return saved;
   const cookieTheme = document.cookie
     .split('; ')
@@ -33,7 +38,11 @@ function readTheme(): Theme {
 
 // Method saveTheme: Persists the selected theme for client reads and early page rendering.
 function saveTheme(theme: Theme) {
-  window.localStorage.setItem('theme', theme);
+  try {
+    window.localStorage.setItem('theme', theme);
+  } catch {
+    // Block storageFallback: The cookie below still keeps the choice when storage is blocked.
+  }
   document.cookie = `theme=${theme}; path=/; max-age=${THEME_COOKIE_MAX_AGE}; SameSite=Lax`;
 }
 

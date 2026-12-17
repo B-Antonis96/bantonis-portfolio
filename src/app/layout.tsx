@@ -3,28 +3,11 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 import CookieNotice from "@/components/layout/CookieNotice";
 import { layoutContent, siteMetadata } from "@/data/site";
+import { getMetadataBase } from "@/utils/metadata";
 
 /////////////////////////////
 //// ROOT METADATA HELPERS ///
 /////////////////////////////
-
-// Method getMetadataBase: Normalizes the deploy URL into an absolute base for metadata assets.
-function getMetadataBase() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
-  if (!siteUrl) {
-    return undefined;
-  }
-
-  const normalizedSiteUrl = siteUrl.startsWith("http")
-    ? siteUrl
-    : `https://${siteUrl}`;
-
-  try {
-    return new URL(normalizedSiteUrl);
-  } catch {
-    return undefined;
-  }
-}
 
 // Block metadataUrls: Builds absolute preview images when a metadataBase is available.
 const metadataBase = getMetadataBase();
@@ -69,6 +52,7 @@ export const metadata: Metadata = {
     apple: [{ url: "/favicon/apple-touch-icon.png" }],
     shortcut: ["/favicon/favicon.ico"],
   },
+  manifest: "/favicon/site.webmanifest",
 };
 
 ///////////////////////////

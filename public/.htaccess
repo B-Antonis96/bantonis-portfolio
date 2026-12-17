@@ -1,0 +1,2 @@
+# Serve the portfolio's own 404 page instead of the LiteSpeed default.
+ErrorDocument 404 /404.html

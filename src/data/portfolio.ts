@@ -456,28 +456,28 @@ export const projects: Project[] = [
       {
         type: "image",
         src: "/projects/actiemin/stock-management-dashboard.webp",
-        alt: "Power Apps stock management dashboard for the ActieMin project",
+        alt: "Power Apps stock management dashboard for the ActieMIN project",
         caption:
           "Main stock management screen with product search, stock values, action selection, upload support and notes."
       },
       {
         type: "image",
         src: "/projects/actiemin/reservation-screen-editor.webp",
-        alt: "Power Apps editor view of the ActieMin reservation screen",
+        alt: "Power Apps editor view of the ActieMIN reservation screen",
         caption:
           "Reservation screen in the Power Apps editor with product lookup, reservation controls and the component tree."
       },
       {
         type: "image",
         src: "/projects/actiemin/product-create-form.webp",
-        alt: "Power Apps form for creating a new ActieMin product",
+        alt: "Power Apps form for creating a new ActieMIN product",
         caption:
           "New product form for product name, promised stock and a supporting note."
       },
       {
         type: "image",
         src: "/projects/actiemin/product-edit-form.webp",
-        alt: "Power Apps form for editing an existing ActieMin product",
+        alt: "Power Apps form for editing an existing ActieMIN product",
         caption:
           "Product edit form with product name, promised stock and active status."
       }
