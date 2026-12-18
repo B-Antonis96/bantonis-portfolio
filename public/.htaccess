@@ -1,0 +1,10 @@
+# Serve the portfolio's own 404 page instead of the LiteSpeed default.
+ErrorDocument 404 /404.html
+
+# Pages and files that no longer exist: send visitors (and Google) to the closest current page.
+Redirect 301 /internship /experience/
+Redirect 301 /projects/esf-plus-actiemin-realisation-phase /projects/
+Redirect 301 /projects/iot-essentials-pico /projects/
+Redirect 301 /projects/private-ai-dgx-spark /projects/
+Redirect gone /protected-documents
+Redirect gone /Bryan-Antonis-CV.pdf

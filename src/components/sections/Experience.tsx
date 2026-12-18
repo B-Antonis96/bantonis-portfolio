@@ -4,7 +4,6 @@ import Col from 'react-bootstrap/Col';
 
 import PageHeader from '@/components/layout/PageHeader';
 import CodeList from '@/components/ui/CodeList';
-import PortfolioActionRow from '@/components/ui/PortfolioActionRow';
 import PortfolioCard from '@/components/ui/PortfolioCard';
 import StackStrip from '@/components/ui/StackStrip';
 import TagChip from '@/components/ui/TagChip';
@@ -25,7 +24,7 @@ type ExperienceProps = {
   pageIntro?: boolean;
 };
 
-// Type PanelSection: Normalizes work and education details into the same panel format.
+// Type PanelSection: Describes one labeled list inside a work experience card.
 type PanelSection = {
   label: string;
   items: string[];
@@ -54,7 +53,7 @@ function ExperiencePanel({ section }: { section: PanelSection }) {
 //// EXPERIENCE COMPONENT ///
 ////////////////////////////
 
-// Component Experience: Builds work experience and optional education into portfolio cards.
+// Component Experience: Builds work experience cards and a compact education list.
 export default function Experience({
   limit,
   heading = homeContent.experience.heading,
@@ -126,71 +125,33 @@ export default function Experience({
             <Row className="align-items-end g-3 mb-4">
               <Col lg={9}>
                 <h2 className="fw-bold mb-1">{experienceContent.educationHeading}</h2>
-                <p className="section-copy section-copy-compact mb-0">
-                  {experienceContent.educationSubheading}
-                </p>
               </Col>
             </Row>
           </div>
         ) : null}
 
         {showEducation ? (
-          <div className="portfolio-list">
-            {education.map((item) => (
-              <article key={item.slug} className="portfolio-list-item">
-                <PortfolioCard>
-                  <div className="portfolio-card-top">
-                    <div>
-                      <p className="portfolio-kicker mb-1">{item.institution}</p>
-                      <h3 className="portfolio-title">{item.programme}</h3>
-                    </div>
-                    <div className="portfolio-meta-cluster">
-                      <TagChip>{item.period}</TagChip>
-                    </div>
+          <PortfolioCard>
+            <ul className="education-list">
+              {education.map((item) => (
+                <li key={item.slug} className="education-row">
+                  <div>
+                    <h3 className="education-title">{item.programme}</h3>
+                    <p className="portfolio-kicker mb-0">
+                      {item.institution}
+                      {item.note ? ` · ${item.note}` : null}
+                    </p>
+                    {item.description ? (
+                      <p className="section-copy section-copy-compact mb-0 mt-1">
+                        {item.description}
+                      </p>
+                    ) : null}
                   </div>
-
-                  <Row className="g-3">
-                    <Col lg={6}>
-                      <ExperiencePanel
-                        section={{
-                          label: experienceContent.sectionLabels.focus,
-                          items: [item.focus],
-                          listVariant: 'plain',
-                        }}
-                      />
-                    </Col>
-
-                    <Col lg={6}>
-                      <ExperiencePanel
-                        section={{
-                          label: experienceContent.sectionLabels.competencies,
-                          items: item.competencies,
-                        }}
-                      />
-                    </Col>
-                  </Row>
-
-                  <StackStrip
-                    label={experienceContent.sectionLabels.stack}
-                    tags={item.technologies}
-                  />
-
-                  {item.evidence ? (
-                    <PortfolioActionRow>
-                      <a
-                        href={item.evidence.href}
-                        className="btn btn-primary btn-sm"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {item.evidence.label}
-                      </a>
-                    </PortfolioActionRow>
-                  ) : null}
-                </PortfolioCard>
-              </article>
-            ))}
-          </div>
+                  <TagChip>{item.period}</TagChip>
+                </li>
+              ))}
+            </ul>
+          </PortfolioCard>
         ) : null}
       </Container>
     </section>

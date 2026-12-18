@@ -1,4 +1,4 @@
-/* !! Lot of help from asisstance of ChatGPT.*/
+/* !! Lot of help from assistance of ChatGPT.*/
 
 /* /////////////////////////////
 //// TERMINAL REVEAL SHELL ///
@@ -190,7 +190,9 @@
 .output {
   position: relative;
   max-height: 0;
+  /* clip instead of hidden: no scroll container, so sticky content inside still works. */
   overflow: hidden;
+  overflow: clip;
   transition:
     max-height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.36s ease,

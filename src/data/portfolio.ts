@@ -28,6 +28,14 @@ export type MediaItem = {
   src: string;
   alt?: string;
   caption?: string;
+  // Shows the whole image in project cards instead of cropping it to 16:9.
+  previewFit?: 'contain';
+};
+
+// Type SkillGroup: One labelled group of skills on the profile.
+export type SkillGroup = {
+  title: string;
+  items: string[];
 };
 
 // Type CodeExample: Points one project to a full source file rendered inline with syntax highlighting.
@@ -101,7 +109,7 @@ export type Profile = {
   tagline: string;
 };
 
-// Type ProfileTimelineItem: Describes the combined study and work trajectory shown in the profile section.
+// Type ProfileTimelineItem: Describes one step of the trajectory shown in the profile section.
 export type ProfileTimelineItem = {
   period: string;
   title: string;
@@ -125,16 +133,14 @@ export type ExperienceItem = {
   technologies?: string[];
 };
 
-// Type EducationItem: Describes education entries with focus, competencies, and optional evidence.
+// Type EducationItem: Describes one compact education row.
 export type EducationItem = {
   slug: string;
   programme: string;
   institution: string;
   period: string;
-  focus: string;
-  competencies: string[];
-  evidence?: ExternalLink;
-  technologies?: string[];
+  note?: string;
+  description?: string;
 };
 
 ////////////////////////////
@@ -144,75 +150,74 @@ export type EducationItem = {
 // Block homeContent: Bundles copy and image metadata for the homepage hero, experience, and about sections.
 export const homeContent = {
   hero: {
-    eyebrow: 'Bachelor Graduation Portfolio',
-    title: 'Software Development bachelor student and DevOps Engineer at Imas NV.',
+    eyebrow: 'DevOps · Platforms · Self-hosted AI',
+    title: 'DevOps Engineer building Kubernetes platforms and running LLM inference on my own hardware.',
     purpose:
-      'This portfolio brings together my internship case study, work experience, education and selected technical projects. Through my work-study trajectory, I combine my Bachelor Software Development with active experience in the IT field as a DevOps Engineer.',
+      'I have worked in IT professionally since 2021. I automate infrastructure, keep platforms reliable and increasingly run large language models in-house: choosing the right model, fitting it on the GPU that is available, serving it behind one API and connecting it to real tools and data.',
     image: {
       src: '/bryan.webp',
       width: 1169,
       height: 1200,
     },
-    primaryCtaLabel: 'View internship',
-    primaryCtaHref: '/internship/',
-    secondaryCtaLabel: 'View projects',
-    secondaryCtaHref: '/projects/',
+    primaryCtaLabel: 'View projects',
+    primaryCtaHref: '/projects/',
+    secondaryCtaLabel: 'Experience',
+    secondaryCtaHref: '/experience/',
     profileCtaLabel: 'cat profile.md',
     photoAltSuffix: 'profile photo',
   },
+  featuredProjectSlugs: ['self-hosted-llm-inference', 'homelab-platform', 'pico-door-alarm'],
   experience: {
     heading: 'Experience',
     description:
-      'A concise overview of my work experience, internship, education, responsibilities and selected deliverables.',
+      'Work experience, responsibilities and technical scope.',
     allExperienceLabel: 'All experience',
   },
   profile: {
     heading: 'Profile',
     intro:
-      'My profile sits between software development and operations.',
+      'DevOps engineer since 2021, working between software, infrastructure and, more and more, AI inference.',
     image: {
       src: '/avatar.webp',
       width: 630,
       height: 750,
     },
     paragraphs: [
-      'Outside work and school, I like spending time on home projects, small tools and programming experiments. My background in DevOps gives me a strong focus on automation, reproducible environments, troubleshooting and operational reliability.',
-      'At the same time, my software development studies and internship strengthened my application-level experience. I became more comfortable working in large codebases, analysing existing flows and making changes that fit within an existing architecture.',
+      'In my job as a DevOps Engineer I work with Linux, OpenShift and Kubernetes, Ceph storage, CI/CD with GitLab, Jenkins and Tekton, Ansible, the Elastic Stack and the internal tooling that development teams rely on. My focus is automation, reproducible environments and systems that stay up, and documentation that others can actually use.',
+      'From 2022 to 2026 I combined that job with a work-study track and completed my bachelor in Applied Computer Science at Thomas More cum laude.',
+      'Lately much of my time goes to self-hosted AI. I run open-weight LLMs with llama.cpp, vLLM and Ollama, put them behind a single OpenAI-compatible gateway and connect them to tools through MCP. I have hands-on experience on my own RTX 5060 Ti, on NVIDIA DGX Spark, on enterprise datacenter GPUs and on an Intel laptop GPU with 64 GB of RAM, and I care about the practical side: what fits in VRAM, how fast it answers, what it costs and how the data stays private.',
+      'At home all of this runs on a Talos Kubernetes cluster that I treat like production: configuration in Git, secrets in OpenBao, my own certificate authority, monitoring and nightly backups.',
+      'Outside of that I like working with electronics and IoT, such as my Pico door alarm, and I mod games and build small games in Unity.',
     ],
-    trajectoryHeading: 'Work & study trajectory',
+    trajectoryHeading: 'Trajectory',
     trajectory: [
-      {
-        period: '2019 — 2021',
-        title: 'Graduate Programming',
-        organisation: 'Thomas More',
-        description:
-          'Completed a practice-oriented programming programme focused on applied software development, including C#, WPF, ASP.NET, JavaScript, TypeScript, frontend frameworks and databases.',
-      },
       {
         period: '2021 — Present',
         title: 'DevOps Engineer',
-        organisation: 'Imas NV / Van Genechten Packaging Group',
+        organisation: 'Imas NV',
         description:
-          'Work between development and infrastructure on automation, Linux systems, OpenShift, GitLab, Jenkins, Ansible, application environments, documentation and technical support for internal IT teams.',
+          'Automation, Linux, OpenShift/Kubernetes, Ceph, the Elastic Stack, GitLab, Jenkins, Tekton and Ansible in an internal IT organisation. Recently also self-hosted LLM inference and AI tooling. From 2022 to 2026 combined with a work-study bachelor.',
       },
       {
-        period: '2022 — Present',
-        title: 'Bachelor Software Development',
-        organisation: 'Thomas More',
+        period: '2023 — Present',
+        title: 'Homelab platform',
+        organisation: 'Personal',
         description:
-          'Following the Bachelor in Applied Computer Science - Software Development through a work-study trajectory while continuing to work as a DevOps Engineer.',
+          'From Podman on Rocky Linux, via OKD, to a single-node Talos Kubernetes cluster with an NVIDIA GPU, internal DNS and certificates, secrets management and monitoring.',
+      },
+      {
+        period: '2026 — Present',
+        title: 'Self-hosted AI & inference',
+        organisation: 'Homelab, DGX Spark & datacenter GPUs',
+        description:
+          'LLM serving with llama.cpp, vLLM and Ollama, LiteLLM gateways, Open WebUI, MCP tools and image generation, from a consumer GPU at home to DGX Spark and enterprise datacenter GPUs.',
       },
     ] satisfies ProfileTimelineItem[],
     fullExperienceLabel: 'View full experience',
     photoAltSuffix: 'profile photo',
-    cv: {
-      label: 'Download CV',
-      href: '/Bryan-Antonis-CV.pdf',
-      downloadName: 'Bryan-Antonis-CV.pdf',
-    },
     contactHeading: 'Contact Details',
     socialsHeading: 'Socials',
-    skillsHeading: 'Professional Skills',
+    skillsHeading: 'Skills',
   },
 };
 
@@ -223,13 +228,13 @@ export const homeContent = {
 // Block profile: Central personal details reused by components.
 export const profile: Profile = {
   name: 'Bryan Antonis',
-  role: 'DevOps Engineer / Software Development Student',
+  role: 'DevOps Engineer · Platforms & AI Inference',
   location: 'Belgium',
   email: 'bryan-antonis@hotmail.com',
   github: 'https://github.com/B-Antonis96',
   linkedin: 'https://linkedin.com/in/bryan-antonis',
   tagline:
-    'Combining software development, automation, platform work and clear technical documentation.',
+    'Kubernetes platforms, automation and self-hosted LLM inference.',
 };
 
 ////////////////////////
@@ -265,17 +270,28 @@ export const aboutSocials: SocialItem[] = [
 //// SKILLS DATA ///
 ////////////////////
 
-// Block skills: List of core skills shown as tag chips.
-export const skills = [
-  'Java / Quarkus / Spring',
-  'REST APIs',
-  'Maven',
-  'Kubernetes / OpenShift',
-  'CI/CD',
-  'Linux / Networking',
-  'IaC (Ansible)',
-  'Observability (Grafana)',
-  'Python / Scripting',
+// Block skillGroups: Core skills grouped by area, shown as tag chips on the profile.
+export const skillGroups: SkillGroup[] = [
+  {
+    title: 'Platform',
+    items: ['Kubernetes', 'OpenShift', 'Talos Linux', 'Ceph', 'Helm', 'Kustomize', 'Linux', 'Networking'],
+  },
+  {
+    title: 'AI & inference',
+    items: ['llama.cpp', 'vLLM', 'Ollama', 'LiteLLM', 'Open WebUI', 'MCP', 'NVIDIA GPUs', 'DGX Spark', 'Intel GPUs'],
+  },
+  {
+    title: 'CI/CD & automation',
+    items: ['GitLab (admin)', 'Jenkins', 'Tekton', 'Ansible', 'Python', 'Bash'],
+  },
+  {
+    title: 'Operations & security',
+    items: ['Incident response', 'Disaster recovery', 'Elasticsearch', 'Logstash', 'Kibana', 'Fleet & Beats', 'Prometheus', 'Grafana', 'Internal PKI / SSL', 'OpenBao'],
+  },
+  {
+    title: 'Also',
+    items: ['Documentation', 'MediaWiki', 'Electronics & IoT', 'Unity'],
+  },
 ];
 
 ////////////////////////
@@ -285,60 +301,68 @@ export const skills = [
 // Block experience: Work experience entries for the experience page and optional previews.
 export const experience: ExperienceItem[] = [
   {
-    slug: 'devops-engineer-imas',
-    company: 'Imas NV / Van Genechten Packaging Group',
+    slug: 'devops-engineer',
+    company: 'Imas NV',
     title: 'DevOps Engineer',
     period: '2021 — Present',
-    employmentType: 'Work experience',
     sections: [
       {
         label: 'Context',
         listVariant: 'plain',
         items: [
-          'Joined Imas NV after completing my Graduate Programming internship in 2021.',
-          'Grew into a DevOps role between software development, infrastructure and internal platform support.',
-          'Work in the internal IT organisation supporting Van Genechten Packaging Group across application platforms, private cloud and factory-related environments.',
+          'DevOps role between software development, infrastructure and internal platform support.',
+          'Part of the Strategy & Innovation team in an internal IT organisation, working on application platforms, private cloud and factory-related systems.',
         ],
       },
       {
         label: 'Focus',
         items: [
           'Improve the tools, environments and automation used by development and IT teams.',
-          'Support Linux, OpenShift, Kubernetes, CEPH and application environments.',
-          'Maintain internal tooling such as GitLab, Jenkins, OpenProject and wiki-based documentation.',
+          'Support Linux, OpenShift, Kubernetes and application environments.',
+          'Manage three Ceph storage clusters, one of them in production.',
+          'Administer the internal GitLab instance and maintain Jenkins, Tekton, OpenProject and a MediaWiki documentation platform I set up.',
+          'Build self-hosted LLM inference and AI tooling, including local inference on an Intel laptop GPU.',
         ],
       },
       {
         label: 'Selected work',
         items: [
+          'Handled incident response and recovery on production Ceph storage and OpenShift clusters.',
+          'Restored business-critical systems from backups under time pressure.',
+          'Designed and tested backup and recovery procedures, so restores work when they are needed.',
           'Automated recurring infrastructure and application tasks with Ansible, scripting and CI/CD tooling.',
-          'Contributed to environment automation for Fenics-related servers, virtual machines and container platforms.',
-          'Worked on Jenkins pipelines, monitoring setup, recovery support and repeatable handover material.',
-          'Supported technical troubleshooting for internal IT colleagues and platform-related issues.',
+          'Distribute software, configuration and own services to private-cloud VMs and devices with Ansible.',
+          'Manage logging and monitoring with the Elastic Stack: Elasticsearch, Logstash, Kibana, Fleet, Beats and Elastic Agent.',
+          'Run an internal certificate authority, so internal services use SSL everywhere.',
+          'Worked on Jenkins and Tekton pipelines, contributed to environment automation for application servers and container platforms, and wrote documentation others can rely on.',
+          'Supported technical troubleshooting for colleagues and platform-related issues.',
         ],
       },
       {
         label: 'Technical scope',
         listVariant: 'plain',
         items: [
-          'Linux, systemd, OpenShift, Kubernetes, Podman, CEPH, VMware, iDRAC and virtual machines.',
+          'Linux, systemd, OpenShift, Kubernetes, Podman, Ceph, VMware, iDRAC and virtual machines.',
           'Ansible, Bash, PowerShell, Python, Jenkins, Tekton, GitLab and Java/Groovy pipeline logic.',
-          'WildFly-based application environments, monitoring agents, SSL certificates and operational documentation.',
+          'Elastic Stack, SNMP, Grafana, internal PKI and SSL certificates, WildFly-based application environments and MediaWiki.',
         ],
       },
     ],
     technologies: [
       'Linux / systemd',
       'OpenShift / Kubernetes / Podman',
-      'CEPH',
+      'Ceph',
       'Ansible',
       'Jenkins / Tekton',
-      'GitLab',
-      'OpenProject / Wiki',
+      'GitLab (admin)',
+      'Elastic Stack / Fleet / Beats',
+      'Internal PKI / SSL',
+      'MediaWiki',
       'Python / Bash / PowerShell',
       'Java / Groovy / WildFly',
-      'SNMP / Elastic Agent / Grafana',
+      'SNMP / Grafana',
       'VMware / VMs / iDRAC',
+      'LLM inference',
     ],
   },
 ];
@@ -347,56 +371,22 @@ export const experience: ExperienceItem[] = [
 //// EDUCATION DATA ///
 ///////////////////////
 
-// Block education: Education entries shown under the full experience page.
+// Block education: Compact education rows shown under work experience.
 export const education: EducationItem[] = [
   {
-    slug: 'bachelor-software-development',
-    programme: 'Bachelor in Applied Computer Science - Software Development',
+    slug: 'bachelor-applied-computer-science',
+    programme: 'Bachelor in Applied Computer Science',
     institution: 'Thomas More',
-    period: '2022 — Present',
-    focus:
-      'Bachelor programme followed through a work-study trajectory while working as a DevOps Engineer. My DevOps role already required scripting, automation and application-level insight, and the bachelor helped me further develop those skills through software engineering, backend development, Linux, web development and project work.',
-    competencies: [
-      'Analyse and implement software solutions in existing application environments.',
-      'Work with backend communication, REST integration, Java systems and Maven projects.',
-      'Strengthen existing DevOps experience with deeper software development, architecture and codebase analysis skills.',
-      'Apply knowledge from subjects such as advanced programming, Java web development, Linux, IoT, AI, BI and project work.',
-      'Combine study, professional work, documentation and practical project delivery.',
-    ],
-    technologies: [
-      'Java',
-      'Java Web',
-      'Linux',
-      'Advanced Programming',
-      'Web Development',
-      'Databases / BI',
-      'IoT',
-      'AI',
-    ],
+    period: '2022 — 2026',
+    note: 'Cum laude',
+    description: 'Work-study track, completed alongside my job as a DevOps Engineer.',
   },
   {
     slug: 'graduate-programming',
-    programme: 'Graduate Programming',
+    programme: 'Graduate in Programming',
     institution: 'Thomas More',
-    period: 'Graduated in 2021',
-    focus:
-      'Practice-oriented programme in applied programming. It formed my foundation in software development and led to my internship and later professional role at Imas NV.',
-    competencies: [
-      'Built practical applications using C#, WPF, ASP.NET and database concepts.',
-      'Worked with web technologies such as JavaScript, TypeScript, React and Angular.',
-      'Learned to translate requirements into working software through project-based assignments.',
-      'Completed an internship that became the starting point of my professional IT role.',
-    ],
-    technologies: [
-      'C#',
-      'WPF',
-      'ASP.NET',
-      'JavaScript',
-      'TypeScript',
-      'React',
-      'Angular',
-      'Databases',
-    ],
+    period: '2019 — 2021',
+    note: 'Cum laude',
   },
 ];
 
@@ -407,81 +397,227 @@ export const education: EducationItem[] = [
 // Block projects: Project cases that feed the project browser and detail pages.
 export const projects: Project[] = [
   {
-    slug: "esf-plus-actiemin-realisation-phase",
-    title: "ESF+ ActieMIN Power Apps",
-    summary: "A team realisation project for ActieMIN, where a broad class team helped move existing Ninox-based workflows towards Microsoft Power Platform. Within this project, my main responsibility was the ESF+ Power Apps track, carried out with three other team members.",
-    role: "Power Platform / ESF+ Team Member",
-    timeline: "Academic project: 2025 — 2026",
-    tags: ["ESF+", "ActieMIN","Power Platform", "SharePoint", "Team Project"],
+    slug: 'self-hosted-llm-inference',
+    title: 'Self-hosted LLM Inference on Kubernetes',
+    summary:
+      'A private AI stack on my Talos Kubernetes cluster: open-weight LLMs served by llama.cpp on a single 16 GB RTX 5060 Ti, behind one OpenAI-compatible gateway, with a chat interface, document search, own tooling and local image generation. Nothing leaves the house.',
+    role: 'Owner / Platform & AI Engineer',
+    timeline: 'Personal project: 2026 — Ongoing',
+    tags: ['LLM Inference', 'llama.cpp', 'Kubernetes', 'LiteLLM', 'MCP', 'GPU'],
     goal: [
-      "Support the transition from Ninox to Microsoft 365 and Power Platform.",
-      "Create practical Power Apps support for stock, product and reservation workflows.",
-      "Use SharePoint lists as structured data sources.",
-      "Prepare the solution for use by volunteers and administrators."
+      'Run capable open-weight models locally instead of sending data to a cloud API.',
+      'Fit 35B-class Mixture-of-Experts models on one 16 GB consumer GPU without giving up context length.',
+      'Offer one stable, OpenAI-compatible endpoint for chat, IDE agents, scripts and bots, so the model behind it can change without touching any client.',
+      'Connect the models to my own data and services.',
     ],
     approach: [
-      "Mapped the ESF+ process requirements to app screens and data structures.",
-      "Divided the work across screens, forms, SharePoint lists, validation, testing and documentation.",
-      "Built and tested the app iteratively based on feedback and workflow requirements.",
-      "Prepared delivery material for final handover."
+      'Chose llama.cpp in router mode over vLLM for this GPU: it loads models on demand, unloads the least recently used one when VRAM is full and keeps MoE experts that do not fit in system RAM.',
+      'Put LiteLLM in front as the single entry point, so every client talks to a fixed model name and all configuration lives in one place.',
+      'Benchmarked instead of guessing: a setting only stayed after it was measured on real prompts.',
+      'Shared the GPU between text and image models through NVIDIA time-slicing.',
     ],
     outcome: [
-      "Delivered screens for stock management, product lookup, product creation, stock updates and reservations.",
-      "Connected the app to SharePoint lists for operational data.",
-      "Configured access for the relevant project roles and users.",
-      "Delivered app packages, flow exports, SharePoint material and user/admin documentation."
+      'Qwen4-35B-A3B (MoE, with vision) at a 256k context and ~44 tokens/s on a 16 GB GPU, with the remaining experts in 64 GB of RAM.',
+      'One gateway used by the chat interface, an IDE coding agent, scripts and a Telegram bot.',
+      'Document search (RAG) with a local embedding model and a GPU reranker.',
+      'Reproducible: manifests and configuration in Git, secrets in OpenBao, Postgres through CloudNativePG and nightly backups to S3 storage on the NAS.',
+      'GPU usage, memory and temperature in Grafana through the NVIDIA DCGM exporter.',
     ],
     overview: [
-      "ActieMIN supports people in need through food distribution and related assistance initiatives.",
-      "The project replaced parts of the existing Ninox-based workflow with Microsoft Power Platform components.",
-      "The full realisation was handled by a broad class team, with separate groups responsible for different functional areas.",
-      "Our ESF+ team focused on the Power Apps implementation for stock, product, reservation and distribution processes."
+      'Hardware: Intel NUC 11 Extreme (i7-11700B, 8 cores), 64 GB RAM and an RTX 5060 Ti (Blackwell) with 16 GB VRAM.',
+      'Talos Linux with the NVIDIA open kernel modules, container toolkit and device plugin; the GPU is time-sliced into four schedulable units.',
+      'llama-server (router mode, CUDA 12) serves the chat, embedding and reranking models from one Deployment.',
+      'Open WebUI as chat interface, LiteLLM as gateway, a private SearXNG for web search and own MCP tools for internal data.',
     ],
-    contribution: [
-      "Built and validated Power Apps screens.",
-      "Worked on SharePoint-backed data handling.",
-      "Implemented screen flows, forms and input validation.",
-      "Tested user flows and corrected issues during the realisation phase.",
-      "Prepared technical and user-facing handover material."
+    customTextSection: {
+      title: 'Fitting a 35B model on 16 GB',
+      body:
+        'Qwen4-35B-A3B has 35B parameters but only 3B active per token. llama.cpp keeps attention, the KV cache and as many experts as fit on the GPU, and the rest in system RAM. The KV cache is quantised to q8_0 and only the 10 full-attention layers keep one, so a 256k context costs about 2.7 GiB of VRAM. An 11.5 GB n-gram table is read from disk on demand instead of being loaded. Measured during an answer with the same 35B-A3B layout: about 55 W on the GPU and 56 W on the CPU.',
+    },
+    customListSection: {
+      title: 'Tuning lessons',
+      items: [
+        'A micro-batch of 2048 instead of 512 means four times fewer expert copies over PCIe: prompt processing went from 213 to 525 tokens/s on a 10K-token prompt.',
+        'Speculative decoding through the model\'s MTP head was measured and switched off: with experts in system RAM it cost more than it gained (750 instead of 860 tokens/s prompt processing).',
+        'Setting GPU layers by hand switches llama.cpp\'s automatic fit off; leaving it to --fit lets llama.cpp split each model between VRAM and RAM by itself.',
+        'CUDA kernels without native code for Blackwell were compiled on every start: the compile cache now lives on the model volume, so only the first start after an upgrade is slow.',
+      ],
+    },
+    stack: [
+      'Talos Linux',
+      'Kubernetes',
+      'llama.cpp',
+      'LiteLLM',
+      'Open WebUI',
+      'stable-diffusion.cpp',
+      'Qwen4-35B-A3B',
+      'bge-m3',
+      'MCP',
+      'SearXNG',
+      'CloudNativePG',
+      'OpenBao',
+      'External Secrets',
+      'NVIDIA RTX 5060 Ti',
+      'NVIDIA DCGM',
     ],
-    teamContext: "This was a broad class-wide project for ActieMIN. My specific responsibility was the ESF+ Power Apps track, carried out with three other team members. Our work translated stock, product, reservation and distribution processes into usable Power Apps components and SharePoint-backed deliverables.",
-    artifacts: [
-      "Screenshots of stock management, product management and reservation screens.",
-      "Power Apps editor screenshots showing screen structure and component tree.",
-      "SharePoint lists for product, stock and reservation data.",
-      "Power Automate flow exports, app packages and user/admin documentation."
-    ],
-    stack: ["Microsoft Power Apps", "Microsoft 365", "SharePoint"],
     media: [
       {
-        type: "image",
-        src: "/projects/actiemin/stock-management-dashboard.webp",
-        alt: "Power Apps stock management dashboard for the ActieMin project",
+        type: 'image',
+        src: '/projects/llm-inference/nvidia-smi.webp',
+        alt: 'nvidia-smi output of the RTX 5060 Ti while llama-server generates an answer',
         caption:
-          "Main stock management screen with product search, stock values, action selection, upload support and notes."
+          'RTX 5060 Ti during generation: 98 % utilisation, 15 of 16 GB VRAM in use by llama-server, at 44 W.',
       },
       {
-        type: "image",
-        src: "/projects/actiemin/reservation-screen-editor.webp",
-        alt: "Power Apps editor view of the ActieMin reservation screen",
+        type: 'image',
+        src: '/projects/llm-inference/open-webui-chat.webp',
+        alt: 'Open WebUI chat where the local model explains the path of a message through the AI stack',
         caption:
-          "Reservation screen in the Power Apps editor with product lookup, reservation controls and the component tree."
+          'The local model explains its own path: Open WebUI, the LiteLLM gateway, llama.cpp and the GPU, without leaving the house.',
+      },
+    ],
+    codeExamples: [
+      {
+        title: 'llama.cpp model presets',
+        description:
+          'Router-mode presets with the reasoning behind each setting: MoE experts in RAM, KV cache quantisation, context size and measured trade-offs.',
+        fileName: 'models.ini',
+        language: 'ini',
+        sourcePath: 'llm-inference/models.ini',
       },
       {
-        type: "image",
-        src: "/projects/actiemin/product-create-form.webp",
-        alt: "Power Apps form for creating a new ActieMin product",
-        caption:
-          "New product form for product name, promised stock and a supporting note."
+        title: 'GPU inference Deployment',
+        description:
+          'Kubernetes Deployment for llama-server on the GPU, with an init container that downloads missing models and a persistent CUDA kernel cache.',
+        fileName: 'llama.yaml',
+        language: 'yaml',
+        sourcePath: 'llm-inference/llama.yaml',
+      },
+    ],
+  },
+  {
+    slug: 'homelab-platform',
+    title: 'Talos Kubernetes Homelab',
+    summary:
+      'My home platform on an Intel NUC 11 Extreme: a single-node Kubernetes cluster on Talos Linux with an NVIDIA GPU, internal DNS and certificates, secrets management, monitoring and backups. It started as Podman on Rocky Linux, moved to OKD and now runs on Talos.',
+    role: 'Owner / DevOps',
+    timeline: 'Personal project: 2023 — Ongoing',
+    tags: ['Kubernetes', 'Talos Linux', 'GPU', 'Self-hosting', 'Automation'],
+    goal: [
+      'Run my own tools and AI workloads on infrastructure I fully control and understand.',
+      'Treat the homelab like production: declarative configuration, secrets out of Git, monitoring and tested backups.',
+      'Keep every service internal and reach it remotely through VPN only.',
+    ],
+    approach: [
+      'Moved from Podman on Rocky Linux to OKD, and then to Talos Linux: an immutable, API-driven OS without SSH or a package manager.',
+      'Pinned all versions and render the machine configuration from scripts, with offline validation before every commit.',
+      'Kept object storage and the image registry on the NAS, so reinstalling the node loses neither data nor images.',
+      'Restored GitLab from the last OKD backup onto the new cluster instead of starting over.',
+    ],
+    outcome: [
+      'Envoy Gateway (Gateway API) and MetalLB for ingress, cert-manager with an internal CA and ExternalDNS that keeps the local DNS server up to date.',
+      'OpenBao with External Secrets for every credential, and CloudNativePG for Postgres databases.',
+      'kube-prometheus-stack with the NVIDIA DCGM exporter for GPU metrics, plus a Grafana dashboard and alerts for backups.',
+      'One RTX 5060 Ti shared through time-slicing between LLM inference and image generation.',
+      'Garage S3 storage and a Zot pull-through registry on the Synology NAS.',
+    ],
+    overview: [
+      'Intel NUC 11 Extreme (i7-11700B, 64 GB RAM, RTX 5060 Ti 16 GB) as single Kubernetes node.',
+      'Synology DS423+ for S3 object storage, the container registry and backups.',
+      'TP-Link Omada network with Technitium as internal DNS.',
+    ],
+    artifacts: [
+      'Photos of the physical server, NAS and network shelf.',
+      'Screenshots from the earlier Podman stage: running services, GitLab groups and CPU alert delivery.',
+      'Python backup scheduler and CPU alert script from the Podman stage.',
+    ],
+    stack: [
+      'Talos Linux',
+      'Kubernetes',
+      'Helm',
+      'Kustomize',
+      'Envoy Gateway',
+      'MetalLB',
+      'cert-manager',
+      'ExternalDNS',
+      'OpenBao',
+      'External Secrets',
+      'CloudNativePG',
+      'Prometheus',
+      'Grafana',
+      'NVIDIA device plugin',
+      'Synology NAS',
+      'Garage S3',
+      'Zot',
+      'Technitium DNS',
+      'TP-Link Omada',
+    ],
+    media: [
+      {
+        type: 'image',
+        src: '/projects/homelab/homelab_setup.webp',
+        alt: 'Physical homelab setup with Intel NUC and Synology NAS',
+        caption: 'Physical homelab setup with the Kubernetes node, NAS and network.',
       },
       {
-        type: "image",
-        src: "/projects/actiemin/product-edit-form.webp",
-        alt: "Power Apps form for editing an existing ActieMin product",
+        type: 'image',
+        src: '/projects/homelab/intel_nuc.webp',
+        alt: 'Intel NUC homelab server',
+        caption: 'Intel NUC 11 Extreme, the single node of the Talos Kubernetes cluster.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/network_setup.webp',
+        alt: 'TP-Link Omada router and switching setup for the homelab network',
         caption:
-          "Product edit form with product name, promised stock and active status."
-      }
-    ]
+          'Network shelf with TP-Link Omada routing and switching, labelled cabling and uplinks.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/synology_nas.webp',
+        alt: 'Synology NAS used for storage and backups',
+        caption: 'Synology NAS with S3 object storage, the container registry and backups.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/podman-container-overview.webp',
+        alt: 'Cockpit Podman container overview for homelab services',
+        caption:
+          'Earlier stage: Cockpit Podman overview with service pods such as GitLab, MQTT, Nexus and a wiki.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/gitlab-groups-overview.webp',
+        alt: 'Self-hosted GitLab groups overview for the home network',
+        caption:
+          'Self-hosted GitLab with grouped repositories for IoT, software, bots, tools and DevOps.',
+      },
+      {
+        type: 'image',
+        src: '/projects/homelab/telegram-cpu-alert.webp',
+        alt: 'Telegram CPU threshold alert from the homelab bot',
+        caption:
+          'Telegram alert from the home bot when CPU usage exceeded the configured threshold.',
+      },
+    ],
+    codeExamples: [
+      {
+        title: 'Backup scheduler service',
+        description:
+          'Python backup service from the Podman stage: JSON configs, NFS mount validation, tar.gz archives, retention cleanup and dynamic schedule reloads.',
+        fileName: 'backupsystem.py',
+        language: 'py',
+        sourcePath: 'homelab/backupsystem.py',
+      },
+      {
+        title: 'CPU threshold alert sender',
+        description:
+          'Python helper that reads CPU usage from /proc/stat, checks a configurable threshold and posts a warning to the internal alert API.',
+        fileName: 'cpu-threshold-alert.py',
+        language: 'py',
+        sourcePath: 'homelab/cpu-threshold-alert.py',
+      },
+    ],
   },
   {
     slug: 'email-msg-extractor',
@@ -533,15 +669,9 @@ export const projects: Project[] = [
     media: [
       {
         type: 'image',
-        src: '/projects/email-extractor/app-icon.webp',
-        alt: 'Icon of the Email MSG Attachment Extractor JavaFX application',
-        caption:
-          'Application icon for the Email MSG Attachment Extractor.',
-      },
-      {
-        type: 'image',
         src: '/projects/email-extractor/app-window-mac.webp',
         alt: 'Email MSG extractor app window on macOS',
+        previewFit: 'contain',
         caption:
           'Screenshot of the Email MSG Attachment Extractor application on macOS, showing the JavaFX interface with drag-and-drop functionality.',
       },
@@ -551,6 +681,13 @@ export const projects: Project[] = [
         alt: 'Email MSG extractor app window on Windows',
         caption:
           'Windows version running on my friend\'s laptop, with drag-and-drop input and a selected work folder.',
+      },
+      {
+        type: 'image',
+        src: '/projects/email-extractor/app-icon.webp',
+        alt: 'Icon of the Email MSG Attachment Extractor JavaFX application',
+        caption:
+          'Application icon for the Email MSG Attachment Extractor.',
       },
     ],
     codeExamples: [
@@ -616,7 +753,7 @@ export const projects: Project[] = [
     customTextSection: {
       title: 'Public demo scope',
       body:
-        'The public portfolio intentionally limits the technical detail shown for this alarm project. Full source code, exact wiring, timing values, internal mode logic and the complete operating sequence are not published. The demo focuses on the concept, architecture, build evolution, sanitized code excerpts and selected media, while the full technical explanation can be discussed privately during the jury moment.',
+        'The public portfolio intentionally limits the technical detail shown for this alarm project. Full source code, exact wiring, timing values, internal mode logic and the complete operating sequence are not published. The demo focuses on the concept, architecture, build evolution, sanitized code excerpts and selected media, while the full technical explanation is available on request.',
     },
     stack: [
       'Raspberry Pi Pico W/H',
@@ -805,9 +942,9 @@ export const projects: Project[] = [
     slug: 'ar-bowling-game',
     title: 'AR Bowling Game',
     summary:
-      'A school team project: an AR bowling game built in Unity and wrapped in Flutter, with a Spring backend for users, sessions, scores and notifications. My main work was the Unity gameplay layer, Flutter integration and deployment support.',
+      'A two-person team project: an AR bowling game built in Unity and wrapped in Flutter, with a Spring backend for users, sessions, scores and notifications. My main work was the Unity gameplay layer, Flutter integration and deployment support.',
     role: 'Unity / Frontend / Deployment Support',
-    timeline: 'Academic project: 2024',
+    timeline: 'Team project: 2024',
     tags: ['Unity', 'Flutter', 'Spring Boot', 'AR', 'Docker', 'Team Project'],
     goal: [
       'Build a playable AR bowling prototype for a mobile arcade-style flow.',
@@ -820,10 +957,10 @@ export const projects: Project[] = [
       'Wrote integration code to make the Unity game fit into the Flutter app flow.',
       'Contributed to the Flutter frontend together with my teammate.',
       'Helped with Docker and Docker Compose setup for the backend environment.',
-      'Hosted the backend temporarily on my homelab with port forwarding for mobile testing and the school demo.',
+      'Hosted the backend temporarily on my homelab with port forwarding for mobile testing and the demo.',
     ],
     teamContext:
-      'Team project with one fellow student. My teammate mainly handled the backend services and also contributed significantly to the frontend. My focus was on Unity gameplay and scripting, Flutter integration, frontend work and deployment support.',
+      'Team project with one teammate. My teammate mainly handled the backend services and also contributed significantly to the frontend. My focus was on Unity gameplay and scripting, Flutter integration, frontend work and deployment support.',
     approach: [
       'Built the AR bowling scene and gameplay behaviour in Unity.',
       'Used Flutter for login, navigation and app flow around the game.',
@@ -877,206 +1014,6 @@ export const projects: Project[] = [
         alt: 'AR bowling game app in action video',
         caption:
           'Short demo video showing the AR bowling app in action, including Unity gameplay running through the Flutter application.',
-      },
-    ],
-  },
-  {
-    slug: 'iot-essentials-pico',
-    title: 'IoT Essentials Pico Project',
-    summary:
-      'A school IoT assignment using a Raspberry Pi Pico, CircuitPython, analog input, PWM output, sonar measurement and RGB LED feedback.',
-    role: 'Software Development Student',
-    timeline: 'Academic project: 2024',
-    tags: ['IoT', 'CircuitPython', 'Raspberry Pi Pico', 'Sensors'],
-    goal: [
-      'Build a breadboard setup with a Raspberry Pi Pico, sensors and LEDs.',
-      'Use a potentiometer value to control PWM LED brightness.',
-      'Measure distance with a sonar sensor and show ranges through an RGB LED.',
-    ],
-    contribution: [
-      'Wired the Pico, MCP3008, potentiometer, LEDs, RGB LED and HC-SR04 sonar sensor.',
-      'Implemented CircuitPython for analog reading, PWM control, blinking, sonar measurement and RGB states.',
-      'Documented the circuit, code, tests, photos, video and self-evaluation.',
-    ],
-    approach: [
-      'Translated the hardware requirements into a breadboard circuit and diagram.',
-      'Built the software in small parts: potentiometer, PWM, blinking LED, sonar and RGB feedback.',
-      'Verified behavior through terminal output, photos and video.',
-    ],
-    outcome: [
-      'Potentiometer input controlled LED brightness through PWM.',
-      'Threshold logic triggered a second blinking LED.',
-      'Sonar distance ranges were shown through RGB LED colors.',
-      'Required assignment criteria were completed and documented.',
-    ],
-    overview: [
-      'Raspberry Pi Pico with MCP3008 for analog input.',
-      'PWM white LED, threshold red LED and RGB LED feedback.',
-      'HC-SR04 sonar distance measurement.',
-    ],
-    artifacts: [
-      'CircuitPython source code',
-      'Electrical and component diagrams',
-      'Photos of the breadboard setup',
-      'Video demonstration',
-      'Written project report',
-    ],
-    stack: [
-      'Raspberry Pi Pico',
-      'CircuitPython',
-      'Python',
-      'MCP3008',
-      'HC-SR04',
-      'PWM',
-      'GPIO',
-      'Breadboard',
-      'RGB LED',
-    ],
-    links: [
-      {
-        label: 'Video demo',
-        href: 'https://www.youtube.com/watch?v=zI1wQIAfBWI',
-      },
-      {
-        label: 'Source code',
-        href: 'https://gitlab.com/school9650615/individueel-project/-/blob/master/code.py',
-      },
-    ],
-    media: [
-      {
-        type: 'image',
-        src: '/projects/iot-essentials/pico-breadboard.webp',
-        alt: 'Raspberry Pi Pico breadboard setup',
-        caption: 'Breadboard setup with Raspberry Pi Pico, MCP3008, LEDs, RGB LED, potentiometer, and sonar sensor.',
-      },
-      {
-        type: 'image',
-        src: '/projects/iot-essentials/circuit-diagram.webp',
-        alt: 'IoT Essentials circuit diagram',
-        caption: 'Circuit and component diagram used to document the hardware setup.',
-      },
-    ],
-  },
-    {
-    slug: 'homelab-platform',
-    title: 'Homelab Platform',
-    summary:
-      'A personal homelab on an Intel NUC for self-hosted tools, backups, local services and infrastructure experiments.',
-    role: 'Owner / DevOps',
-    timeline: 'Personal project: 2023 — Ongoing',
-    tags: ['Podman', 'Linux', 'Self-hosting', 'Automation'],
-    goal: [
-      'Run self-hosted development tools and test workloads in a local environment.',
-      'Keep the setup maintainable with Rocky Linux on bare metal and Podman containers.',
-      'Integrate storage, DNS, VLANs and VPN access without exposing services publicly.',
-    ],
-    contribution: [
-      'Set up and maintained an Intel NUC 11 Extreme with Rocky Linux, 64 GB RAM, local storage and an RTX 2060.',
-      'Ran services such as GitLab, a wiki, Nexus, Ollama, databases and temporary test apps with Podman.',
-      'Automated backups and maintenance with systemd timers, rsync, Bash and Python.',
-    ],
-    approach: [
-      'Used Podman before adding orchestration, because Kubernetes/OKD is not needed for the current workload.',
-      'Used macvlan networking for services that need their own local IP.',
-      'Kept services internal-only and accessed remotely through VPN.',
-    ],
-    outcome: [
-      'Usable local environment for private tools, AI tests, backups and learning.',
-      'Scheduled backups to a Synology DS423+ NAS during the day.',
-      'Clear next step toward a single-node OKD setup when the added complexity becomes useful.',
-    ],
-    overview: [
-      'Intel NUC 11 Extreme as the main bare-metal Linux host.',
-      'Synology DS423+ as a separate storage and backup target.',
-      'TP-Link Omada router and switching layer for the internal network setup.',
-    ],
-    artifacts: [
-      'Photos of the physical server, NAS and network shelf.',
-      'Python backup scheduler with JSON configs, retention cleanup, NFS mount checks and dynamic schedule reloads.',
-      'Cockpit, GitLab and Telegram screenshots showing running services, project groups and CPU alert delivery.',
-      'Python CPU threshold alert script that posts warning messages to the internal homelab alert API.',
-      'Internal-only service approach with VPN access instead of public exposure.',
-    ],
-    stack: [
-      'Rocky Linux',
-      'Podman',
-      'systemd',
-      'rsync',
-      'Bash',
-      'Python',
-      'GitLab',
-      'Nexus',
-      'Ollama',
-      'Cockpit',
-      'Telegram Bot',
-      'macvlan',
-      'Synology NAS',
-      'TP-Link Omada',
-    ],
-    media: [
-      {
-        type: 'image',
-        src: '/projects/homelab/homelab_setup.webp',
-        alt: 'Physical homelab setup with Intel NUC and Synology NAS',
-        caption: 'Physical homelab setup used for local services, experiments, and backups.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/intel_nuc.webp',
-        alt: 'Intel NUC homelab server',
-        caption: 'Intel NUC bare-metal server running Rocky Linux and Podman workloads.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/network_setup.webp',
-        alt: 'TP-Link Omada router and switching setup for the homelab network',
-        caption:
-          'Network shelf with TP-Link Omada routing and switching, labelled cabling and uplinks for the local services.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/synology_nas.webp',
-        alt: 'Synology NAS backup target',
-        caption: 'Synology NAS used as a separate backup target for the homelab platform.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/podman-container-overview.webp',
-        alt: 'Cockpit Podman container overview for homelab services',
-        caption:
-          'Cockpit Podman overview showing service pods and containers such as GitLab, GPT, MQTT, Nexus and wiki with CPU, memory and running state.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/gitlab-groups-overview.webp',
-        alt: 'Self-hosted GitLab groups overview for the home network',
-        caption:
-          'Self-hosted GitLab instance for the home network, with grouped repositories for IoT, games, software, bots, Java, Python, .NET, tools and DevOps.',
-      },
-      {
-        type: 'image',
-        src: '/projects/homelab/telegram-cpu-alert.webp',
-        alt: 'Telegram CPU threshold alert from the homelab bot',
-        caption:
-          'Telegram alert from the home assistant bot notifying that homelab CPU usage exceeded the configured threshold.',
-      },
-    ],
-    codeExamples: [
-      {
-        title: 'Backup scheduler service',
-        description:
-          'Python backup service using JSON configs, NFS mount validation, tar.gz archives, retention cleanup and dynamic schedule reloads.',
-        fileName: 'backupsystem.py',
-        language: 'py',
-        sourcePath: 'homelab/backupsystem.py',
-      },
-      {
-        title: 'CPU threshold alert sender',
-        description:
-          'Python helper that reads CPU usage from /proc/stat, checks a configurable threshold and posts a warning to the internal homelab alert API.',
-        fileName: 'cpu-threshold-alert.py',
-        language: 'py',
-        sourcePath: 'homelab/cpu-threshold-alert.py',
       },
     ],
   },

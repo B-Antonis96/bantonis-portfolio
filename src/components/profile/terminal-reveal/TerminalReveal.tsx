@@ -4,7 +4,7 @@ import { ReactNode, useEffect, useRef } from 'react';
 
 import styles from './TerminalReveal.module.css';
 
-// !! Completely made with asisstance of ChatGPT.
+// !! Completely made with assistance of ChatGPT.
 
 ///////////////////////////////
 //// TERMINAL REVEAL TYPES ///

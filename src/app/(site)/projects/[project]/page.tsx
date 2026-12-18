@@ -5,7 +5,8 @@ import PageHeader from '@/components/layout/PageHeader';
 import SitePageShell from '@/components/layout/SitePageShell';
 import ProjectDetailBody from '@/components/project/ProjectDetailBody';
 import { profile, projects } from '@/data/portfolio';
-import { pageContent } from '@/data/site';
+import { pageContent, siteMetadata } from '@/data/site';
+import { getMetadataBase } from '@/utils/metadata';
 
 type PageProps = {
   params: Promise<{ project: string }>;
@@ -18,24 +19,6 @@ type PageProps = {
 // Method getProject: Finds a project by the slug from the route.
 function getProject(slug: string) {
   return projects.find((p) => p.slug === slug);
-}
-
-// Method getMetadataBase: Normalizes the deploy URL into an absolute base for social images.
-function getMetadataBase() {
-  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? process.env.VERCEL_URL;
-  if (!siteUrl) {
-    return undefined;
-  }
-
-  const normalizedSiteUrl = siteUrl.startsWith('http')
-    ? siteUrl
-    : `https://${siteUrl}`;
-
-  try {
-    return new URL(normalizedSiteUrl);
-  } catch {
-    return undefined;
-  }
 }
 
 /////////////////////////////////////
@@ -58,11 +41,10 @@ export async function generateMetadata({ params }: PageProps) {
   const project = getProject(projectSlug);
   if (!project) return {};
   const metadataBase = getMetadataBase();
-  const imageUrls = metadataBase
-    ? (project.media ?? [])
-        .filter((m) => m.type === 'image')
-        .map((m) => new URL(m.src, metadataBase).toString())
-    : undefined;
+  // Block socialImage: Uses the first project screenshot, or the profile image when a project has none.
+  const imagePath =
+    project.media?.find((m) => m.type === 'image')?.src ?? siteMetadata.socialImagePath;
+  const imageUrls = metadataBase ? [new URL(imagePath, metadataBase).toString()] : undefined;
 
   return {
     title: `${project.title} — ${profile.name}`,
@@ -70,7 +52,13 @@ export async function generateMetadata({ params }: PageProps) {
     openGraph: {
       title: project.title,
       description: project.summary,
-      ...(imageUrls && imageUrls.length > 0 ? { images: imageUrls } : {}),
+      ...(imageUrls ? { images: imageUrls } : {}),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: project.title,
+      description: project.summary,
+      ...(imageUrls ? { images: imageUrls } : {}),
     },
   };
 }

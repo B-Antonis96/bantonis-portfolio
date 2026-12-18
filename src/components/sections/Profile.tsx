@@ -12,7 +12,7 @@ import {
   aboutSocials,
   homeContent,
   profile as personalProfile,
-  skills,
+  skillGroups,
 } from '@/data/portfolio';
 
 ///////////////////////
@@ -46,14 +46,6 @@ export default function Profile() {
                     className="about-avatar-image"
                   />
                 </div>
-
-                <a
-                  href={profile.cv.href}
-                  download={profile.cv.downloadName}
-                  className="btn btn-amber btn-sm profile-cv-button"
-                >
-                  {profile.cv.label}
-                </a>
 
                 <div className="profile-sidebar-panel">
                   <h3 className="h5 fw-semibold mb-3 panel-title">{profile.contactHeading}</h3>
@@ -126,9 +118,16 @@ export default function Profile() {
 
               <div className="mt-4">
                 <h3 className="h5 fw-semibold mb-3 panel-title">{profile.skillsHeading}</h3>
-                <div className="d-flex flex-wrap gap-2">
-                  {skills.map((skill) => (
-                    <TagChip key={skill}>{skill}</TagChip>
+                <div className="skill-groups">
+                  {skillGroups.map((group) => (
+                    <div key={group.title} className="skill-group">
+                      <h4 className="skill-group-title">{group.title}</h4>
+                      <div className="d-flex flex-wrap gap-2">
+                        {group.items.map((skill) => (
+                          <TagChip key={skill}>{skill}</TagChip>
+                        ))}
+                      </div>
+                    </div>
                   ))}
                 </div>
               </div>
