@@ -12,7 +12,7 @@ export default function Footer() {
     <footer className="site-footer pb-5">
       <Container className="text-center footer-meta">
         <small>
-          © {new Date().getFullYear()} {profile.name} — {footerContent.builtWithLabel}
+          © {new Date().getFullYear()} {profile.name} - {footerContent.builtWithLabel}
         </small>
       </Container>
     </footer>

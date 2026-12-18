@@ -47,7 +47,7 @@ export async function generateMetadata({ params }: PageProps) {
   const imageUrls = metadataBase ? [new URL(imagePath, metadataBase).toString()] : undefined;
 
   return {
-    title: `${project.title} — ${profile.name}`,
+    title: `${project.title} - ${profile.name}`,
     description: project.summary,
     openGraph: {
       title: project.title,

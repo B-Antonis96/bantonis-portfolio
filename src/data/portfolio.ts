@@ -192,21 +192,21 @@ export const homeContent = {
     trajectoryHeading: 'Trajectory',
     trajectory: [
       {
-        period: '2021 — Present',
+        period: '2021 - Present',
         title: 'DevOps Engineer',
         organisation: 'Imas NV',
         description:
           'Automation, Linux, OpenShift/Kubernetes, Ceph, the Elastic Stack, GitLab, Jenkins, Tekton and Ansible in an internal IT organisation. Recently also self-hosted LLM inference and AI tooling. From 2022 to 2026 combined with a work-study bachelor.',
       },
       {
-        period: '2023 — Present',
+        period: '2023 - Present',
         title: 'Homelab platform',
         organisation: 'Personal',
         description:
           'From Podman on Rocky Linux, via OKD, to a single-node Talos Kubernetes cluster with an NVIDIA GPU, internal DNS and certificates, secrets management and monitoring.',
       },
       {
-        period: '2026 — Present',
+        period: '2026 - Present',
         title: 'Self-hosted AI & inference',
         organisation: 'Homelab, DGX Spark & datacenter GPUs',
         description:
@@ -304,7 +304,7 @@ export const experience: ExperienceItem[] = [
     slug: 'devops-engineer',
     company: 'Imas NV',
     title: 'DevOps Engineer',
-    period: '2021 — Present',
+    period: '2021 - Present',
     sections: [
       {
         label: 'Context',
@@ -377,7 +377,7 @@ export const education: EducationItem[] = [
     slug: 'bachelor-applied-computer-science',
     programme: 'Bachelor in Applied Computer Science',
     institution: 'Thomas More',
-    period: '2022 — 2026',
+    period: '2022 - 2026',
     note: 'Cum laude',
     description: 'Work-study track, completed alongside my job as a DevOps Engineer.',
   },
@@ -385,7 +385,7 @@ export const education: EducationItem[] = [
     slug: 'graduate-programming',
     programme: 'Graduate in Programming',
     institution: 'Thomas More',
-    period: '2019 — 2021',
+    period: '2019 - 2021',
     note: 'Cum laude',
   },
 ];
@@ -402,7 +402,7 @@ export const projects: Project[] = [
     summary:
       'A private AI stack on my Talos Kubernetes cluster: open-weight LLMs served by llama.cpp on a single 16 GB RTX 5060 Ti, behind one OpenAI-compatible gateway, with a chat interface, document search, own tooling and local image generation. Nothing leaves the house.',
     role: 'Owner / Platform & AI Engineer',
-    timeline: 'Personal project: 2026 — Ongoing',
+    timeline: 'Personal project: 2026 - Ongoing',
     tags: ['LLM Inference', 'llama.cpp', 'Kubernetes', 'LiteLLM', 'MCP', 'GPU'],
     goal: [
       'Run capable open-weight models locally instead of sending data to a cloud API.',
@@ -501,7 +501,7 @@ export const projects: Project[] = [
     summary:
       'My home platform on an Intel NUC 11 Extreme: a single-node Kubernetes cluster on Talos Linux with an NVIDIA GPU, internal DNS and certificates, secrets management, monitoring and backups. It started as Podman on Rocky Linux, moved to OKD and now runs on Talos.',
     role: 'Owner / DevOps',
-    timeline: 'Personal project: 2023 — Ongoing',
+    timeline: 'Personal project: 2023 - Ongoing',
     tags: ['Kubernetes', 'Talos Linux', 'GPU', 'Self-hosting', 'Automation'],
     goal: [
       'Run my own tools and AI workloads on infrastructure I fully control and understand.',
@@ -715,7 +715,7 @@ export const projects: Project[] = [
     summary:
       'A Pico W/H door alarm prototype that evolved from a breadboard proof of concept into a soldered, 3D-printed MicroPython build with local feedback and Telegram alerts through a REST endpoint.',
     role: 'Embedded / Home Automation Developer',
-    timeline: 'Personal project: 2024 — 2025',
+    timeline: 'Personal project: 2024 - 2025',
     tags: ['MicroPython', 'Pico W/H', 'REST', 'IoT'],
     goal: [
       'Detect door activity with a small embedded setup.',

@@ -87,7 +87,7 @@ export const documentListContent = {
 // Block pageContent: Page-specific metadata, labels, and section titles.
 export const pageContent = {
   experience: {
-    metadataTitle: 'Experience — Bryan Antonis',
+    metadataTitle: 'Experience - Bryan Antonis',
     metadataDescription: 'Work experience, technical scope and education of Bryan Antonis, DevOps engineer.',
     heading: 'Experience',
     backHomeLabel: 'Back to profile',
@@ -99,7 +99,7 @@ export const pageContent = {
     }
   },
   projects: {
-    metadataTitle: 'Projects — Bryan Antonis',
+    metadataTitle: 'Projects - Bryan Antonis',
     metadataDescription: 'Platform, automation and self-hosted AI projects by Bryan Antonis.',
     heading: 'Projects',
     backHomeLabel: 'Back to home'
